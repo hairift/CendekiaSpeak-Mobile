@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Studio 3D Sela AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #E3E8F0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #wadah-kanvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #lapis-memuat {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(227, 232, 240, 0.72);
+      color: #181A1F;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 10;
+    }
+    .lingkar-muat {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(20, 70, 160, 0.25);
+      border-top-color: #1446A0;
+      border-radius: 50%;
+      animation: putar 0.85s linear infinite;
+    }
+    @keyframes putar {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="wadah-kanvas">
+    <div id="lapis-memuat">
+      <div class="lingkar-muat"></div>
+      <span id="teks-memuat">Menyiapkan Avatar 3D Sela...</span>
+    </div>
+  </div>
+  <audio id="audio-sela" autoplay playsinline style="display:none;"></audio>
+  <script type="module" src="/static-3d/studio3d.bundle.js"></script>
+</body>
+</html>

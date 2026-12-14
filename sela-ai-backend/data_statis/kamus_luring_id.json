@@ -1,0 +1,7712 @@
+{
+  "a": [
+    "sebuah",
+    "word",
+    ""
+  ],
+  "abbreviations": [
+    "singkatan",
+    "word",
+    ""
+  ],
+  "about": [
+    "tentang",
+    "word",
+    ""
+  ],
+  "above": [
+    "di atas",
+    "word",
+    ""
+  ],
+  "academic": [
+    "akademik",
+    "word",
+    ""
+  ],
+  "access": [
+    "akses",
+    "word",
+    ""
+  ],
+  "accumulated": [
+    "terakumulasi",
+    "word",
+    ""
+  ],
+  "accuracy": [
+    "akurasi",
+    "word",
+    ""
+  ],
+  "accurately": [
+    "secara akurat",
+    "word",
+    ""
+  ],
+  "across": [
+    "seberang",
+    "word",
+    ""
+  ],
+  "action": [
+    "tindakan",
+    "word",
+    ""
+  ],
+  "actively": [
+    "secara aktif",
+    "word",
+    ""
+  ],
+  "activities": [
+    "kegiatan",
+    "word",
+    ""
+  ],
+  "add": [
+    "tambahkan",
+    "word",
+    ""
+  ],
+  "address": [
+    "alamat",
+    "word",
+    ""
+  ],
+  "administrator": [
+    "administrator",
+    "word",
+    ""
+  ],
+  "advice": [
+    "saran",
+    "word",
+    ""
+  ],
+  "affected": [
+    "terpengaruh",
+    "word",
+    ""
+  ],
+  "after": [
+    "setelahnya",
+    "word",
+    ""
+  ],
+  "afternoon": [
+    "sore hari",
+    "word",
+    ""
+  ],
+  "against": [
+    "melawan",
+    "word",
+    ""
+  ],
+  "aged": [
+    "berumur",
+    "word",
+    ""
+  ],
+  "agents": [
+    "agen",
+    "word",
+    ""
+  ],
+  "ago": [
+    "lalu",
+    "word",
+    ""
+  ],
+  "ai": [
+    "ai",
+    "word",
+    ""
+  ],
+  "air": [
+    "udara",
+    "word",
+    ""
+  ],
+  "algorithm": [
+    "algoritma",
+    "word",
+    ""
+  ],
+  "algorithms": [
+    "algoritma",
+    "word",
+    ""
+  ],
+  "aligned": [
+    "selaras",
+    "word",
+    ""
+  ],
+  "alike": [
+    "sama",
+    "word",
+    ""
+  ],
+  "all": [
+    "semua",
+    "word",
+    ""
+  ],
+  "alone": [
+    "sendirian",
+    "word",
+    ""
+  ],
+  "alongside": [
+    "di samping",
+    "word",
+    ""
+  ],
+  "aloud": [
+    "dengan suara keras",
+    "word",
+    ""
+  ],
+  "although": [
+    "meskipun",
+    "word",
+    ""
+  ],
+  "always": [
+    "selalu",
+    "word",
+    ""
+  ],
+  "am": [
+    "pagi",
+    "word",
+    ""
+  ],
+  "ambiguous": [
+    "ambigu",
+    "word",
+    ""
+  ],
+  "an": [
+    "sebuah",
+    "word",
+    ""
+  ],
+  "analyst": [
+    "analis",
+    "word",
+    ""
+  ],
+  "and": [
+    "dan",
+    "word",
+    ""
+  ],
+  "animations": [
+    "animasi",
+    "word",
+    ""
+  ],
+  "another": [
+    "yang lain",
+    "word",
+    ""
+  ],
+  "anti": [
+    "anti",
+    "word",
+    ""
+  ],
+  "any": [
+    "apapun",
+    "word",
+    ""
+  ],
+  "anywhere": [
+    "dimana saja",
+    "word",
+    ""
+  ],
+  "apartment": [
+    "apartemen",
+    "word",
+    ""
+  ],
+  "api": [
+    "api",
+    "word",
+    ""
+  ],
+  "app": [
+    "aplikasi",
+    "word",
+    ""
+  ],
+  "apples": [
+    "apel",
+    "word",
+    ""
+  ],
+  "application": [
+    "aplikasi",
+    "word",
+    ""
+  ],
+  "applications": [
+    "aplikasi",
+    "word",
+    ""
+  ],
+  "arc": [
+    "busur",
+    "word",
+    ""
+  ],
+  "architects": [
+    "arsitek",
+    "word",
+    ""
+  ],
+  "architectural": [
+    "arsitektural",
+    "word",
+    ""
+  ],
+  "architecture": [
+    "arsitektur",
+    "word",
+    ""
+  ],
+  "archival": [
+    "arsip",
+    "word",
+    ""
+  ],
+  "are": [
+    "adalah",
+    "word",
+    ""
+  ],
+  "area": [
+    "daerah",
+    "word",
+    ""
+  ],
+  "areas": [
+    "daerah",
+    "word",
+    ""
+  ],
+  "around": [
+    "sekitar",
+    "word",
+    ""
+  ],
+  "arrives": [
+    "tiba",
+    "word",
+    ""
+  ],
+  "art": [
+    "seni",
+    "word",
+    ""
+  ],
+  "article": [
+    "artikel",
+    "word",
+    ""
+  ],
+  "articulate": [
+    "mengartikulasikan",
+    "word",
+    ""
+  ],
+  "as": [
+    "sebagai",
+    "word",
+    ""
+  ],
+  "asks": [
+    "bertanya",
+    "word",
+    ""
+  ],
+  "assignments": [
+    "tugas",
+    "word",
+    ""
+  ],
+  "assigns": [
+    "menugaskan",
+    "word",
+    ""
+  ],
+  "assistant": [
+    "asisten",
+    "word",
+    ""
+  ],
+  "assisting": [
+    "membantu",
+    "word",
+    ""
+  ],
+  "at": [
+    "di",
+    "word",
+    ""
+  ],
+  "atmosphere": [
+    "atmosfer",
+    "word",
+    ""
+  ],
+  "attending": [
+    "hadir",
+    "word",
+    ""
+  ],
+  "auction": [
+    "lelang",
+    "word",
+    ""
+  ],
+  "audio": [
+    "audio",
+    "word",
+    ""
+  ],
+  "authentic": [
+    "asli",
+    "word",
+    ""
+  ],
+  "authorities": [
+    "pihak berwenang",
+    "word",
+    ""
+  ],
+  "automated": [
+    "otomatis",
+    "word",
+    ""
+  ],
+  "automatically": [
+    "secara otomatis",
+    "word",
+    ""
+  ],
+  "autonomous": [
+    "otonom",
+    "word",
+    ""
+  ],
+  "avatar": [
+    "avatar",
+    "word",
+    ""
+  ],
+  "avoid": [
+    "menghindari",
+    "word",
+    ""
+  ],
+  "avoids": [
+    "menghindari",
+    "word",
+    ""
+  ],
+  "away": [
+    "pergi",
+    "word",
+    ""
+  ],
+  "awesome": [
+    "luar biasa",
+    "word",
+    ""
+  ],
+  "back": [
+    "kembali",
+    "word",
+    ""
+  ],
+  "backbone": [
+    "tulang punggung",
+    "word",
+    ""
+  ],
+  "backend": [
+    "bagian belakang",
+    "word",
+    ""
+  ],
+  "background": [
+    "latar belakang",
+    "word",
+    ""
+  ],
+  "backlighting": [
+    "lampu latar",
+    "word",
+    ""
+  ],
+  "baggage": [
+    "bagasi",
+    "word",
+    ""
+  ],
+  "balanced": [
+    "seimbang",
+    "word",
+    ""
+  ],
+  "balcony": [
+    "balkon",
+    "word",
+    ""
+  ],
+  "bananas": [
+    "pisang",
+    "word",
+    ""
+  ],
+  "bandung": [
+    "bandung",
+    "word",
+    ""
+  ],
+  "bandwidth": [
+    "lebar pita",
+    "word",
+    ""
+  ],
+  "bar": [
+    "batang",
+    "word",
+    ""
+  ],
+  "barley": [
+    "jelai",
+    "word",
+    ""
+  ],
+  "baseline": [
+    "garis dasar",
+    "word",
+    ""
+  ],
+  "baselines": [
+    "garis dasar",
+    "word",
+    ""
+  ],
+  "batik": [
+    "batik",
+    "word",
+    ""
+  ],
+  "batteries": [
+    "baterai",
+    "word",
+    ""
+  ],
+  "be": [
+    "menjadi",
+    "word",
+    ""
+  ],
+  "because": [
+    "karena",
+    "word",
+    ""
+  ],
+  "become": [
+    "menjadi",
+    "word",
+    ""
+  ],
+  "becomes": [
+    "menjadi",
+    "word",
+    ""
+  ],
+  "bed": [
+    "tempat tidur",
+    "word",
+    ""
+  ],
+  "bedroom": [
+    "kamar tidur",
+    "word",
+    ""
+  ],
+  "been": [
+    "telah",
+    "word",
+    ""
+  ],
+  "before": [
+    "sebelumnya",
+    "word",
+    ""
+  ],
+  "behavior": [
+    "perilaku",
+    "word",
+    ""
+  ],
+  "being": [
+    "menjadi",
+    "word",
+    ""
+  ],
+  "believe": [
+    "percaya",
+    "word",
+    ""
+  ],
+  "better": [
+    "lebih baik",
+    "word",
+    ""
+  ],
+  "between": [
+    "antara",
+    "word",
+    ""
+  ],
+  "beyond": [
+    "di luar itu",
+    "word",
+    ""
+  ],
+  "biggest": [
+    "terbesar",
+    "word",
+    ""
+  ],
+  "billing": [
+    "penagihan",
+    "word",
+    ""
+  ],
+  "binary": [
+    "biner",
+    "word",
+    ""
+  ],
+  "blend": [
+    "campuran",
+    "word",
+    ""
+  ],
+  "blends": [
+    "campuran",
+    "word",
+    ""
+  ],
+  "block": [
+    "blok",
+    "word",
+    ""
+  ],
+  "blogs": [
+    "blog",
+    "word",
+    ""
+  ],
+  "boarding": [
+    "asrama",
+    "word",
+    ""
+  ],
+  "body": [
+    "tubuh",
+    "word",
+    ""
+  ],
+  "bond": [
+    "obligasi",
+    "word",
+    ""
+  ],
+  "book": [
+    "buku",
+    "word",
+    ""
+  ],
+  "bookshelf": [
+    "rak buku",
+    "word",
+    ""
+  ],
+  "bordeaux": [
+    "bordeaux",
+    "word",
+    ""
+  ],
+  "both": [
+    "keduanya",
+    "word",
+    ""
+  ],
+  "bought": [
+    "dibeli",
+    "word",
+    ""
+  ],
+  "bowl": [
+    "mangkuk",
+    "word",
+    ""
+  ],
+  "bowls": [
+    "mangkuk",
+    "word",
+    ""
+  ],
+  "breaches": [
+    "pelanggaran",
+    "word",
+    ""
+  ],
+  "break": [
+    "istirahat",
+    "word",
+    ""
+  ],
+  "breakfast": [
+    "sarapan",
+    "word",
+    ""
+  ],
+  "breaking": [
+    "melanggar",
+    "word",
+    ""
+  ],
+  "breaks": [
+    "istirahat",
+    "word",
+    ""
+  ],
+  "breathable": [
+    "bernapas",
+    "word",
+    ""
+  ],
+  "breathe": [
+    "bernapas",
+    "word",
+    ""
+  ],
+  "briefing": [
+    "pengarahan",
+    "word",
+    ""
+  ],
+  "briefings": [
+    "pengarahan",
+    "word",
+    ""
+  ],
+  "bright": [
+    "cerah",
+    "word",
+    ""
+  ],
+  "bring": [
+    "membawa",
+    "word",
+    ""
+  ],
+  "brochures": [
+    "brosur",
+    "word",
+    ""
+  ],
+  "brother": [
+    "saudara laki-laki",
+    "word",
+    ""
+  ],
+  "browser": [
+    "peramban",
+    "word",
+    ""
+  ],
+  "budget": [
+    "anggaran",
+    "word",
+    ""
+  ],
+  "budgeting": [
+    "penganggaran",
+    "word",
+    ""
+  ],
+  "budgets": [
+    "anggaran",
+    "word",
+    ""
+  ],
+  "build": [
+    "membangun",
+    "word",
+    ""
+  ],
+  "building": [
+    "bangunan",
+    "word",
+    ""
+  ],
+  "builds": [
+    "membangun",
+    "word",
+    ""
+  ],
+  "built": [
+    "dibangun",
+    "word",
+    ""
+  ],
+  "busy": [
+    "sibuk",
+    "word",
+    ""
+  ],
+  "but": [
+    "tapi",
+    "word",
+    ""
+  ],
+  "buy": [
+    "membeli",
+    "word",
+    ""
+  ],
+  "buyers": [
+    "pembeli",
+    "word",
+    ""
+  ],
+  "buying": [
+    "membeli",
+    "word",
+    ""
+  ],
+  "buzzwords": [
+    "kata kunci",
+    "word",
+    ""
+  ],
+  "by": [
+    "oleh",
+    "word",
+    ""
+  ],
+  "cabins": [
+    "kabin",
+    "word",
+    ""
+  ],
+  "cable": [
+    "kabel",
+    "word",
+    ""
+  ],
+  "cache": [
+    "tembolok",
+    "word",
+    ""
+  ],
+  "cafe": [
+    "kafe",
+    "word",
+    ""
+  ],
+  "calculator": [
+    "kalkulator",
+    "word",
+    ""
+  ],
+  "calmly": [
+    "dengan tenang",
+    "word",
+    ""
+  ],
+  "campus": [
+    "kampus",
+    "word",
+    ""
+  ],
+  "campuses": [
+    "kampus",
+    "word",
+    ""
+  ],
+  "can": [
+    "bisa",
+    "word",
+    ""
+  ],
+  "can't": [
+    "tidak bisa",
+    "contraction",
+    "/kænt/"
+  ],
+  "canada": [
+    "kanada",
+    "word",
+    ""
+  ],
+  "candidates": [
+    "kandidat",
+    "word",
+    ""
+  ],
+  "canteen": [
+    "kantin",
+    "word",
+    ""
+  ],
+  "capstone": [
+    "batu penjuru",
+    "word",
+    ""
+  ],
+  "capture": [
+    "menangkap",
+    "word",
+    ""
+  ],
+  "card": [
+    "kartu",
+    "word",
+    ""
+  ],
+  "careers": [
+    "karir",
+    "word",
+    ""
+  ],
+  "careful": [
+    "hati-hati",
+    "word",
+    ""
+  ],
+  "carefully": [
+    "dengan hati-hati",
+    "word",
+    ""
+  ],
+  "careless": [
+    "ceroboh",
+    "word",
+    ""
+  ],
+  "cases": [
+    "kasus",
+    "word",
+    ""
+  ],
+  "cause": [
+    "penyebab",
+    "word",
+    ""
+  ],
+  "ceiling": [
+    "langit-langit",
+    "word",
+    ""
+  ],
+  "celia": [
+    "selia",
+    "word",
+    ""
+  ],
+  "cell": [
+    "sel",
+    "word",
+    ""
+  ],
+  "cellular": [
+    "seluler",
+    "word",
+    ""
+  ],
+  "center": [
+    "pusat",
+    "word",
+    ""
+  ],
+  "certificate": [
+    "sertifikat",
+    "word",
+    ""
+  ],
+  "certificates": [
+    "sertifikat",
+    "word",
+    ""
+  ],
+  "chain": [
+    "rantai",
+    "word",
+    ""
+  ],
+  "challenges": [
+    "tantangan",
+    "word",
+    ""
+  ],
+  "changes": [
+    "perubahan",
+    "word",
+    ""
+  ],
+  "charles": [
+    "charles",
+    "word",
+    ""
+  ],
+  "chatting": [
+    "mengobrol",
+    "word",
+    ""
+  ],
+  "cheapest": [
+    "termurah",
+    "word",
+    ""
+  ],
+  "check": [
+    "periksa",
+    "word",
+    ""
+  ],
+  "checked": [
+    "diperiksa",
+    "word",
+    ""
+  ],
+  "checking": [
+    "memeriksa",
+    "word",
+    ""
+  ],
+  "checks": [
+    "pemeriksaan",
+    "word",
+    ""
+  ],
+  "chicken": [
+    "ayam",
+    "word",
+    ""
+  ],
+  "choice": [
+    "pilihan",
+    "word",
+    ""
+  ],
+  "choose": [
+    "pilih",
+    "word",
+    ""
+  ],
+  "choosing": [
+    "memilih",
+    "word",
+    ""
+  ],
+  "cirebon": [
+    "cirebon",
+    "word",
+    ""
+  ],
+  "cities": [
+    "kota",
+    "word",
+    ""
+  ],
+  "citizens": [
+    "warga negara",
+    "word",
+    ""
+  ],
+  "city": [
+    "kota",
+    "word",
+    ""
+  ],
+  "class": [
+    "kelas",
+    "word",
+    ""
+  ],
+  "classes": [
+    "kelas",
+    "word",
+    ""
+  ],
+  "classmate": [
+    "teman sekelas",
+    "word",
+    ""
+  ],
+  "classmates": [
+    "teman sekelas",
+    "word",
+    ""
+  ],
+  "classroom": [
+    "kelas",
+    "word",
+    ""
+  ],
+  "clean": [
+    "bersih",
+    "word",
+    ""
+  ],
+  "cleaner": [
+    "lebih bersih",
+    "word",
+    ""
+  ],
+  "cleanly": [
+    "dengan bersih",
+    "word",
+    ""
+  ],
+  "cleans": [
+    "membersihkan",
+    "word",
+    ""
+  ],
+  "clear": [
+    "jelas",
+    "word",
+    ""
+  ],
+  "clearly": [
+    "dengan jelas",
+    "word",
+    ""
+  ],
+  "clever": [
+    "pintar",
+    "word",
+    ""
+  ],
+  "click": [
+    "klik",
+    "word",
+    ""
+  ],
+  "clickstream": [
+    "aliran klik",
+    "word",
+    ""
+  ],
+  "client": [
+    "klien",
+    "word",
+    ""
+  ],
+  "clients": [
+    "klien",
+    "word",
+    ""
+  ],
+  "climbed": [
+    "naik",
+    "word",
+    ""
+  ],
+  "clock": [
+    "jam",
+    "word",
+    ""
+  ],
+  "clocked": [
+    "jam",
+    "word",
+    ""
+  ],
+  "close": [
+    "dekat",
+    "word",
+    ""
+  ],
+  "clothes": [
+    "pakaian",
+    "word",
+    ""
+  ],
+  "cloud": [
+    "awan",
+    "word",
+    ""
+  ],
+  "coastal": [
+    "pesisir",
+    "word",
+    ""
+  ],
+  "code": [
+    "kode",
+    "word",
+    ""
+  ],
+  "coding": [
+    "pengkodean",
+    "word",
+    ""
+  ],
+  "collared": [
+    "berkerah",
+    "word",
+    ""
+  ],
+  "college": [
+    "perguruan tinggi",
+    "word",
+    ""
+  ],
+  "combining": [
+    "menggabungkan",
+    "word",
+    ""
+  ],
+  "comfort": [
+    "kenyamanan",
+    "word",
+    ""
+  ],
+  "coming": [
+    "datang",
+    "word",
+    ""
+  ],
+  "common": [
+    "umum",
+    "word",
+    ""
+  ],
+  "communicate": [
+    "berkomunikasi",
+    "word",
+    ""
+  ],
+  "communication": [
+    "komunikasi",
+    "word",
+    ""
+  ],
+  "communicators": [
+    "komunikator",
+    "word",
+    ""
+  ],
+  "communities": [
+    "komunitas",
+    "word",
+    ""
+  ],
+  "commuters": [
+    "penumpang",
+    "word",
+    ""
+  ],
+  "commutes": [
+    "perjalanan",
+    "word",
+    ""
+  ],
+  "compact": [
+    "kompak",
+    "word",
+    ""
+  ],
+  "companies": [
+    "perusahaan",
+    "word",
+    ""
+  ],
+  "company": [
+    "perusahaan",
+    "word",
+    ""
+  ],
+  "compare": [
+    "bandingkan",
+    "word",
+    ""
+  ],
+  "compared": [
+    "dibandingkan",
+    "word",
+    ""
+  ],
+  "comparing": [
+    "membandingkan",
+    "word",
+    ""
+  ],
+  "compartment": [
+    "kompartemen",
+    "word",
+    ""
+  ],
+  "competitive": [
+    "kompetitif",
+    "word",
+    ""
+  ],
+  "compile": [
+    "kompilasi",
+    "word",
+    ""
+  ],
+  "completely": [
+    "sepenuhnya",
+    "word",
+    ""
+  ],
+  "complexity": [
+    "kompleksitas",
+    "word",
+    ""
+  ],
+  "computer": [
+    "komputer",
+    "word",
+    ""
+  ],
+  "computing": [
+    "komputasi",
+    "word",
+    ""
+  ],
+  "concise": [
+    "ringkas",
+    "word",
+    ""
+  ],
+  "concluding": [
+    "menyimpulkan",
+    "word",
+    ""
+  ],
+  "concurrency": [
+    "konkurensi",
+    "word",
+    ""
+  ],
+  "concurrent": [
+    "bersamaan",
+    "word",
+    ""
+  ],
+  "conferences": [
+    "konferensi",
+    "word",
+    ""
+  ],
+  "configures": [
+    "mengkonfigurasi",
+    "word",
+    ""
+  ],
+  "confirms": [
+    "menegaskan",
+    "word",
+    ""
+  ],
+  "congestion": [
+    "kemacetan",
+    "word",
+    ""
+  ],
+  "connect": [
+    "menghubungkan",
+    "word",
+    ""
+  ],
+  "connection": [
+    "koneksi",
+    "word",
+    ""
+  ],
+  "connections": [
+    "koneksi",
+    "word",
+    ""
+  ],
+  "considerations": [
+    "pertimbangan",
+    "word",
+    ""
+  ],
+  "consists": [
+    "terdiri",
+    "word",
+    ""
+  ],
+  "console": [
+    "konsol",
+    "word",
+    ""
+  ],
+  "constant": [
+    "konstan",
+    "word",
+    ""
+  ],
+  "constraint": [
+    "kendala",
+    "word",
+    ""
+  ],
+  "constraints": [
+    "kendala",
+    "word",
+    ""
+  ],
+  "constructive": [
+    "konstruktif",
+    "word",
+    ""
+  ],
+  "consumer": [
+    "konsumen",
+    "word",
+    ""
+  ],
+  "containing": [
+    "mengandung",
+    "word",
+    ""
+  ],
+  "content": [
+    "konten",
+    "word",
+    ""
+  ],
+  "contents": [
+    "isinya",
+    "word",
+    ""
+  ],
+  "continuously": [
+    "terus menerus",
+    "word",
+    ""
+  ],
+  "contrast": [
+    "kontras",
+    "word",
+    ""
+  ],
+  "contributors": [
+    "kontributor",
+    "word",
+    ""
+  ],
+  "cooking": [
+    "memasak",
+    "word",
+    ""
+  ],
+  "cooks": [
+    "juru masak",
+    "word",
+    ""
+  ],
+  "coordinates": [
+    "koordinat",
+    "word",
+    ""
+  ],
+  "core": [
+    "inti",
+    "word",
+    ""
+  ],
+  "cost": [
+    "biaya",
+    "word",
+    ""
+  ],
+  "costly": [
+    "mahal",
+    "word",
+    ""
+  ],
+  "costs": [
+    "biaya",
+    "word",
+    ""
+  ],
+  "cotton": [
+    "kapas",
+    "word",
+    ""
+  ],
+  "could": [
+    "bisa",
+    "word",
+    ""
+  ],
+  "course": [
+    "tentu saja",
+    "word",
+    ""
+  ],
+  "coverage": [
+    "cakupan",
+    "word",
+    ""
+  ],
+  "coworking": [
+    "rekan kerja",
+    "word",
+    ""
+  ],
+  "creative": [
+    "kreatif",
+    "word",
+    ""
+  ],
+  "creators": [
+    "pencipta",
+    "word",
+    ""
+  ],
+  "credibility": [
+    "kredibilitas",
+    "word",
+    ""
+  ],
+  "crept": [
+    "merayap",
+    "word",
+    ""
+  ],
+  "crisp": [
+    "garing",
+    "word",
+    ""
+  ],
+  "critical": [
+    "kritis",
+    "word",
+    ""
+  ],
+  "culinary": [
+    "kuliner",
+    "word",
+    ""
+  ],
+  "cultural": [
+    "budaya",
+    "word",
+    ""
+  ],
+  "curiosity": [
+    "rasa ingin tahu",
+    "word",
+    ""
+  ],
+  "customer": [
+    "pelanggan",
+    "word",
+    ""
+  ],
+  "cutting": [
+    "memotong",
+    "word",
+    ""
+  ],
+  "cybersecurity": [
+    "keamanan siber",
+    "word",
+    ""
+  ],
+  "cycling": [
+    "bersepeda",
+    "word",
+    ""
+  ],
+  "daily": [
+    "setiap hari",
+    "word",
+    ""
+  ],
+  "dark": [
+    "gelap",
+    "word",
+    ""
+  ],
+  "data": [
+    "data",
+    "word",
+    ""
+  ],
+  "database": [
+    "basis data",
+    "word",
+    ""
+  ],
+  "databases": [
+    "database",
+    "word",
+    ""
+  ],
+  "datasets": [
+    "kumpulan data",
+    "word",
+    ""
+  ],
+  "day": [
+    "hari",
+    "word",
+    ""
+  ],
+  "daylight": [
+    "siang hari",
+    "word",
+    ""
+  ],
+  "days": [
+    "hari",
+    "word",
+    ""
+  ],
+  "daytime": [
+    "siang hari",
+    "word",
+    ""
+  ],
+  "dead": [
+    "mati",
+    "word",
+    ""
+  ],
+  "deadline": [
+    "batas waktu",
+    "word",
+    ""
+  ],
+  "debt": [
+    "hutang",
+    "word",
+    ""
+  ],
+  "debug": [
+    "men-debug",
+    "word",
+    ""
+  ],
+  "debugging": [
+    "melakukan debug",
+    "word",
+    ""
+  ],
+  "decades": [
+    "dekade",
+    "word",
+    ""
+  ],
+  "decide": [
+    "memutuskan",
+    "word",
+    ""
+  ],
+  "decision": [
+    "keputusan",
+    "word",
+    ""
+  ],
+  "decorative": [
+    "dekoratif",
+    "word",
+    ""
+  ],
+  "decreased": [
+    "menurun",
+    "word",
+    ""
+  ],
+  "dedicated": [
+    "berdedikasi",
+    "word",
+    ""
+  ],
+  "dehydration": [
+    "dehidrasi",
+    "word",
+    ""
+  ],
+  "delay": [
+    "penundaan",
+    "word",
+    ""
+  ],
+  "deliverable": [
+    "dapat dikirimkan",
+    "word",
+    ""
+  ],
+  "delivering": [
+    "menyampaikan",
+    "word",
+    ""
+  ],
+  "demand": [
+    "permintaan",
+    "word",
+    ""
+  ],
+  "demands": [
+    "tuntutan",
+    "word",
+    ""
+  ],
+  "demonstrates": [
+    "menunjukkan",
+    "word",
+    ""
+  ],
+  "demonstrating": [
+    "mendemonstrasikan",
+    "word",
+    ""
+  ],
+  "depends": [
+    "tergantung",
+    "word",
+    ""
+  ],
+  "deploy": [
+    "menyebarkan",
+    "word",
+    ""
+  ],
+  "deploying": [
+    "menyebarkan",
+    "word",
+    ""
+  ],
+  "describe": [
+    "menggambarkan",
+    "word",
+    ""
+  ],
+  "design": [
+    "desain",
+    "word",
+    ""
+  ],
+  "designed": [
+    "dirancang",
+    "word",
+    ""
+  ],
+  "designers": [
+    "desainer",
+    "word",
+    ""
+  ],
+  "designs": [
+    "desain",
+    "word",
+    ""
+  ],
+  "desk": [
+    "meja",
+    "word",
+    ""
+  ],
+  "desktop": [
+    "desktop",
+    "word",
+    ""
+  ],
+  "destination": [
+    "tujuan",
+    "word",
+    ""
+  ],
+  "details": [
+    "detail",
+    "word",
+    ""
+  ],
+  "detects": [
+    "mendeteksi",
+    "word",
+    ""
+  ],
+  "developer": [
+    "pengembang",
+    "word",
+    ""
+  ],
+  "developers": [
+    "pengembang",
+    "word",
+    ""
+  ],
+  "development": [
+    "pengembangan",
+    "word",
+    ""
+  ],
+  "device": [
+    "perangkat",
+    "word",
+    ""
+  ],
+  "devices": [
+    "perangkat",
+    "word",
+    ""
+  ],
+  "dhcp": [
+    "dhcp",
+    "word",
+    ""
+  ],
+  "dialog": [
+    "dialog",
+    "word",
+    ""
+  ],
+  "dictionary": [
+    "kamus",
+    "word",
+    ""
+  ],
+  "did": [
+    "melakukannya",
+    "word",
+    ""
+  ],
+  "didn": [
+    "tidak",
+    "word",
+    ""
+  ],
+  "didn't": [
+    "tidak (lampau)",
+    "contraction",
+    "/ˈdɪdənt/"
+  ],
+  "different": [
+    "berbeda",
+    "word",
+    ""
+  ],
+  "differently": [
+    "berbeda",
+    "word",
+    ""
+  ],
+  "difficult": [
+    "sulit",
+    "word",
+    ""
+  ],
+  "difficulty": [
+    "kesulitan",
+    "word",
+    ""
+  ],
+  "digital": [
+    "digital",
+    "word",
+    ""
+  ],
+  "digitized": [
+    "digital",
+    "word",
+    ""
+  ],
+  "dina": [
+    "dina",
+    "word",
+    ""
+  ],
+  "dinda": [
+    "dinda",
+    "word",
+    ""
+  ],
+  "dinner": [
+    "makan malam",
+    "word",
+    ""
+  ],
+  "direct": [
+    "langsung",
+    "word",
+    ""
+  ],
+  "directly": [
+    "secara langsung",
+    "word",
+    ""
+  ],
+  "disagree": [
+    "tidak setuju",
+    "word",
+    ""
+  ],
+  "disagreement": [
+    "perselisihan",
+    "word",
+    ""
+  ],
+  "disciplinary": [
+    "disiplin",
+    "word",
+    ""
+  ],
+  "discovered": [
+    "ditemukan",
+    "word",
+    ""
+  ],
+  "discusses": [
+    "berdiskusi",
+    "word",
+    ""
+  ],
+  "discussions": [
+    "diskusi",
+    "word",
+    ""
+  ],
+  "displays": [
+    "ditampilkan",
+    "word",
+    ""
+  ],
+  "dissolved": [
+    "larut",
+    "word",
+    ""
+  ],
+  "distributed": [
+    "didistribusikan",
+    "word",
+    ""
+  ],
+  "diverse": [
+    "beragam",
+    "word",
+    ""
+  ],
+  "divorce": [
+    "perceraian",
+    "word",
+    ""
+  ],
+  "dns": [
+    "dns",
+    "word",
+    ""
+  ],
+  "do": [
+    "lakukan",
+    "word",
+    ""
+  ],
+  "doc": [
+    "dok",
+    "word",
+    ""
+  ],
+  "document": [
+    "dokumen",
+    "word",
+    ""
+  ],
+  "documentary": [
+    "dokumenter",
+    "word",
+    ""
+  ],
+  "documentation": [
+    "dokumentasi",
+    "word",
+    ""
+  ],
+  "documenting": [
+    "mendokumentasikan",
+    "word",
+    ""
+  ],
+  "documents": [
+    "dokumen",
+    "word",
+    ""
+  ],
+  "does": [
+    "tidak",
+    "word",
+    ""
+  ],
+  "doesn": [
+    "tidak",
+    "word",
+    ""
+  ],
+  "doesn't": [
+    "tidak",
+    "contraction",
+    "/ˈdʌzənt/"
+  ],
+  "dollars": [
+    "dolar",
+    "word",
+    ""
+  ],
+  "domain": [
+    "domain",
+    "word",
+    ""
+  ],
+  "don": [
+    "mengenakan",
+    "word",
+    ""
+  ],
+  "don't": [
+    "tidak",
+    "contraction",
+    "/doʊnt/"
+  ],
+  "door": [
+    "pintu",
+    "word",
+    ""
+  ],
+  "dramatically": [
+    "secara dramatis",
+    "word",
+    ""
+  ],
+  "dream": [
+    "mimpi",
+    "word",
+    ""
+  ],
+  "drink": [
+    "minum",
+    "word",
+    ""
+  ],
+  "driven": [
+    "didorong",
+    "word",
+    ""
+  ],
+  "driving": [
+    "mengemudi",
+    "word",
+    ""
+  ],
+  "dropouts": [
+    "putus sekolah",
+    "word",
+    ""
+  ],
+  "dropped": [
+    "terjatuh",
+    "word",
+    ""
+  ],
+  "durable": [
+    "tahan lama",
+    "word",
+    ""
+  ],
+  "during": [
+    "selama",
+    "word",
+    ""
+  ],
+  "each": [
+    "masing-masing",
+    "word",
+    ""
+  ],
+  "early": [
+    "awal",
+    "word",
+    ""
+  ],
+  "earning": [
+    "penghasilan",
+    "word",
+    ""
+  ],
+  "easily": [
+    "dengan mudah",
+    "word",
+    ""
+  ],
+  "eating": [
+    "makan",
+    "word",
+    ""
+  ],
+  "eco": [
+    "ramah lingkungan",
+    "word",
+    ""
+  ],
+  "economic": [
+    "ekonomi",
+    "word",
+    ""
+  ],
+  "edge": [
+    "tepi",
+    "word",
+    ""
+  ],
+  "effective": [
+    "efektif",
+    "word",
+    ""
+  ],
+  "effortless": [
+    "tanpa usaha",
+    "word",
+    ""
+  ],
+  "eight": [
+    "delapan",
+    "word",
+    ""
+  ],
+  "electronics": [
+    "elektronik",
+    "word",
+    ""
+  ],
+  "eleven": [
+    "sebelas",
+    "word",
+    ""
+  ],
+  "email": [
+    "email",
+    "word",
+    ""
+  ],
+  "embarrassing": [
+    "memalukan",
+    "word",
+    ""
+  ],
+  "emergency": [
+    "darurat",
+    "word",
+    ""
+  ],
+  "employers": [
+    "majikan",
+    "word",
+    ""
+  ],
+  "empty": [
+    "kosong",
+    "word",
+    ""
+  ],
+  "enable": [
+    "aktifkan",
+    "word",
+    ""
+  ],
+  "encouraged": [
+    "didorong",
+    "word",
+    ""
+  ],
+  "encryption": [
+    "enkripsi",
+    "word",
+    ""
+  ],
+  "endpoints": [
+    "titik akhir",
+    "word",
+    ""
+  ],
+  "energy": [
+    "energi",
+    "word",
+    ""
+  ],
+  "enforces": [
+    "memberlakukan",
+    "word",
+    ""
+  ],
+  "engineer": [
+    "insinyur",
+    "word",
+    ""
+  ],
+  "engineering": [
+    "rekayasa",
+    "word",
+    ""
+  ],
+  "engineers": [
+    "insinyur",
+    "word",
+    ""
+  ],
+  "english": [
+    "bahasa inggris",
+    "word",
+    ""
+  ],
+  "enough": [
+    "cukup",
+    "word",
+    ""
+  ],
+  "ensure": [
+    "memastikan",
+    "word",
+    ""
+  ],
+  "ensures": [
+    "memastikan",
+    "word",
+    ""
+  ],
+  "enterprise": [
+    "perusahaan",
+    "word",
+    ""
+  ],
+  "entire": [
+    "keseluruhan",
+    "word",
+    ""
+  ],
+  "entry": [
+    "masuk",
+    "word",
+    ""
+  ],
+  "equipped": [
+    "dilengkapi",
+    "word",
+    ""
+  ],
+  "ergonomic": [
+    "ergonomis",
+    "word",
+    ""
+  ],
+  "error": [
+    "kesalahan",
+    "word",
+    ""
+  ],
+  "establishes": [
+    "menetapkan",
+    "word",
+    ""
+  ],
+  "estimate": [
+    "memperkirakan",
+    "word",
+    ""
+  ],
+  "evaluate": [
+    "mengevaluasi",
+    "word",
+    ""
+  ],
+  "even": [
+    "bahkan",
+    "word",
+    ""
+  ],
+  "events": [
+    "acara",
+    "word",
+    ""
+  ],
+  "ever": [
+    "pernah",
+    "word",
+    ""
+  ],
+  "every": [
+    "setiap",
+    "word",
+    ""
+  ],
+  "everyone": [
+    "semuanya",
+    "word",
+    ""
+  ],
+  "everything": [
+    "semuanya",
+    "word",
+    ""
+  ],
+  "evolve": [
+    "berkembang",
+    "word",
+    ""
+  ],
+  "exact": [
+    "tepat",
+    "word",
+    ""
+  ],
+  "exactly": [
+    "tepatnya",
+    "word",
+    ""
+  ],
+  "exaggerating": [
+    "melebih-lebihkan",
+    "word",
+    ""
+  ],
+  "exam": [
+    "ujian",
+    "word",
+    ""
+  ],
+  "examiners": [
+    "penguji",
+    "word",
+    ""
+  ],
+  "exams": [
+    "ujian",
+    "word",
+    ""
+  ],
+  "exchanges": [
+    "pertukaran",
+    "word",
+    ""
+  ],
+  "exercises": [
+    "latihan",
+    "word",
+    ""
+  ],
+  "expected": [
+    "diharapkan",
+    "word",
+    ""
+  ],
+  "expenditure": [
+    "pengeluaran",
+    "word",
+    ""
+  ],
+  "expensive": [
+    "mahal",
+    "word",
+    ""
+  ],
+  "experience": [
+    "pengalaman",
+    "word",
+    ""
+  ],
+  "explain": [
+    "menjelaskan",
+    "word",
+    ""
+  ],
+  "explained": [
+    "menjelaskan",
+    "word",
+    ""
+  ],
+  "explore": [
+    "jelajahi",
+    "word",
+    ""
+  ],
+  "external": [
+    "eksternal",
+    "word",
+    ""
+  ],
+  "eye": [
+    "mata",
+    "word",
+    ""
+  ],
+  "eyes": [
+    "mata",
+    "word",
+    ""
+  ],
+  "factual": [
+    "faktual",
+    "word",
+    ""
+  ],
+  "fall": [
+    "jatuh",
+    "word",
+    ""
+  ],
+  "falling": [
+    "jatuh",
+    "word",
+    ""
+  ],
+  "families": [
+    "keluarga",
+    "word",
+    ""
+  ],
+  "family": [
+    "keluarga",
+    "word",
+    ""
+  ],
+  "famous": [
+    "terkenal",
+    "word",
+    ""
+  ],
+  "far": [
+    "jauh",
+    "word",
+    ""
+  ],
+  "fashion": [
+    "mode",
+    "word",
+    ""
+  ],
+  "faster": [
+    "lebih cepat",
+    "word",
+    ""
+  ],
+  "fat": [
+    "gemuk",
+    "word",
+    ""
+  ],
+  "father": [
+    "ayah",
+    "word",
+    ""
+  ],
+  "favor": [
+    "mendukung",
+    "word",
+    ""
+  ],
+  "fear": [
+    "ketakutan",
+    "word",
+    ""
+  ],
+  "featuring": [
+    "menampilkan",
+    "word",
+    ""
+  ],
+  "feel": [
+    "rasakan",
+    "word",
+    ""
+  ],
+  "feels": [
+    "terasa",
+    "word",
+    ""
+  ],
+  "felt": [
+    "terasa",
+    "word",
+    ""
+  ],
+  "few": [
+    "beberapa",
+    "word",
+    ""
+  ],
+  "fi": [
+    "fi",
+    "word",
+    ""
+  ],
+  "fiber": [
+    "serat",
+    "word",
+    ""
+  ],
+  "film": [
+    "film",
+    "word",
+    ""
+  ],
+  "final": [
+    "terakhir",
+    "word",
+    ""
+  ],
+  "finally": [
+    "akhirnya",
+    "word",
+    ""
+  ],
+  "financial": [
+    "keuangan",
+    "word",
+    ""
+  ],
+  "find": [
+    "temukan",
+    "word",
+    ""
+  ],
+  "finish": [
+    "selesai",
+    "word",
+    ""
+  ],
+  "firewalls": [
+    "firewall",
+    "word",
+    ""
+  ],
+  "first": [
+    "pertama",
+    "word",
+    ""
+  ],
+  "five": [
+    "lima",
+    "word",
+    ""
+  ],
+  "fixed": [
+    "diperbaiki",
+    "word",
+    ""
+  ],
+  "flash": [
+    "berkedip",
+    "word",
+    ""
+  ],
+  "flashy": [
+    "mencolok",
+    "word",
+    ""
+  ],
+  "flat": [
+    "datar",
+    "word",
+    ""
+  ],
+  "flicker": [
+    "berkedip",
+    "word",
+    ""
+  ],
+  "focus": [
+    "fokus",
+    "word",
+    ""
+  ],
+  "follow": [
+    "ikuti",
+    "word",
+    ""
+  ],
+  "following": [
+    "berikut",
+    "word",
+    ""
+  ],
+  "food": [
+    "makanan",
+    "word",
+    ""
+  ],
+  "foot": [
+    "kaki",
+    "word",
+    ""
+  ],
+  "footage": [
+    "rekaman",
+    "word",
+    ""
+  ],
+  "for": [
+    "untuk",
+    "word",
+    ""
+  ],
+  "foreign": [
+    "asing",
+    "word",
+    ""
+  ],
+  "form": [
+    "bentuk",
+    "word",
+    ""
+  ],
+  "found": [
+    "ditemukan",
+    "word",
+    ""
+  ],
+  "four": [
+    "empat",
+    "word",
+    ""
+  ],
+  "fourfold": [
+    "empat kali lipat",
+    "word",
+    ""
+  ],
+  "frame": [
+    "bingkai",
+    "word",
+    ""
+  ],
+  "frames": [
+    "bingkai",
+    "word",
+    ""
+  ],
+  "francs": [
+    "franc",
+    "word",
+    ""
+  ],
+  "free": [
+    "gratis",
+    "word",
+    ""
+  ],
+  "french": [
+    "perancis",
+    "word",
+    ""
+  ],
+  "frequency": [
+    "frekuensi",
+    "word",
+    ""
+  ],
+  "frequently": [
+    "sering",
+    "word",
+    ""
+  ],
+  "fresh": [
+    "segar",
+    "word",
+    ""
+  ],
+  "friend": [
+    "teman",
+    "word",
+    ""
+  ],
+  "friendly": [
+    "ramah",
+    "word",
+    ""
+  ],
+  "friends": [
+    "teman",
+    "word",
+    ""
+  ],
+  "from": [
+    "dari",
+    "word",
+    ""
+  ],
+  "front": [
+    "depan",
+    "word",
+    ""
+  ],
+  "frontend": [
+    "bagian depan",
+    "word",
+    ""
+  ],
+  "fruit": [
+    "buah",
+    "word",
+    ""
+  ],
+  "frustrating": [
+    "membuat frustrasi",
+    "word",
+    ""
+  ],
+  "ftp": [
+    "ftp",
+    "word",
+    ""
+  ],
+  "fund": [
+    "dana",
+    "word",
+    ""
+  ],
+  "furthermore": [
+    "lebih jauh lagi",
+    "word",
+    ""
+  ],
+  "futsal": [
+    "futsal",
+    "word",
+    ""
+  ],
+  "future": [
+    "masa depan",
+    "word",
+    ""
+  ],
+  "galatians": [
+    "galatia",
+    "word",
+    ""
+  ],
+  "galleries": [
+    "galeri",
+    "word",
+    ""
+  ],
+  "gallery": [
+    "galeri",
+    "word",
+    ""
+  ],
+  "garden": [
+    "taman",
+    "word",
+    ""
+  ],
+  "gateway": [
+    "gerbang",
+    "word",
+    ""
+  ],
+  "genuine": [
+    "asli",
+    "word",
+    ""
+  ],
+  "get": [
+    "dapatkan",
+    "word",
+    ""
+  ],
+  "gets": [
+    "mendapat",
+    "word",
+    ""
+  ],
+  "getting": [
+    "mendapatkan",
+    "word",
+    ""
+  ],
+  "giant": [
+    "raksasa",
+    "word",
+    ""
+  ],
+  "gigabit": [
+    "gigabit",
+    "word",
+    ""
+  ],
+  "gigabytes": [
+    "gigabyte",
+    "word",
+    ""
+  ],
+  "gigahertz": [
+    "gigahertz",
+    "word",
+    ""
+  ],
+  "gives": [
+    "memberi",
+    "word",
+    ""
+  ],
+  "giving": [
+    "memberi",
+    "word",
+    ""
+  ],
+  "glare": [
+    "silau",
+    "word",
+    ""
+  ],
+  "go": [
+    "pergi",
+    "word",
+    ""
+  ],
+  "goal": [
+    "tujuan",
+    "word",
+    ""
+  ],
+  "going": [
+    "pergi",
+    "word",
+    ""
+  ],
+  "good": [
+    "bagus",
+    "word",
+    ""
+  ],
+  "got": [
+    "dapatkan",
+    "word",
+    ""
+  ],
+  "gpu": [
+    "gpu",
+    "word",
+    ""
+  ],
+  "graduates": [
+    "lulusan",
+    "word",
+    ""
+  ],
+  "grammar": [
+    "tata bahasa",
+    "word",
+    ""
+  ],
+  "great": [
+    "bagus",
+    "word",
+    ""
+  ],
+  "grilled": [
+    "panggang",
+    "word",
+    ""
+  ],
+  "group": [
+    "kelompok",
+    "word",
+    ""
+  ],
+  "grow": [
+    "tumbuh",
+    "word",
+    ""
+  ],
+  "growing": [
+    "berkembang",
+    "word",
+    ""
+  ],
+  "grows": [
+    "tumbuh",
+    "word",
+    ""
+  ],
+  "growth": [
+    "pertumbuhan",
+    "word",
+    ""
+  ],
+  "guarantee": [
+    "jaminan",
+    "word",
+    ""
+  ],
+  "guarantees": [
+    "jaminan",
+    "word",
+    ""
+  ],
+  "guessing": [
+    "menebak",
+    "word",
+    ""
+  ],
+  "guest": [
+    "tamu",
+    "word",
+    ""
+  ],
+  "guests": [
+    "tamu",
+    "word",
+    ""
+  ],
+  "guide": [
+    "panduan",
+    "word",
+    ""
+  ],
+  "guidelines": [
+    "pedoman",
+    "word",
+    ""
+  ],
+  "habits": [
+    "kebiasaan",
+    "word",
+    ""
+  ],
+  "had": [
+    "punya",
+    "word",
+    ""
+  ],
+  "hair": [
+    "rambut",
+    "word",
+    ""
+  ],
+  "half": [
+    "setengah",
+    "word",
+    ""
+  ],
+  "hand": [
+    "tangan",
+    "word",
+    ""
+  ],
+  "handle": [
+    "menangani",
+    "word",
+    ""
+  ],
+  "happened": [
+    "terjadi",
+    "word",
+    ""
+  ],
+  "hardware": [
+    "perangkat keras",
+    "word",
+    ""
+  ],
+  "has": [
+    "memiliki",
+    "word",
+    ""
+  ],
+  "have": [
+    "punya",
+    "word",
+    ""
+  ],
+  "hdmi": [
+    "hdmi",
+    "word",
+    ""
+  ],
+  "he": [
+    "dia",
+    "word",
+    ""
+  ],
+  "he's": [
+    "dia (lk) adalah",
+    "contraction",
+    "/hiːz/"
+  ],
+  "headache": [
+    "sakit kepala",
+    "word",
+    ""
+  ],
+  "headaches": [
+    "sakit kepala",
+    "word",
+    ""
+  ],
+  "headphones": [
+    "headphone",
+    "word",
+    ""
+  ],
+  "hear": [
+    "mendengar",
+    "word",
+    ""
+  ],
+  "heart": [
+    "hati",
+    "word",
+    ""
+  ],
+  "heavier": [
+    "lebih berat",
+    "word",
+    ""
+  ],
+  "heavily": [
+    "berat",
+    "word",
+    ""
+  ],
+  "heights": [
+    "ketinggian",
+    "word",
+    ""
+  ],
+  "heist": [
+    "pencurian",
+    "word",
+    ""
+  ],
+  "help": [
+    "bantuan",
+    "word",
+    ""
+  ],
+  "helps": [
+    "membantu",
+    "word",
+    ""
+  ],
+  "her": [
+    "dia",
+    "word",
+    ""
+  ],
+  "heritage": [
+    "warisan",
+    "word",
+    ""
+  ],
+  "high": [
+    "tinggi",
+    "word",
+    ""
+  ],
+  "higher": [
+    "lebih tinggi",
+    "word",
+    ""
+  ],
+  "hills": [
+    "perbukitan",
+    "word",
+    ""
+  ],
+  "him": [
+    "dia",
+    "word",
+    ""
+  ],
+  "his": [
+    "miliknya",
+    "word",
+    ""
+  ],
+  "hobbies": [
+    "hobi",
+    "word",
+    ""
+  ],
+  "home": [
+    "rumah",
+    "word",
+    ""
+  ],
+  "homes": [
+    "rumah",
+    "word",
+    ""
+  ],
+  "honest": [
+    "jujur",
+    "word",
+    ""
+  ],
+  "honey": [
+    "sayang",
+    "word",
+    ""
+  ],
+  "hoodies": [
+    "hoodie",
+    "word",
+    ""
+  ],
+  "host": [
+    "tuan rumah",
+    "word",
+    ""
+  ],
+  "hosting": [
+    "menjadi tuan rumah",
+    "word",
+    ""
+  ],
+  "hosts": [
+    "tuan rumah",
+    "word",
+    ""
+  ],
+  "hot": [
+    "panas",
+    "word",
+    ""
+  ],
+  "hours": [
+    "jam",
+    "word",
+    ""
+  ],
+  "houses": [
+    "rumah",
+    "word",
+    ""
+  ],
+  "how": [
+    "bagaimana",
+    "word",
+    ""
+  ],
+  "how's": [
+    "bagaimana",
+    "contraction",
+    "/haʊz/"
+  ],
+  "however": [
+    "namun",
+    "word",
+    ""
+  ],
+  "http": [
+    "http",
+    "word",
+    ""
+  ],
+  "human": [
+    "manusia",
+    "word",
+    ""
+  ],
+  "hurry": [
+    "cepat",
+    "word",
+    ""
+  ],
+  "husband": [
+    "suami",
+    "word",
+    ""
+  ],
+  "hypotheses": [
+    "hipotesis",
+    "word",
+    ""
+  ],
+  "i": [
+    "saya",
+    "word",
+    ""
+  ],
+  "i'm": [
+    "saya sedang / adalah",
+    "contraction",
+    "/aɪm/"
+  ],
+  "i've": [
+    "saya telah",
+    "contraction",
+    "/aɪv/"
+  ],
+  "icon": [
+    "ikon",
+    "word",
+    ""
+  ],
+  "ideal": [
+    "ideal",
+    "word",
+    ""
+  ],
+  "ideas": [
+    "ide",
+    "word",
+    ""
+  ],
+  "identical": [
+    "identik",
+    "word",
+    ""
+  ],
+  "if": [
+    "jika",
+    "word",
+    ""
+  ],
+  "ignore": [
+    "abaikan",
+    "word",
+    ""
+  ],
+  "immediately": [
+    "segera",
+    "word",
+    ""
+  ],
+  "impact": [
+    "dampak",
+    "word",
+    ""
+  ],
+  "improves": [
+    "membaik",
+    "word",
+    ""
+  ],
+  "impulse": [
+    "dorongan hati",
+    "word",
+    ""
+  ],
+  "in": [
+    "di",
+    "word",
+    ""
+  ],
+  "inch": [
+    "inci",
+    "word",
+    ""
+  ],
+  "incidents": [
+    "insiden",
+    "word",
+    ""
+  ],
+  "include": [
+    "termasuk",
+    "word",
+    ""
+  ],
+  "income": [
+    "pendapatan",
+    "word",
+    ""
+  ],
+  "incomplete": [
+    "tidak lengkap",
+    "word",
+    ""
+  ],
+  "independent": [
+    "mandiri",
+    "word",
+    ""
+  ],
+  "indirect": [
+    "tidak langsung",
+    "word",
+    ""
+  ],
+  "indonesia": [
+    "indonesia",
+    "word",
+    ""
+  ],
+  "industry": [
+    "industri",
+    "word",
+    ""
+  ],
+  "inference": [
+    "kesimpulan",
+    "word",
+    ""
+  ],
+  "informatics": [
+    "informatika",
+    "word",
+    ""
+  ],
+  "information": [
+    "informasi",
+    "word",
+    ""
+  ],
+  "infrastructure": [
+    "infrastruktur",
+    "word",
+    ""
+  ],
+  "infuriating": [
+    "menyebalkan",
+    "word",
+    ""
+  ],
+  "initial": [
+    "awal",
+    "word",
+    ""
+  ],
+  "innocent": [
+    "tidak bersalah",
+    "word",
+    ""
+  ],
+  "innovation": [
+    "inovasi",
+    "word",
+    ""
+  ],
+  "inside": [
+    "di dalam",
+    "word",
+    ""
+  ],
+  "inspect": [
+    "memeriksa",
+    "word",
+    ""
+  ],
+  "inspecting": [
+    "memeriksa",
+    "word",
+    ""
+  ],
+  "inspired": [
+    "terinspirasi",
+    "word",
+    ""
+  ],
+  "inspiring": [
+    "menginspirasi",
+    "word",
+    ""
+  ],
+  "install": [
+    "instal",
+    "word",
+    ""
+  ],
+  "instantaneously": [
+    "secara instan",
+    "word",
+    ""
+  ],
+  "instead": [
+    "sebagai gantinya",
+    "word",
+    ""
+  ],
+  "instruct": [
+    "menginstruksikan",
+    "word",
+    ""
+  ],
+  "instructions": [
+    "instruksi",
+    "word",
+    ""
+  ],
+  "integrity": [
+    "integritas",
+    "word",
+    ""
+  ],
+  "interactive": [
+    "interaktif",
+    "word",
+    ""
+  ],
+  "interests": [
+    "kepentingan",
+    "word",
+    ""
+  ],
+  "interface": [
+    "antarmuka",
+    "word",
+    ""
+  ],
+  "internal": [
+    "batin",
+    "word",
+    ""
+  ],
+  "international": [
+    "internasional",
+    "word",
+    ""
+  ],
+  "internet": [
+    "internet",
+    "word",
+    ""
+  ],
+  "interview": [
+    "wawancara",
+    "word",
+    ""
+  ],
+  "interviewer": [
+    "pewawancara",
+    "word",
+    ""
+  ],
+  "interviewers": [
+    "pewawancara",
+    "word",
+    ""
+  ],
+  "interviews": [
+    "wawancara",
+    "word",
+    ""
+  ],
+  "into": [
+    "ke dalam",
+    "word",
+    ""
+  ],
+  "introduce": [
+    "memperkenalkan",
+    "word",
+    ""
+  ],
+  "introduces": [
+    "memperkenalkan",
+    "word",
+    ""
+  ],
+  "intuitively": [
+    "secara intuitif",
+    "word",
+    ""
+  ],
+  "invest": [
+    "berinvestasi",
+    "word",
+    ""
+  ],
+  "investing": [
+    "berinvestasi",
+    "word",
+    ""
+  ],
+  "invites": [
+    "mengundang",
+    "word",
+    ""
+  ],
+  "iops": [
+    "ya",
+    "word",
+    ""
+  ],
+  "ip": [
+    "aku p",
+    "word",
+    ""
+  ],
+  "is": [
+    "adalah",
+    "word",
+    ""
+  ],
+  "isolation": [
+    "isolasi",
+    "word",
+    ""
+  ],
+  "issues": [
+    "masalah",
+    "word",
+    ""
+  ],
+  "it": [
+    "itu",
+    "word",
+    ""
+  ],
+  "it's": [
+    "itu adalah",
+    "contraction",
+    "/ɪts/"
+  ],
+  "item": [
+    "barang",
+    "word",
+    ""
+  ],
+  "items": [
+    "item",
+    "word",
+    ""
+  ],
+  "iteration": [
+    "iterasi",
+    "word",
+    ""
+  ],
+  "its": [
+    "itu",
+    "word",
+    ""
+  ],
+  "jeff": [
+    "jeff",
+    "word",
+    ""
+  ],
+  "job": [
+    "pekerjaan",
+    "word",
+    ""
+  ],
+  "jogging": [
+    "joging",
+    "word",
+    ""
+  ],
+  "joins": [
+    "bergabung",
+    "word",
+    ""
+  ],
+  "js": [
+    "js",
+    "word",
+    ""
+  ],
+  "jump": [
+    "melompat",
+    "word",
+    ""
+  ],
+  "just": [
+    "hanya",
+    "word",
+    ""
+  ],
+  "keep": [
+    "simpan",
+    "word",
+    ""
+  ],
+  "keeping": [
+    "menjaga",
+    "word",
+    ""
+  ],
+  "keeps": [
+    "terus",
+    "word",
+    ""
+  ],
+  "keys": [
+    "kunci",
+    "word",
+    ""
+  ],
+  "kirana": [
+    "kirana",
+    "word",
+    ""
+  ],
+  "know": [
+    "tahu",
+    "word",
+    ""
+  ],
+  "lab": [
+    "laboratorium",
+    "word",
+    ""
+  ],
+  "label": [
+    "label",
+    "word",
+    ""
+  ],
+  "landline": [
+    "telepon rumah",
+    "word",
+    ""
+  ],
+  "lapel": [
+    "kerah",
+    "word",
+    ""
+  ],
+  "laptop": [
+    "laptop",
+    "word",
+    ""
+  ],
+  "laptops": [
+    "laptop",
+    "word",
+    ""
+  ],
+  "larger": [
+    "lebih besar",
+    "word",
+    ""
+  ],
+  "last": [
+    "terakhir",
+    "word",
+    ""
+  ],
+  "lasting": [
+    "abadi",
+    "word",
+    ""
+  ],
+  "latency": [
+    "latensi",
+    "word",
+    ""
+  ],
+  "later": [
+    "nanti",
+    "word",
+    ""
+  ],
+  "launching": [
+    "peluncuran",
+    "word",
+    ""
+  ],
+  "layouts": [
+    "tata letak",
+    "word",
+    ""
+  ],
+  "leads": [
+    "mengarah",
+    "word",
+    ""
+  ],
+  "learner": [
+    "pembelajar",
+    "word",
+    ""
+  ],
+  "learners": [
+    "pelajar",
+    "word",
+    ""
+  ],
+  "learning": [
+    "belajar",
+    "word",
+    ""
+  ],
+  "lease": [
+    "sewa",
+    "word",
+    ""
+  ],
+  "least": [
+    "setidaknya",
+    "word",
+    ""
+  ],
+  "leave": [
+    "pergi",
+    "word",
+    ""
+  ],
+  "leaves": [
+    "daun",
+    "word",
+    ""
+  ],
+  "lecturer": [
+    "dosen",
+    "word",
+    ""
+  ],
+  "lecturers": [
+    "dosen",
+    "word",
+    ""
+  ],
+  "lectures": [
+    "kuliah",
+    "word",
+    ""
+  ],
+  "led": [
+    "dipimpin",
+    "word",
+    ""
+  ],
+  "left": [
+    "kiri",
+    "word",
+    ""
+  ],
+  "lemon": [
+    "lemon",
+    "word",
+    ""
+  ],
+  "lesson": [
+    "pelajaran",
+    "word",
+    ""
+  ],
+  "lia": [
+    "lia",
+    "word",
+    ""
+  ],
+  "life": [
+    "hidup",
+    "word",
+    ""
+  ],
+  "lifelong": [
+    "seumur hidup",
+    "word",
+    ""
+  ],
+  "lifestyle": [
+    "gaya hidup",
+    "word",
+    ""
+  ],
+  "like": [
+    "seperti",
+    "word",
+    ""
+  ],
+  "likes": [
+    "suka",
+    "word",
+    ""
+  ],
+  "line": [
+    "garis",
+    "word",
+    ""
+  ],
+  "link": [
+    "tautan",
+    "word",
+    ""
+  ],
+  "linked": [
+    "terhubung",
+    "word",
+    ""
+  ],
+  "list": [
+    "daftar",
+    "word",
+    ""
+  ],
+  "listening": [
+    "mendengarkan",
+    "word",
+    ""
+  ],
+  "little": [
+    "sedikit",
+    "word",
+    ""
+  ],
+  "live": [
+    "hidup",
+    "word",
+    ""
+  ],
+  "lived": [
+    "hidup",
+    "word",
+    ""
+  ],
+  "lives": [
+    "hidup",
+    "word",
+    ""
+  ],
+  "living": [
+    "hidup",
+    "word",
+    ""
+  ],
+  "local": [
+    "lokal",
+    "word",
+    ""
+  ],
+  "locally": [
+    "secara lokal",
+    "word",
+    ""
+  ],
+  "located": [
+    "terletak",
+    "word",
+    ""
+  ],
+  "lock": [
+    "mengunci",
+    "word",
+    ""
+  ],
+  "login": [
+    "masuk",
+    "word",
+    ""
+  ],
+  "logs": [
+    "log",
+    "word",
+    ""
+  ],
+  "lola": [
+    "haha",
+    "word",
+    ""
+  ],
+  "long": [
+    "panjang",
+    "word",
+    ""
+  ],
+  "longer": [
+    "lebih lama",
+    "word",
+    ""
+  ],
+  "look": [
+    "lihat",
+    "word",
+    ""
+  ],
+  "looking": [
+    "mencari",
+    "word",
+    ""
+  ],
+  "looser": [
+    "lebih longgar",
+    "word",
+    ""
+  ],
+  "lots": [
+    "banyak",
+    "word",
+    ""
+  ],
+  "love": [
+    "cinta",
+    "word",
+    ""
+  ],
+  "low": [
+    "rendah",
+    "word",
+    ""
+  ],
+  "lower": [
+    "lebih rendah",
+    "word",
+    ""
+  ],
+  "lunch": [
+    "makan siang",
+    "word",
+    ""
+  ],
+  "machine": [
+    "mesin",
+    "word",
+    ""
+  ],
+  "made": [
+    "dibuat",
+    "word",
+    ""
+  ],
+  "maintenance": [
+    "pemeliharaan",
+    "word",
+    ""
+  ],
+  "major": [
+    "utama",
+    "word",
+    ""
+  ],
+  "majoring": [
+    "jurusan",
+    "word",
+    ""
+  ],
+  "make": [
+    "membuat",
+    "word",
+    ""
+  ],
+  "makers": [
+    "pembuat",
+    "word",
+    ""
+  ],
+  "makes": [
+    "membuat",
+    "word",
+    ""
+  ],
+  "making": [
+    "membuat",
+    "word",
+    ""
+  ],
+  "malicious": [
+    "berbahaya",
+    "word",
+    ""
+  ],
+  "man": [
+    "laki-laki",
+    "word",
+    ""
+  ],
+  "management": [
+    "manajemen",
+    "word",
+    ""
+  ],
+  "managers": [
+    "manajer",
+    "word",
+    ""
+  ],
+  "manual": [
+    "panduan",
+    "word",
+    ""
+  ],
+  "many": [
+    "banyak",
+    "word",
+    ""
+  ],
+  "marek": [
+    "marek",
+    "word",
+    ""
+  ],
+  "markers": [
+    "penanda",
+    "word",
+    ""
+  ],
+  "marketers": [
+    "pemasar",
+    "word",
+    ""
+  ],
+  "marketing": [
+    "pemasaran",
+    "word",
+    ""
+  ],
+  "marketplaces": [
+    "pasar",
+    "word",
+    ""
+  ],
+  "match": [
+    "pertandingan",
+    "word",
+    ""
+  ],
+  "matching": [
+    "cocok",
+    "word",
+    ""
+  ],
+  "materials": [
+    "bahan",
+    "word",
+    ""
+  ],
+  "matte": [
+    "matte",
+    "word",
+    ""
+  ],
+  "matters": [
+    "penting",
+    "word",
+    ""
+  ],
+  "may": [
+    "mungkin",
+    "word",
+    ""
+  ],
+  "maya": [
+    "maya",
+    "word",
+    ""
+  ],
+  "me": [
+    "saya",
+    "word",
+    ""
+  ],
+  "meals": [
+    "makanan",
+    "word",
+    ""
+  ],
+  "means": [
+    "berarti",
+    "word",
+    ""
+  ],
+  "meanwhile": [
+    "sementara itu",
+    "word",
+    ""
+  ],
+  "measurable": [
+    "terukur",
+    "word",
+    ""
+  ],
+  "measurements": [
+    "pengukuran",
+    "word",
+    ""
+  ],
+  "meet": [
+    "bertemu",
+    "word",
+    ""
+  ],
+  "meeting": [
+    "pertemuan",
+    "word",
+    ""
+  ],
+  "meetings": [
+    "pertemuan",
+    "word",
+    ""
+  ],
+  "members": [
+    "anggota",
+    "word",
+    ""
+  ],
+  "memory": [
+    "memori",
+    "word",
+    ""
+  ],
+  "mention": [
+    "menyebutkan",
+    "word",
+    ""
+  ],
+  "mentor": [
+    "mentor",
+    "word",
+    ""
+  ],
+  "menu": [
+    "tidak bisa",
+    "word",
+    ""
+  ],
+  "message": [
+    "pesan",
+    "word",
+    ""
+  ],
+  "met": [
+    "bertemu",
+    "word",
+    ""
+  ],
+  "metropolitan": [
+    "metropolitan",
+    "word",
+    ""
+  ],
+  "microphone": [
+    "mikrofon",
+    "word",
+    ""
+  ],
+  "middle": [
+    "tengah",
+    "word",
+    ""
+  ],
+  "midnight": [
+    "tengah malam",
+    "word",
+    ""
+  ],
+  "might": [
+    "mungkin",
+    "word",
+    ""
+  ],
+  "migrating": [
+    "bermigrasi",
+    "word",
+    ""
+  ],
+  "migrations": [
+    "migrasi",
+    "word",
+    ""
+  ],
+  "milestone": [
+    "tonggak sejarah",
+    "word",
+    ""
+  ],
+  "million": [
+    "juta",
+    "word",
+    ""
+  ],
+  "minutes": [
+    "menit",
+    "word",
+    ""
+  ],
+  "miserable": [
+    "menyedihkan",
+    "word",
+    ""
+  ],
+  "missing": [
+    "hilang",
+    "word",
+    ""
+  ],
+  "mistakes": [
+    "kesalahan",
+    "word",
+    ""
+  ],
+  "misunderstandings": [
+    "kesalahpahaman",
+    "word",
+    ""
+  ],
+  "mixed": [
+    "dicampur",
+    "word",
+    ""
+  ],
+  "mobile": [
+    "seluler",
+    "word",
+    ""
+  ],
+  "modal": [
+    "modal",
+    "word",
+    ""
+  ],
+  "mode": [
+    "modus",
+    "word",
+    ""
+  ],
+  "modern": [
+    "modern",
+    "word",
+    ""
+  ],
+  "module": [
+    "modul",
+    "word",
+    ""
+  ],
+  "monitor": [
+    "memantau",
+    "word",
+    ""
+  ],
+  "month": [
+    "bulan",
+    "word",
+    ""
+  ],
+  "more": [
+    "lebih",
+    "word",
+    ""
+  ],
+  "moreover": [
+    "apalagi",
+    "word",
+    ""
+  ],
+  "morning": [
+    "pagi hari",
+    "word",
+    ""
+  ],
+  "mortem": [
+    "kematian",
+    "word",
+    ""
+  ],
+  "most": [
+    "paling",
+    "word",
+    ""
+  ],
+  "mother": [
+    "ibu",
+    "word",
+    ""
+  ],
+  "motif": [
+    "motif",
+    "word",
+    ""
+  ],
+  "motion": [
+    "gerak",
+    "word",
+    ""
+  ],
+  "motorcycle": [
+    "sepeda motor",
+    "word",
+    ""
+  ],
+  "much": [
+    "banyak",
+    "word",
+    ""
+  ],
+  "mug": [
+    "cangkir",
+    "word",
+    ""
+  ],
+  "multi": [
+    "multi",
+    "word",
+    ""
+  ],
+  "multimedia": [
+    "multimedia",
+    "word",
+    ""
+  ],
+  "municipalities": [
+    "kotamadya",
+    "word",
+    ""
+  ],
+  "must": [
+    "harus",
+    "word",
+    ""
+  ],
+  "mustn": [
+    "harus",
+    "word",
+    ""
+  ],
+  "my": [
+    "saya",
+    "word",
+    ""
+  ],
+  "myself": [
+    "diriku sendiri",
+    "word",
+    ""
+  ],
+  "name": [
+    "nama",
+    "word",
+    ""
+  ],
+  "naming": [
+    "penamaan",
+    "word",
+    ""
+  ],
+  "narrate": [
+    "menceritakan",
+    "word",
+    ""
+  ],
+  "narration": [
+    "narasi",
+    "word",
+    ""
+  ],
+  "natural": [
+    "alami",
+    "word",
+    ""
+  ],
+  "navigation": [
+    "navigasi",
+    "word",
+    ""
+  ],
+  "near": [
+    "dekat",
+    "word",
+    ""
+  ],
+  "nearly": [
+    "hampir",
+    "word",
+    ""
+  ],
+  "need": [
+    "membutuhkan",
+    "word",
+    ""
+  ],
+  "needed": [
+    "dibutuhkan",
+    "word",
+    ""
+  ],
+  "needs": [
+    "kebutuhan",
+    "word",
+    ""
+  ],
+  "network": [
+    "jaringan",
+    "word",
+    ""
+  ],
+  "networking": [
+    "jaringan",
+    "word",
+    ""
+  ],
+  "networks": [
+    "jaringan",
+    "word",
+    ""
+  ],
+  "new": [
+    "baru",
+    "word",
+    ""
+  ],
+  "next": [
+    "berikutnya",
+    "word",
+    ""
+  ],
+  "nice": [
+    "bagus",
+    "word",
+    ""
+  ],
+  "night": [
+    "malam",
+    "word",
+    ""
+  ],
+  "no": [
+    "tidak",
+    "word",
+    ""
+  ],
+  "nodes": [
+    "node",
+    "word",
+    ""
+  ],
+  "noisier": [
+    "lebih ribut",
+    "word",
+    ""
+  ],
+  "non": [
+    "bukan",
+    "word",
+    ""
+  ],
+  "normalized": [
+    "dinormalisasi",
+    "word",
+    ""
+  ],
+  "nosql": [
+    "nosql",
+    "word",
+    ""
+  ],
+  "not": [
+    "tidak",
+    "word",
+    ""
+  ],
+  "notes": [
+    "catatan",
+    "word",
+    ""
+  ],
+  "notice": [
+    "perhatikan",
+    "word",
+    ""
+  ],
+  "now": [
+    "sekarang",
+    "word",
+    ""
+  ],
+  "numeric": [
+    "numerik",
+    "word",
+    ""
+  ],
+  "numerical": [
+    "numerik",
+    "word",
+    ""
+  ],
+  "nvme": [
+    "nvme",
+    "word",
+    ""
+  ],
+  "obviously": [
+    "jelas",
+    "word",
+    ""
+  ],
+  "occurs": [
+    "terjadi",
+    "word",
+    ""
+  ],
+  "of": [
+    "dari",
+    "word",
+    ""
+  ],
+  "off": [
+    "mati",
+    "word",
+    ""
+  ],
+  "offer": [
+    "menawarkan",
+    "word",
+    ""
+  ],
+  "offering": [
+    "penawaran",
+    "word",
+    ""
+  ],
+  "offers": [
+    "penawaran",
+    "word",
+    ""
+  ],
+  "officer": [
+    "petugas",
+    "word",
+    ""
+  ],
+  "offs": [
+    "mati",
+    "word",
+    ""
+  ],
+  "often": [
+    "sering",
+    "word",
+    ""
+  ],
+  "oh": [
+    "oh",
+    "word",
+    ""
+  ],
+  "old": [
+    "tua",
+    "word",
+    ""
+  ],
+  "older": [
+    "lebih tua",
+    "word",
+    ""
+  ],
+  "on": [
+    "aktif",
+    "word",
+    ""
+  ],
+  "once": [
+    "sekali",
+    "word",
+    ""
+  ],
+  "one": [
+    "satu",
+    "word",
+    ""
+  ],
+  "ongoing": [
+    "sedang berlangsung",
+    "word",
+    ""
+  ],
+  "online": [
+    "daring",
+    "word",
+    ""
+  ],
+  "only": [
+    "saja",
+    "word",
+    ""
+  ],
+  "onto": [
+    "ke",
+    "word",
+    ""
+  ],
+  "operational": [
+    "operasional",
+    "word",
+    ""
+  ],
+  "or": [
+    "atau",
+    "word",
+    ""
+  ],
+  "oral": [
+    "lisan",
+    "word",
+    ""
+  ],
+  "organizations": [
+    "organisasi",
+    "word",
+    ""
+  ],
+  "organizes": [
+    "mengatur",
+    "word",
+    ""
+  ],
+  "orientation": [
+    "orientasi",
+    "word",
+    ""
+  ],
+  "other": [
+    "lainnya",
+    "word",
+    ""
+  ],
+  "others": [
+    "lainnya",
+    "word",
+    ""
+  ],
+  "our": [
+    "milik kita",
+    "word",
+    ""
+  ],
+  "out": [
+    "keluar",
+    "word",
+    ""
+  ],
+  "outage": [
+    "pemadaman listrik",
+    "word",
+    ""
+  ],
+  "outages": [
+    "pemadaman listrik",
+    "word",
+    ""
+  ],
+  "outcomes": [
+    "hasil",
+    "word",
+    ""
+  ],
+  "outlets": [
+    "outlet",
+    "word",
+    ""
+  ],
+  "output": [
+    "keluaran",
+    "word",
+    ""
+  ],
+  "outside": [
+    "di luar",
+    "word",
+    ""
+  ],
+  "over": [
+    "berakhir",
+    "word",
+    ""
+  ],
+  "overflow": [
+    "meluap",
+    "word",
+    ""
+  ],
+  "overtook": [
+    "menyusul",
+    "word",
+    ""
+  ],
+  "owner": [
+    "pemilik",
+    "word",
+    ""
+  ],
+  "owners": [
+    "pemilik",
+    "word",
+    ""
+  ],
+  "pacing": [
+    "mondar-mandir",
+    "word",
+    ""
+  ],
+  "packet": [
+    "paket",
+    "word",
+    ""
+  ],
+  "page": [
+    "halaman",
+    "word",
+    ""
+  ],
+  "paid": [
+    "dibayar",
+    "word",
+    ""
+  ],
+  "pain": [
+    "rasa sakit",
+    "word",
+    ""
+  ],
+  "panels": [
+    "panel",
+    "word",
+    ""
+  ],
+  "panic": [
+    "panik",
+    "word",
+    ""
+  ],
+  "park": [
+    "taman",
+    "word",
+    ""
+  ],
+  "passions": [
+    "nafsu",
+    "word",
+    ""
+  ],
+  "passive": [
+    "pasif",
+    "word",
+    ""
+  ],
+  "passwords": [
+    "kata sandi",
+    "word",
+    ""
+  ],
+  "past": [
+    "masa lalu",
+    "word",
+    ""
+  ],
+  "patch": [
+    "tambalan",
+    "word",
+    ""
+  ],
+  "patiently": [
+    "dengan sabar",
+    "word",
+    ""
+  ],
+  "pause": [
+    "jeda",
+    "word",
+    ""
+  ],
+  "pauses": [
+    "jeda",
+    "word",
+    ""
+  ],
+  "payloads": [
+    "muatan",
+    "word",
+    ""
+  ],
+  "payment": [
+    "pembayaran",
+    "word",
+    ""
+  ],
+  "peace": [
+    "kedamaian",
+    "word",
+    ""
+  ],
+  "peers": [
+    "teman sebaya",
+    "word",
+    ""
+  ],
+  "per": [
+    "per",
+    "word",
+    ""
+  ],
+  "perfect": [
+    "sempurna",
+    "word",
+    ""
+  ],
+  "performance": [
+    "kinerja",
+    "word",
+    ""
+  ],
+  "performer": [
+    "pemain",
+    "word",
+    ""
+  ],
+  "permissions": [
+    "izin",
+    "word",
+    ""
+  ],
+  "persistence": [
+    "ketekunan",
+    "word",
+    ""
+  ],
+  "peter": [
+    "petrus",
+    "word",
+    ""
+  ],
+  "phishing": [
+    "phishing",
+    "word",
+    ""
+  ],
+  "phone": [
+    "telepon",
+    "word",
+    ""
+  ],
+  "phones": [
+    "telepon",
+    "word",
+    ""
+  ],
+  "phonetic": [
+    "fonetik",
+    "word",
+    ""
+  ],
+  "pitch": [
+    "nada",
+    "word",
+    ""
+  ],
+  "pixel": [
+    "piksel",
+    "word",
+    ""
+  ],
+  "planners": [
+    "perencana",
+    "word",
+    ""
+  ],
+  "planning": [
+    "perencanaan",
+    "word",
+    ""
+  ],
+  "plans": [
+    "rencana",
+    "word",
+    ""
+  ],
+  "platform": [
+    "platform",
+    "word",
+    ""
+  ],
+  "platforms": [
+    "platform",
+    "word",
+    ""
+  ],
+  "play": [
+    "bermain",
+    "word",
+    ""
+  ],
+  "plenty": [
+    "banyak",
+    "word",
+    ""
+  ],
+  "point": [
+    "titik",
+    "word",
+    ""
+  ],
+  "points": [
+    "poin",
+    "word",
+    ""
+  ],
+  "politely": [
+    "dengan sopan",
+    "word",
+    ""
+  ],
+  "population": [
+    "populasi",
+    "word",
+    ""
+  ],
+  "port": [
+    "pelabuhan",
+    "word",
+    ""
+  ],
+  "portal": [
+    "portal",
+    "word",
+    ""
+  ],
+  "ports": [
+    "pelabuhan",
+    "word",
+    ""
+  ],
+  "possible": [
+    "mungkin",
+    "word",
+    ""
+  ],
+  "post": [
+    "posting",
+    "word",
+    ""
+  ],
+  "postgresql": [
+    "postgresql",
+    "word",
+    ""
+  ],
+  "pour": [
+    "tuangkan",
+    "word",
+    ""
+  ],
+  "power": [
+    "kekuatan",
+    "word",
+    ""
+  ],
+  "powered": [
+    "bertenaga",
+    "word",
+    ""
+  ],
+  "practice": [
+    "berlatih",
+    "word",
+    ""
+  ],
+  "practices": [
+    "praktik",
+    "word",
+    ""
+  ],
+  "prays": [
+    "berdoa",
+    "word",
+    ""
+  ],
+  "pre": [
+    "pra",
+    "word",
+    ""
+  ],
+  "precise": [
+    "tepat",
+    "word",
+    ""
+  ],
+  "predictable": [
+    "dapat diprediksi",
+    "word",
+    ""
+  ],
+  "prefer": [
+    "lebih suka",
+    "word",
+    ""
+  ],
+  "preferences": [
+    "preferensi",
+    "word",
+    ""
+  ],
+  "prefers": [
+    "lebih suka",
+    "word",
+    ""
+  ],
+  "prepares": [
+    "bersiap",
+    "word",
+    ""
+  ],
+  "presentation": [
+    "presentasi",
+    "word",
+    ""
+  ],
+  "presenters": [
+    "presenter",
+    "word",
+    ""
+  ],
+  "presenting": [
+    "menyajikan",
+    "word",
+    ""
+  ],
+  "pretending": [
+    "berpura-pura",
+    "word",
+    ""
+  ],
+  "prevent": [
+    "mencegah",
+    "word",
+    ""
+  ],
+  "preventative": [
+    "preventif",
+    "word",
+    ""
+  ],
+  "prevents": [
+    "mencegah",
+    "word",
+    ""
+  ],
+  "pricing": [
+    "penetapan harga",
+    "word",
+    ""
+  ],
+  "pride": [
+    "kebanggaan",
+    "word",
+    ""
+  ],
+  "primary": [
+    "utama",
+    "word",
+    ""
+  ],
+  "printed": [
+    "dicetak",
+    "word",
+    ""
+  ],
+  "priorities": [
+    "prioritas",
+    "word",
+    ""
+  ],
+  "private": [
+    "pribadi",
+    "word",
+    ""
+  ],
+  "proactively": [
+    "secara proaktif",
+    "word",
+    ""
+  ],
+  "problem": [
+    "masalah",
+    "word",
+    ""
+  ],
+  "problems": [
+    "masalah",
+    "word",
+    ""
+  ],
+  "processed": [
+    "diproses",
+    "word",
+    ""
+  ],
+  "processor": [
+    "prosesor",
+    "word",
+    ""
+  ],
+  "producer": [
+    "produser",
+    "word",
+    ""
+  ],
+  "product": [
+    "produk",
+    "word",
+    ""
+  ],
+  "production": [
+    "produksi",
+    "word",
+    ""
+  ],
+  "productivity": [
+    "produktivitas",
+    "word",
+    ""
+  ],
+  "professional": [
+    "profesional",
+    "word",
+    ""
+  ],
+  "professionalism": [
+    "profesionalisme",
+    "word",
+    ""
+  ],
+  "professionals": [
+    "profesional",
+    "word",
+    ""
+  ],
+  "programming": [
+    "pemrograman",
+    "word",
+    ""
+  ],
+  "progress": [
+    "kemajuan",
+    "word",
+    ""
+  ],
+  "project": [
+    "proyek",
+    "word",
+    ""
+  ],
+  "projector": [
+    "proyektor",
+    "word",
+    ""
+  ],
+  "projects": [
+    "proyek",
+    "word",
+    ""
+  ],
+  "promises": [
+    "janji",
+    "word",
+    ""
+  ],
+  "property": [
+    "properti",
+    "word",
+    ""
+  ],
+  "protect": [
+    "melindungi",
+    "word",
+    ""
+  ],
+  "protocols": [
+    "protokol",
+    "word",
+    ""
+  ],
+  "prototyping": [
+    "pembuatan prototipe",
+    "word",
+    ""
+  ],
+  "prove": [
+    "buktikan",
+    "word",
+    ""
+  ],
+  "provisioned": [
+    "disediakan",
+    "word",
+    ""
+  ],
+  "public": [
+    "publik",
+    "word",
+    ""
+  ],
+  "pull": [
+    "tarik",
+    "word",
+    ""
+  ],
+  "punch": [
+    "pukulan",
+    "word",
+    ""
+  ],
+  "purchasing": [
+    "pembelian",
+    "word",
+    ""
+  ],
+  "qualities": [
+    "kualitas",
+    "word",
+    ""
+  ],
+  "quality": [
+    "kualitas",
+    "word",
+    ""
+  ],
+  "quantum": [
+    "kuantum",
+    "word",
+    ""
+  ],
+  "quarter": [
+    "seperempat",
+    "word",
+    ""
+  ],
+  "query": [
+    "permintaan",
+    "word",
+    ""
+  ],
+  "question": [
+    "pertanyaan",
+    "word",
+    ""
+  ],
+  "questionnaires": [
+    "kuesioner",
+    "word",
+    ""
+  ],
+  "quick": [
+    "cepat",
+    "word",
+    ""
+  ],
+  "quickly": [
+    "dengan cepat",
+    "word",
+    ""
+  ],
+  "quiet": [
+    "tenang",
+    "word",
+    ""
+  ],
+  "rainwater": [
+    "air hujan",
+    "word",
+    ""
+  ],
+  "ram": [
+    "ram",
+    "word",
+    ""
+  ],
+  "rambling": [
+    "bertele-tele",
+    "word",
+    ""
+  ],
+  "rapid": [
+    "cepat",
+    "word",
+    ""
+  ],
+  "rapidly": [
+    "dengan cepat",
+    "word",
+    ""
+  ],
+  "rarely": [
+    "jarang",
+    "word",
+    ""
+  ],
+  "rather": [
+    "sebaliknya",
+    "word",
+    ""
+  ],
+  "ratings": [
+    "peringkat",
+    "word",
+    ""
+  ],
+  "raw": [
+    "mentah",
+    "word",
+    ""
+  ],
+  "rdbms": [
+    "rdbms",
+    "word",
+    ""
+  ],
+  "re": [
+    "kembali",
+    "word",
+    ""
+  ],
+  "reach": [
+    "mencapai",
+    "word",
+    ""
+  ],
+  "readable": [
+    "dapat dibaca",
+    "word",
+    ""
+  ],
+  "reading": [
+    "membaca",
+    "word",
+    ""
+  ],
+  "ready": [
+    "siap",
+    "word",
+    ""
+  ],
+  "real": [
+    "nyata",
+    "word",
+    ""
+  ],
+  "really": [
+    "sungguh",
+    "word",
+    ""
+  ],
+  "reason": [
+    "alasan",
+    "word",
+    ""
+  ],
+  "reasoning": [
+    "penalaran",
+    "word",
+    ""
+  ],
+  "receives": [
+    "menerima",
+    "word",
+    ""
+  ],
+  "recipes": [
+    "resep",
+    "word",
+    ""
+  ],
+  "records": [
+    "catatan",
+    "word",
+    ""
+  ],
+  "recruiters": [
+    "perekrut",
+    "word",
+    ""
+  ],
+  "redecorated": [
+    "didekorasi ulang",
+    "word",
+    ""
+  ],
+  "reduced": [
+    "berkurang",
+    "word",
+    ""
+  ],
+  "refactoring": [
+    "pemfaktoran ulang",
+    "word",
+    ""
+  ],
+  "references": [
+    "referensi",
+    "word",
+    ""
+  ],
+  "regretted": [
+    "menyesal",
+    "word",
+    ""
+  ],
+  "regular": [
+    "teratur",
+    "word",
+    ""
+  ],
+  "relational": [
+    "relasional",
+    "word",
+    ""
+  ],
+  "relax": [
+    "bersantai",
+    "word",
+    ""
+  ],
+  "reliability": [
+    "keandalan",
+    "word",
+    ""
+  ],
+  "reliable": [
+    "dapat diandalkan",
+    "word",
+    ""
+  ],
+  "relies": [
+    "bergantung",
+    "word",
+    ""
+  ],
+  "rely": [
+    "mengandalkan",
+    "word",
+    ""
+  ],
+  "relying": [
+    "mengandalkan",
+    "word",
+    ""
+  ],
+  "remains": [
+    "tetap",
+    "word",
+    ""
+  ],
+  "remember": [
+    "ingat",
+    "word",
+    ""
+  ],
+  "remote": [
+    "terpencil",
+    "word",
+    ""
+  ],
+  "rendering": [
+    "rendering",
+    "word",
+    ""
+  ],
+  "renders": [
+    "merender",
+    "word",
+    ""
+  ],
+  "renewal": [
+    "pembaharuan",
+    "word",
+    ""
+  ],
+  "rent": [
+    "menyewa",
+    "word",
+    ""
+  ],
+  "report": [
+    "laporan",
+    "word",
+    ""
+  ],
+  "reporting": [
+    "pelaporan",
+    "word",
+    ""
+  ],
+  "reports": [
+    "laporan",
+    "word",
+    ""
+  ],
+  "requesting": [
+    "meminta",
+    "word",
+    ""
+  ],
+  "requests": [
+    "permintaan",
+    "word",
+    ""
+  ],
+  "require": [
+    "membutuhkan",
+    "word",
+    ""
+  ],
+  "requires": [
+    "membutuhkan",
+    "word",
+    ""
+  ],
+  "researchers": [
+    "peneliti",
+    "word",
+    ""
+  ],
+  "residential": [
+    "perumahan",
+    "word",
+    ""
+  ],
+  "resilience": [
+    "ketahanan",
+    "word",
+    ""
+  ],
+  "resistant": [
+    "tahan",
+    "word",
+    ""
+  ],
+  "resolver": [
+    "penyelesai",
+    "word",
+    ""
+  ],
+  "responding": [
+    "merespons",
+    "word",
+    ""
+  ],
+  "response": [
+    "tanggapan",
+    "word",
+    ""
+  ],
+  "responsiveness": [
+    "daya tanggap",
+    "word",
+    ""
+  ],
+  "restarts": [
+    "dimulai ulang",
+    "word",
+    ""
+  ],
+  "restaurant": [
+    "restoran",
+    "word",
+    ""
+  ],
+  "resting": [
+    "beristirahat",
+    "word",
+    ""
+  ],
+  "returning": [
+    "kembali",
+    "word",
+    ""
+  ],
+  "review": [
+    "ulasan",
+    "word",
+    ""
+  ],
+  "reviews": [
+    "ulasan",
+    "word",
+    ""
+  ],
+  "rian": [
+    "rian",
+    "word",
+    ""
+  ],
+  "rice": [
+    "nasi",
+    "word",
+    ""
+  ],
+  "rich": [
+    "kaya",
+    "word",
+    ""
+  ],
+  "riding": [
+    "berkuda",
+    "word",
+    ""
+  ],
+  "right": [
+    "benar",
+    "word",
+    ""
+  ],
+  "rigor": [
+    "ketelitian",
+    "word",
+    ""
+  ],
+  "robotics": [
+    "robotika",
+    "word",
+    ""
+  ],
+  "rock": [
+    "batu",
+    "word",
+    ""
+  ],
+  "rolled": [
+    "terguling",
+    "word",
+    ""
+  ],
+  "roof": [
+    "atap",
+    "word",
+    ""
+  ],
+  "rooftop": [
+    "atap",
+    "word",
+    ""
+  ],
+  "room": [
+    "kamar",
+    "word",
+    ""
+  ],
+  "rooms": [
+    "kamar",
+    "word",
+    ""
+  ],
+  "root": [
+    "akar",
+    "word",
+    ""
+  ],
+  "rose": [
+    "bangkit",
+    "word",
+    ""
+  ],
+  "roughly": [
+    "secara kasar",
+    "word",
+    ""
+  ],
+  "router": [
+    "router",
+    "word",
+    ""
+  ],
+  "routers": [
+    "router",
+    "word",
+    ""
+  ],
+  "routine": [
+    "rutin",
+    "word",
+    ""
+  ],
+  "row": [
+    "baris",
+    "word",
+    ""
+  ],
+  "rules": [
+    "aturan",
+    "word",
+    ""
+  ],
+  "running": [
+    "berlari",
+    "word",
+    ""
+  ],
+  "runs": [
+    "berjalan",
+    "word",
+    ""
+  ],
+  "rushed": [
+    "bergegas",
+    "word",
+    ""
+  ],
+  "said": [
+    "kata",
+    "word",
+    ""
+  ],
+  "salary": [
+    "gaji",
+    "word",
+    ""
+  ],
+  "sale": [
+    "penjualan",
+    "word",
+    ""
+  ],
+  "salespeople": [
+    "tenaga penjualan",
+    "word",
+    ""
+  ],
+  "salmon": [
+    "ikan salmon",
+    "word",
+    ""
+  ],
+  "same": [
+    "sama",
+    "word",
+    ""
+  ],
+  "satisfaction": [
+    "kepuasan",
+    "word",
+    ""
+  ],
+  "saturdays": [
+    "hari sabtu",
+    "word",
+    ""
+  ],
+  "save": [
+    "simpan",
+    "word",
+    ""
+  ],
+  "saves": [
+    "menyimpan",
+    "word",
+    ""
+  ],
+  "saving": [
+    "menabung",
+    "word",
+    ""
+  ],
+  "saw": [
+    "melihat",
+    "word",
+    ""
+  ],
+  "saying": [
+    "mengatakan",
+    "word",
+    ""
+  ],
+  "says": [
+    "mengatakan",
+    "word",
+    ""
+  ],
+  "scalable": [
+    "terukur",
+    "word",
+    ""
+  ],
+  "scenes": [
+    "adegan",
+    "word",
+    ""
+  ],
+  "schedule": [
+    "jadwal",
+    "word",
+    ""
+  ],
+  "schema": [
+    "skema",
+    "word",
+    ""
+  ],
+  "screen": [
+    "layar",
+    "word",
+    ""
+  ],
+  "screens": [
+    "layar",
+    "word",
+    ""
+  ],
+  "seagle": [
+    "burung laut",
+    "word",
+    ""
+  ],
+  "searched": [
+    "mencari",
+    "word",
+    ""
+  ],
+  "seating": [
+    "tempat duduk",
+    "word",
+    ""
+  ],
+  "second": [
+    "kedua",
+    "word",
+    ""
+  ],
+  "sections": [
+    "bagian",
+    "word",
+    ""
+  ],
+  "security": [
+    "keamanan",
+    "word",
+    ""
+  ],
+  "select": [
+    "pilih",
+    "word",
+    ""
+  ],
+  "selecting": [
+    "memilih",
+    "word",
+    ""
+  ],
+  "seller": [
+    "penjual",
+    "word",
+    ""
+  ],
+  "semester": [
+    "semester",
+    "word",
+    ""
+  ],
+  "semicolon": [
+    "titik koma",
+    "word",
+    ""
+  ],
+  "senders": [
+    "pengirim",
+    "word",
+    ""
+  ],
+  "sends": [
+    "mengirimkan",
+    "word",
+    ""
+  ],
+  "senior": [
+    "senior",
+    "word",
+    ""
+  ],
+  "separates": [
+    "memisahkan",
+    "word",
+    ""
+  ],
+  "sequence": [
+    "urutan",
+    "word",
+    ""
+  ],
+  "sequential": [
+    "berurutan",
+    "word",
+    ""
+  ],
+  "serve": [
+    "melayani",
+    "word",
+    ""
+  ],
+  "server": [
+    "server",
+    "word",
+    ""
+  ],
+  "serverless": [
+    "tanpa server",
+    "word",
+    ""
+  ],
+  "servers": [
+    "server",
+    "word",
+    ""
+  ],
+  "service": [
+    "layanan",
+    "word",
+    ""
+  ],
+  "services": [
+    "layanan",
+    "word",
+    ""
+  ],
+  "sessions": [
+    "sesi",
+    "word",
+    ""
+  ],
+  "settings": [
+    "pengaturan",
+    "word",
+    ""
+  ],
+  "several": [
+    "beberapa",
+    "word",
+    ""
+  ],
+  "severity": [
+    "tingkat keparahan",
+    "word",
+    ""
+  ],
+  "shall": [
+    "akan",
+    "word",
+    ""
+  ],
+  "shapes": [
+    "bentuk",
+    "word",
+    ""
+  ],
+  "share": [
+    "berbagi",
+    "word",
+    ""
+  ],
+  "shared": [
+    "dibagikan",
+    "word",
+    ""
+  ],
+  "sharp": [
+    "tajam",
+    "word",
+    ""
+  ],
+  "she": [
+    "dia",
+    "word",
+    ""
+  ],
+  "she's": [
+    "dia (pr) adalah",
+    "contraction",
+    "/ʃiːz/"
+  ],
+  "shifts": [
+    "bergeser",
+    "word",
+    ""
+  ],
+  "shirt": [
+    "kemeja",
+    "word",
+    ""
+  ],
+  "shirts": [
+    "kemeja",
+    "word",
+    ""
+  ],
+  "short": [
+    "pendek",
+    "word",
+    ""
+  ],
+  "shorter": [
+    "lebih pendek",
+    "word",
+    ""
+  ],
+  "should": [
+    "seharusnya",
+    "word",
+    ""
+  ],
+  "show": [
+    "menunjukkan",
+    "word",
+    ""
+  ],
+  "showcase": [
+    "menampilkan",
+    "word",
+    ""
+  ],
+  "shower": [
+    "mandi",
+    "word",
+    ""
+  ],
+  "showing": [
+    "menunjukkan",
+    "word",
+    ""
+  ],
+  "shows": [
+    "menunjukkan",
+    "word",
+    ""
+  ],
+  "side": [
+    "samping",
+    "word",
+    ""
+  ],
+  "signals": [
+    "sinyal",
+    "word",
+    ""
+  ],
+  "signing": [
+    "penandatanganan",
+    "word",
+    ""
+  ],
+  "silent": [
+    "diam",
+    "word",
+    ""
+  ],
+  "simple": [
+    "sederhana",
+    "word",
+    ""
+  ],
+  "simplicity": [
+    "kesederhanaan",
+    "word",
+    ""
+  ],
+  "simultaneously": [
+    "secara bersamaan",
+    "word",
+    ""
+  ],
+  "single": [
+    "lajang",
+    "word",
+    ""
+  ],
+  "sites": [
+    "situs",
+    "word",
+    ""
+  ],
+  "sitting": [
+    "duduk",
+    "word",
+    ""
+  ],
+  "six": [
+    "enam",
+    "word",
+    ""
+  ],
+  "skill": [
+    "keterampilan",
+    "word",
+    ""
+  ],
+  "skills": [
+    "keterampilan",
+    "word",
+    ""
+  ],
+  "skip": [
+    "lewati",
+    "word",
+    ""
+  ],
+  "skylight": [
+    "jendela atap",
+    "word",
+    ""
+  ],
+  "skyscrapers": [
+    "gedung pencakar langit",
+    "word",
+    ""
+  ],
+  "sleep": [
+    "tidur",
+    "word",
+    ""
+  ],
+  "slides": [
+    "slide",
+    "word",
+    ""
+  ],
+  "slogans": [
+    "slogan",
+    "word",
+    ""
+  ],
+  "slowly": [
+    "perlahan",
+    "word",
+    ""
+  ],
+  "small": [
+    "kecil",
+    "word",
+    ""
+  ],
+  "smaller": [
+    "lebih kecil",
+    "word",
+    ""
+  ],
+  "smart": [
+    "pintar",
+    "word",
+    ""
+  ],
+  "smartphones": [
+    "ponsel pintar",
+    "word",
+    ""
+  ],
+  "snack": [
+    "camilan",
+    "word",
+    ""
+  ],
+  "sneakers": [
+    "sepatu kets",
+    "word",
+    ""
+  ],
+  "so": [
+    "jadi",
+    "word",
+    ""
+  ],
+  "software": [
+    "perangkat lunak",
+    "word",
+    ""
+  ],
+  "solar": [
+    "surya",
+    "word",
+    ""
+  ],
+  "sold": [
+    "terjual",
+    "word",
+    ""
+  ],
+  "solve": [
+    "memecahkan",
+    "word",
+    ""
+  ],
+  "solves": [
+    "memecahkan",
+    "word",
+    ""
+  ],
+  "solving": [
+    "penyelesaian",
+    "word",
+    ""
+  ],
+  "some": [
+    "beberapa",
+    "word",
+    ""
+  ],
+  "somebody": [
+    "seseorang",
+    "word",
+    ""
+  ],
+  "someone": [
+    "seseorang",
+    "word",
+    ""
+  ],
+  "something": [
+    "sesuatu",
+    "word",
+    ""
+  ],
+  "sooner": [
+    "lebih cepat",
+    "word",
+    ""
+  ],
+  "soothing": [
+    "menenangkan",
+    "word",
+    ""
+  ],
+  "sore": [
+    "sakit",
+    "word",
+    ""
+  ],
+  "sound": [
+    "suara",
+    "word",
+    ""
+  ],
+  "source": [
+    "sumber",
+    "word",
+    ""
+  ],
+  "space": [
+    "ruang",
+    "word",
+    ""
+  ],
+  "spaces": [
+    "spasi",
+    "word",
+    ""
+  ],
+  "speaking": [
+    "berbicara",
+    "word",
+    ""
+  ],
+  "specialists": [
+    "spesialis",
+    "word",
+    ""
+  ],
+  "specialized": [
+    "terspesialisasi",
+    "word",
+    ""
+  ],
+  "specifications": [
+    "spesifikasi",
+    "word",
+    ""
+  ],
+  "speed": [
+    "kecepatan",
+    "word",
+    ""
+  ],
+  "spend": [
+    "menghabiskan",
+    "word",
+    ""
+  ],
+  "spending": [
+    "pembelanjaan",
+    "word",
+    ""
+  ],
+  "sport": [
+    "olahraga",
+    "word",
+    ""
+  ],
+  "spots": [
+    "bintik-bintik",
+    "word",
+    ""
+  ],
+  "sprint": [
+    "lari cepat",
+    "word",
+    ""
+  ],
+  "sql": [
+    "sql",
+    "word",
+    ""
+  ],
+  "sqlite": [
+    "sqlite",
+    "word",
+    ""
+  ],
+  "squeeze": [
+    "memeras",
+    "word",
+    ""
+  ],
+  "ssl": [
+    "sl",
+    "word",
+    ""
+  ],
+  "stability": [
+    "stabilitas",
+    "word",
+    ""
+  ],
+  "stack": [
+    "tumpukan",
+    "word",
+    ""
+  ],
+  "staff": [
+    "staf",
+    "word",
+    ""
+  ],
+  "stakeholders": [
+    "pemangku kepentingan",
+    "word",
+    ""
+  ],
+  "stale": [
+    "basi",
+    "word",
+    ""
+  ],
+  "stand": [
+    "berdiri",
+    "word",
+    ""
+  ],
+  "standard": [
+    "standar",
+    "word",
+    ""
+  ],
+  "stands": [
+    "berdiri",
+    "word",
+    ""
+  ],
+  "star": [
+    "bintang",
+    "word",
+    ""
+  ],
+  "staring": [
+    "menatap",
+    "word",
+    ""
+  ],
+  "start": [
+    "mulai",
+    "word",
+    ""
+  ],
+  "starts": [
+    "dimulai",
+    "word",
+    ""
+  ],
+  "stated": [
+    "menyatakan",
+    "word",
+    ""
+  ],
+  "static": [
+    "statis",
+    "word",
+    ""
+  ],
+  "stay": [
+    "tinggal",
+    "word",
+    ""
+  ],
+  "staying": [
+    "tinggal",
+    "word",
+    ""
+  ],
+  "steadily": [
+    "terus-menerus",
+    "word",
+    ""
+  ],
+  "steady": [
+    "stabil",
+    "word",
+    ""
+  ],
+  "step": [
+    "langkah",
+    "word",
+    ""
+  ],
+  "steps": [
+    "langkah",
+    "word",
+    ""
+  ],
+  "still": [
+    "masih",
+    "word",
+    ""
+  ],
+  "stir": [
+    "aduk",
+    "word",
+    ""
+  ],
+  "stopped": [
+    "berhenti",
+    "word",
+    ""
+  ],
+  "stores": [
+    "toko",
+    "word",
+    ""
+  ],
+  "stories": [
+    "cerita",
+    "word",
+    ""
+  ],
+  "story": [
+    "cerita",
+    "word",
+    ""
+  ],
+  "straight": [
+    "lurus",
+    "word",
+    ""
+  ],
+  "strain": [
+    "ketegangan",
+    "word",
+    ""
+  ],
+  "stress": [
+    "stres",
+    "word",
+    ""
+  ],
+  "stretching": [
+    "peregangan",
+    "word",
+    ""
+  ],
+  "strict": [
+    "ketat",
+    "word",
+    ""
+  ],
+  "strictly": [
+    "secara ketat",
+    "word",
+    ""
+  ],
+  "strong": [
+    "kuat",
+    "word",
+    ""
+  ],
+  "structured": [
+    "terstruktur",
+    "word",
+    ""
+  ],
+  "student": [
+    "pelajar",
+    "word",
+    ""
+  ],
+  "students": [
+    "siswa",
+    "word",
+    ""
+  ],
+  "studies": [
+    "studi",
+    "word",
+    ""
+  ],
+  "studio": [
+    "studio",
+    "word",
+    ""
+  ],
+  "study": [
+    "belajar",
+    "word",
+    ""
+  ],
+  "studying": [
+    "sedang belajar",
+    "word",
+    ""
+  ],
+  "stunt": [
+    "aksi",
+    "word",
+    ""
+  ],
+  "style": [
+    "gaya",
+    "word",
+    ""
+  ],
+  "subject": [
+    "subjek",
+    "word",
+    ""
+  ],
+  "subjects": [
+    "mata pelajaran",
+    "word",
+    ""
+  ],
+  "submitted": [
+    "diserahkan",
+    "word",
+    ""
+  ],
+  "subtle": [
+    "halus",
+    "word",
+    ""
+  ],
+  "subway": [
+    "kereta bawah tanah",
+    "word",
+    ""
+  ],
+  "succeed": [
+    "berhasil",
+    "word",
+    ""
+  ],
+  "succinctly": [
+    "secara ringkas",
+    "word",
+    ""
+  ],
+  "such": [
+    "seperti itu",
+    "word",
+    ""
+  ],
+  "suddenly": [
+    "tiba-tiba",
+    "word",
+    ""
+  ],
+  "sugary": [
+    "manis",
+    "word",
+    ""
+  ],
+  "summarizing": [
+    "merangkum",
+    "word",
+    ""
+  ],
+  "sunday": [
+    "minggu",
+    "word",
+    ""
+  ],
+  "superior": [
+    "unggul",
+    "word",
+    ""
+  ],
+  "support": [
+    "dukungan",
+    "word",
+    ""
+  ],
+  "supportive": [
+    "mendukung",
+    "word",
+    ""
+  ],
+  "suspicious": [
+    "mencurigakan",
+    "word",
+    ""
+  ],
+  "sustainable": [
+    "berkelanjutan",
+    "word",
+    ""
+  ],
+  "switches": [
+    "saklar",
+    "word",
+    ""
+  ],
+  "sylvie": [
+    "sylvie",
+    "word",
+    ""
+  ],
+  "syntax": [
+    "sintaksis",
+    "word",
+    ""
+  ],
+  "system": [
+    "sistem",
+    "word",
+    ""
+  ],
+  "systems": [
+    "sistem",
+    "word",
+    ""
+  ],
+  "table": [
+    "meja",
+    "word",
+    ""
+  ],
+  "tables": [
+    "tabel",
+    "word",
+    ""
+  ],
+  "take": [
+    "ambil",
+    "word",
+    ""
+  ],
+  "takes": [
+    "dibutuhkan",
+    "word",
+    ""
+  ],
+  "tanks": [
+    "tank",
+    "word",
+    ""
+  ],
+  "task": [
+    "tugas",
+    "word",
+    ""
+  ],
+  "tasty": [
+    "enak",
+    "word",
+    ""
+  ],
+  "tea": [
+    "teh",
+    "word",
+    ""
+  ],
+  "teach": [
+    "mengajar",
+    "word",
+    ""
+  ],
+  "teacher": [
+    "guru",
+    "word",
+    ""
+  ],
+  "team": [
+    "tim",
+    "word",
+    ""
+  ],
+  "teammates": [
+    "rekan satu tim",
+    "word",
+    ""
+  ],
+  "teams": [
+    "tim",
+    "word",
+    ""
+  ],
+  "teamwork": [
+    "kerja tim",
+    "word",
+    ""
+  ],
+  "teaspoons": [
+    "sendok teh",
+    "word",
+    ""
+  ],
+  "technical": [
+    "teknis",
+    "word",
+    ""
+  ],
+  "technicians": [
+    "teknisi",
+    "word",
+    ""
+  ],
+  "technology": [
+    "teknologi",
+    "word",
+    ""
+  ],
+  "telemetry": [
+    "telemetri",
+    "word",
+    ""
+  ],
+  "tells": [
+    "memberitahu",
+    "word",
+    ""
+  ],
+  "ten": [
+    "sepuluh",
+    "word",
+    ""
+  ],
+  "tenant": [
+    "penyewa",
+    "word",
+    ""
+  ],
+  "tense": [
+    "tegang",
+    "word",
+    ""
+  ],
+  "term": [
+    "istilah",
+    "word",
+    ""
+  ],
+  "terrible": [
+    "mengerikan",
+    "word",
+    ""
+  ],
+  "test": [
+    "tes",
+    "word",
+    ""
+  ],
+  "tested": [
+    "diuji",
+    "word",
+    ""
+  ],
+  "tests": [
+    "tes",
+    "word",
+    ""
+  ],
+  "than": [
+    "dari",
+    "word",
+    ""
+  ],
+  "thank": [
+    "terima kasih",
+    "word",
+    ""
+  ],
+  "that": [
+    "itu",
+    "word",
+    ""
+  ],
+  "that's": [
+    "itu adalah",
+    "contraction",
+    "/ðæts/"
+  ],
+  "the": [
+    "itu",
+    "word",
+    ""
+  ],
+  "their": [
+    "mereka",
+    "word",
+    ""
+  ],
+  "them": [
+    "mereka",
+    "word",
+    ""
+  ],
+  "theme": [
+    "tema",
+    "word",
+    ""
+  ],
+  "then": [
+    "lalu",
+    "word",
+    ""
+  ],
+  "there": [
+    "di sana",
+    "word",
+    ""
+  ],
+  "thermal": [
+    "termal",
+    "word",
+    ""
+  ],
+  "these": [
+    "ini",
+    "word",
+    ""
+  ],
+  "they": [
+    "mereka",
+    "word",
+    ""
+  ],
+  "things": [
+    "hal",
+    "word",
+    ""
+  ],
+  "third": [
+    "ketiga",
+    "word",
+    ""
+  ],
+  "thirty": [
+    "tiga puluh",
+    "word",
+    ""
+  ],
+  "this": [
+    "ini",
+    "word",
+    ""
+  ],
+  "thoroughly": [
+    "secara menyeluruh",
+    "word",
+    ""
+  ],
+  "though": [
+    "meskipun begitu",
+    "word",
+    ""
+  ],
+  "thought": [
+    "pikir",
+    "word",
+    ""
+  ],
+  "threw": [
+    "melemparkan",
+    "word",
+    ""
+  ],
+  "thriller": [
+    "film thriller",
+    "word",
+    ""
+  ],
+  "throttling": [
+    "pembatasan",
+    "word",
+    ""
+  ],
+  "through": [
+    "melalui",
+    "word",
+    ""
+  ],
+  "throughout": [
+    "sepanjang",
+    "word",
+    ""
+  ],
+  "ticket": [
+    "tiket",
+    "word",
+    ""
+  ],
+  "tied": [
+    "terikat",
+    "word",
+    ""
+  ],
+  "time": [
+    "waktu",
+    "word",
+    ""
+  ],
+  "timeline": [
+    "garis waktu",
+    "word",
+    ""
+  ],
+  "timeouts": [
+    "batas waktu",
+    "word",
+    ""
+  ],
+  "timer": [
+    "pengatur waktu",
+    "word",
+    ""
+  ],
+  "timestamp": [
+    "stempel waktu",
+    "word",
+    ""
+  ],
+  "tired": [
+    "lelah",
+    "word",
+    ""
+  ],
+  "to": [
+    "untuk",
+    "word",
+    ""
+  ],
+  "toast": [
+    "bersulang",
+    "word",
+    ""
+  ],
+  "today": [
+    "hari ini",
+    "word",
+    ""
+  ],
+  "together": [
+    "bersama-sama",
+    "word",
+    ""
+  ],
+  "toggle": [
+    "beralih",
+    "word",
+    ""
+  ],
+  "tolerances": [
+    "toleransi",
+    "word",
+    ""
+  ],
+  "tolerates": [
+    "mentolerir",
+    "word",
+    ""
+  ],
+  "tomorrow": [
+    "besok",
+    "word",
+    ""
+  ],
+  "tongue": [
+    "lidah",
+    "word",
+    ""
+  ],
+  "too": [
+    "juga",
+    "word",
+    ""
+  ],
+  "top": [
+    "atas",
+    "word",
+    ""
+  ],
+  "toronto": [
+    "toronto",
+    "word",
+    ""
+  ],
+  "touch": [
+    "sentuh",
+    "word",
+    ""
+  ],
+  "toward": [
+    "menuju",
+    "word",
+    ""
+  ],
+  "tracking": [
+    "pelacakan",
+    "word",
+    ""
+  ],
+  "trade": [
+    "perdagangan",
+    "word",
+    ""
+  ],
+  "traffic": [
+    "lalu lintas",
+    "word",
+    ""
+  ],
+  "train": [
+    "melatih",
+    "word",
+    ""
+  ],
+  "transaction": [
+    "transaksi",
+    "word",
+    ""
+  ],
+  "transform": [
+    "mengubah",
+    "word",
+    ""
+  ],
+  "transit": [
+    "transit",
+    "word",
+    ""
+  ],
+  "transitioning": [
+    "transisi",
+    "word",
+    ""
+  ],
+  "transitions": [
+    "transisi",
+    "word",
+    ""
+  ],
+  "translate": [
+    "menerjemahkan",
+    "word",
+    ""
+  ],
+  "translates": [
+    "diterjemahkan",
+    "word",
+    ""
+  ],
+  "transparently": [
+    "secara transparan",
+    "word",
+    ""
+  ],
+  "transport": [
+    "transportasi",
+    "word",
+    ""
+  ],
+  "traps": [
+    "perangkap",
+    "word",
+    ""
+  ],
+  "travel": [
+    "perjalanan",
+    "word",
+    ""
+  ],
+  "treat": [
+    "memperlakukan",
+    "word",
+    ""
+  ],
+  "treating": [
+    "mengobati",
+    "word",
+    ""
+  ],
+  "trends": [
+    "tren",
+    "word",
+    ""
+  ],
+  "tried": [
+    "mencoba",
+    "word",
+    ""
+  ],
+  "trip": [
+    "perjalanan",
+    "word",
+    ""
+  ],
+  "troubleshoot": [
+    "memecahkan masalah",
+    "word",
+    ""
+  ],
+  "trust": [
+    "kepercayaan",
+    "word",
+    ""
+  ],
+  "trustworthy": [
+    "dapat dipercaya",
+    "word",
+    ""
+  ],
+  "try": [
+    "mencoba",
+    "word",
+    ""
+  ],
+  "turn": [
+    "belok",
+    "word",
+    ""
+  ],
+  "turns": [
+    "ternyata",
+    "word",
+    ""
+  ],
+  "tutoring": [
+    "bimbingan belajar",
+    "word",
+    ""
+  ],
+  "twenty": [
+    "dua puluh",
+    "word",
+    ""
+  ],
+  "two": [
+    "dua",
+    "word",
+    ""
+  ],
+  "ucic": [
+    "ucic",
+    "word",
+    ""
+  ],
+  "ui": [
+    "ui",
+    "word",
+    ""
+  ],
+  "unauthorized": [
+    "tidak sah",
+    "word",
+    ""
+  ],
+  "under": [
+    "di bawah",
+    "word",
+    ""
+  ],
+  "underlying": [
+    "mendasari",
+    "word",
+    ""
+  ],
+  "understand": [
+    "mengerti",
+    "word",
+    ""
+  ],
+  "unfamiliar": [
+    "asing",
+    "word",
+    ""
+  ],
+  "unhappiness": [
+    "ketidakbahagiaan",
+    "word",
+    ""
+  ],
+  "universally": [
+    "secara universal",
+    "word",
+    ""
+  ],
+  "university": [
+    "universitas",
+    "word",
+    ""
+  ],
+  "unnecessary": [
+    "tidak perlu",
+    "word",
+    ""
+  ],
+  "unstructured": [
+    "tidak terstruktur",
+    "word",
+    ""
+  ],
+  "until": [
+    "sampai",
+    "word",
+    ""
+  ],
+  "unverified": [
+    "belum terverifikasi",
+    "word",
+    ""
+  ],
+  "up": [
+    "naik",
+    "word",
+    ""
+  ],
+  "uploads": [
+    "unggahan",
+    "word",
+    ""
+  ],
+  "ups": [
+    "up",
+    "word",
+    ""
+  ],
+  "uptime": [
+    "waktu aktif",
+    "word",
+    ""
+  ],
+  "urban": [
+    "perkotaan",
+    "word",
+    ""
+  ],
+  "us": [
+    "kita",
+    "word",
+    ""
+  ],
+  "usage": [
+    "penggunaan",
+    "word",
+    ""
+  ],
+  "usb": [
+    "usb",
+    "word",
+    ""
+  ],
+  "use": [
+    "gunakan",
+    "word",
+    ""
+  ],
+  "user": [
+    "pengguna",
+    "word",
+    ""
+  ],
+  "users": [
+    "pengguna",
+    "word",
+    ""
+  ],
+  "uses": [
+    "kegunaan",
+    "word",
+    ""
+  ],
+  "usually": [
+    "biasanya",
+    "word",
+    ""
+  ],
+  "utc": [
+    "utc",
+    "word",
+    ""
+  ],
+  "ux": [
+    "ux",
+    "word",
+    ""
+  ],
+  "vague": [
+    "tidak jelas",
+    "word",
+    ""
+  ],
+  "validating": [
+    "memvalidasi",
+    "word",
+    ""
+  ],
+  "validation": [
+    "validasi",
+    "word",
+    ""
+  ],
+  "ve": [
+    "sudah",
+    "word",
+    ""
+  ],
+  "vegetables": [
+    "sayuran",
+    "word",
+    ""
+  ],
+  "verify": [
+    "verifikasi",
+    "word",
+    ""
+  ],
+  "versus": [
+    "versus",
+    "word",
+    ""
+  ],
+  "very": [
+    "sangat",
+    "word",
+    ""
+  ],
+  "via": [
+    "melalui",
+    "word",
+    ""
+  ],
+  "viewers": [
+    "pemirsa",
+    "word",
+    ""
+  ],
+  "viewport": [
+    "area pandang",
+    "word",
+    ""
+  ],
+  "viewports": [
+    "area pandang",
+    "word",
+    ""
+  ],
+  "virtual": [
+    "maya",
+    "word",
+    ""
+  ],
+  "visibility": [
+    "visibilitas",
+    "word",
+    ""
+  ],
+  "visual": [
+    "visual",
+    "word",
+    ""
+  ],
+  "visuals": [
+    "visual",
+    "word",
+    ""
+  ],
+  "vocal": [
+    "vokal",
+    "word",
+    ""
+  ],
+  "voice": [
+    "suara",
+    "word",
+    ""
+  ],
+  "vowel": [
+    "vokal",
+    "word",
+    ""
+  ],
+  "vram": [
+    "vram",
+    "word",
+    ""
+  ],
+  "waits": [
+    "menunggu",
+    "word",
+    ""
+  ],
+  "wakes": [
+    "bangun",
+    "word",
+    ""
+  ],
+  "walk": [
+    "berjalan",
+    "word",
+    ""
+  ],
+  "walked": [
+    "berjalan",
+    "word",
+    ""
+  ],
+  "walks": [
+    "berjalan",
+    "word",
+    ""
+  ],
+  "want": [
+    "inginkan",
+    "word",
+    ""
+  ],
+  "warm": [
+    "hangat",
+    "word",
+    ""
+  ],
+  "warranty": [
+    "garansi",
+    "word",
+    ""
+  ],
+  "was": [
+    "adalah",
+    "word",
+    ""
+  ],
+  "water": [
+    "air",
+    "word",
+    ""
+  ],
+  "we": [
+    "kita",
+    "word",
+    ""
+  ],
+  "we're": [
+    "kita sedang / adalah",
+    "contraction",
+    "/wɪr/"
+  ],
+  "weak": [
+    "lemah",
+    "word",
+    ""
+  ],
+  "wearing": [
+    "memakai",
+    "word",
+    ""
+  ],
+  "web": [
+    "web",
+    "word",
+    ""
+  ],
+  "webgl": [
+    "webgl",
+    "word",
+    ""
+  ],
+  "website": [
+    "situs web",
+    "word",
+    ""
+  ],
+  "websocket": [
+    "soket web",
+    "word",
+    ""
+  ],
+  "wednesday": [
+    "rabu",
+    "word",
+    ""
+  ],
+  "week": [
+    "minggu",
+    "word",
+    ""
+  ],
+  "weekday": [
+    "hari kerja",
+    "word",
+    ""
+  ],
+  "weekdays": [
+    "hari kerja",
+    "word",
+    ""
+  ],
+  "weekends": [
+    "akhir pekan",
+    "word",
+    ""
+  ],
+  "well": [
+    "baik",
+    "word",
+    ""
+  ],
+  "were": [
+    "adalah",
+    "word",
+    ""
+  ],
+  "what": [
+    "apa",
+    "word",
+    ""
+  ],
+  "what's": [
+    "apa itu",
+    "contraction",
+    "/wʌts/"
+  ],
+  "when": [
+    "kapan",
+    "word",
+    ""
+  ],
+  "whenever": [
+    "kapanpun",
+    "word",
+    ""
+  ],
+  "where": [
+    "dimana",
+    "word",
+    ""
+  ],
+  "whereas": [
+    "sedangkan",
+    "word",
+    ""
+  ],
+  "whether": [
+    "apakah",
+    "word",
+    ""
+  ],
+  "which": [
+    "yang mana",
+    "word",
+    ""
+  ],
+  "while": [
+    "sementara",
+    "word",
+    ""
+  ],
+  "who": [
+    "siapa",
+    "word",
+    ""
+  ],
+  "whose": [
+    "milik siapa",
+    "word",
+    ""
+  ],
+  "why": [
+    "mengapa",
+    "word",
+    ""
+  ],
+  "wi": [
+    "wi",
+    "word",
+    ""
+  ],
+  "wib": [
+    "wib",
+    "word",
+    ""
+  ],
+  "widths": [
+    "lebar",
+    "word",
+    ""
+  ],
+  "will": [
+    "akan",
+    "word",
+    ""
+  ],
+  "wire": [
+    "kawat",
+    "word",
+    ""
+  ],
+  "wireless": [
+    "nirkabel",
+    "word",
+    ""
+  ],
+  "with": [
+    "dengan",
+    "word",
+    ""
+  ],
+  "within": [
+    "di dalam",
+    "word",
+    ""
+  ],
+  "without": [
+    "tanpa",
+    "word",
+    ""
+  ],
+  "woman": [
+    "wanita",
+    "word",
+    ""
+  ],
+  "won": [
+    "menang",
+    "word",
+    ""
+  ],
+  "won't": [
+    "tidak akan",
+    "contraction",
+    "/woʊnt/"
+  ],
+  "work": [
+    "bekerja",
+    "word",
+    ""
+  ],
+  "workflows": [
+    "alur kerja",
+    "word",
+    ""
+  ],
+  "workload": [
+    "beban kerja",
+    "word",
+    ""
+  ],
+  "works": [
+    "bekerja",
+    "word",
+    ""
+  ],
+  "workstations": [
+    "stasiun kerja",
+    "word",
+    ""
+  ],
+  "worsens": [
+    "memburuk",
+    "word",
+    ""
+  ],
+  "worth": [
+    "bernilai",
+    "word",
+    ""
+  ],
+  "would": [
+    "akan",
+    "word",
+    ""
+  ],
+  "write": [
+    "menulis",
+    "word",
+    ""
+  ],
+  "writes": [
+    "menulis",
+    "word",
+    ""
+  ],
+  "written": [
+    "tertulis",
+    "word",
+    ""
+  ],
+  "yeah": [
+    "ya",
+    "word",
+    ""
+  ],
+  "year": [
+    "tahun",
+    "word",
+    ""
+  ],
+  "years": [
+    "tahun",
+    "word",
+    ""
+  ],
+  "yes": [
+    "ya",
+    "word",
+    ""
+  ],
+  "yet": [
+    "belum",
+    "word",
+    ""
+  ],
+  "yields": [
+    "hasil",
+    "word",
+    ""
+  ],
+  "york": [
+    "york",
+    "word",
+    ""
+  ],
+  "you": [
+    "kamu",
+    "word",
+    ""
+  ],
+  "you're": [
+    "kamu adalah",
+    "contraction",
+    "/jʊr/"
+  ],
+  "your": [
+    "milikmu",
+    "word",
+    ""
+  ],
+  "zero": [
+    "nol",
+    "word",
+    ""
+  ]
+}

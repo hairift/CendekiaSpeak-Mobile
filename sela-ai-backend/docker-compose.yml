@@ -1,0 +1,15 @@
+services:
+  sela-ai-backend:
+    build: .
+    container_name: cendekiaspeak-sela-ai
+    restart: unless-stopped
+    ports:
+      - "${PORT:-51000}:${PORT:-51000}"
+    environment:
+      - PORT=${PORT:-51000}
+      - SELA_DEFAULT_MAC_ADDR=${SELA_DEFAULT_MAC_ADDR:-00:00:00:00:00:dd}
+      - SELA_COACH_MAC_ADDR=${SELA_COACH_MAC_ADDR:-00:00:00:00:00:ee}
+      - TURN_SERVER_URL=${TURN_SERVER_URL:-}
+      - TURN_USERNAME=${TURN_USERNAME:-}
+      - TURN_PASSWORD=${TURN_PASSWORD:-}
+      - TURN_SECRET=${TURN_SECRET:-}

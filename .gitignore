@@ -1,0 +1,29 @@
+# Dependensi dan artefak build Expo / React Native
+aplikasi-mobile/node_modules/
+aplikasi-mobile/.expo/
+aplikasi-mobile/dist/
+aplikasi-mobile/web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Python & Backend Sela AI
+sela-ai-backend/.venv/
+sela-ai-backend/__pycache__/
+sela-ai-backend/src/**/__pycache__/
+sela-ai-backend/data/*.db
+sela-ai-backend/data/*.db-journal
+sela-ai-backend/data/*.db-wal
+*.pyc
+
+# Rekaman audio perkuliahan lokal (privasi dosen, tetap tersimpan di komputer lokal)
+Rekaman/
+
+# Environment & sistem
+.env
+.env.local
+.DS_Store
+Thumbs.db

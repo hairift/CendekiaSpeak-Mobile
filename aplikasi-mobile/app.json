@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "CendekiaSpeak",
+    "slug": "cendekiaspeak-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/ikon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/ikon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F8F7F4"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "id.ac.ucic.cendekiaspeak"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/ikon.png",
+        "backgroundColor": "#F8F7F4"
+      },
+      "package": "id.ac.ucic.cendekiaspeak",
+      "permissions": [
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/ikon.png"
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-font"
+    ]
+  }
+}
