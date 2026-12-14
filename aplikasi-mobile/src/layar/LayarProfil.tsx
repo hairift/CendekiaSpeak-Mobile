@@ -235,12 +235,14 @@ export function LayarProfil({
         </View>
 
         <Text style={[gaya.labelInput, { color: palet.teksSekunder }]}>
-          Alamat Server Sela AI
+          Server Sela AI Opsional (kosongkan untuk Mode All-in-One Mandiri)
         </Text>
         <TextInput
           value={teksServer}
           onChangeText={setTeksServer}
           autoCapitalize="none"
+          placeholder="Kosong = All-in-One Cloud Langsung"
+          placeholderTextColor={palet.teksRedup}
           style={[
             gaya.input,
             { backgroundColor: palet.latar, borderColor: palet.garis, color: palet.teksUtama },

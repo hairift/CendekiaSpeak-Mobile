@@ -3,7 +3,13 @@ aplikasi-mobile/node_modules/
 aplikasi-mobile/.expo/
 aplikasi-mobile/dist/
 aplikasi-mobile/web-build/
+aplikasi-mobile/android/
+aplikasi-mobile/ios/
+aplikasi-mobile/release/
 *.jks
+*.keystore
+*.apk
+*.aab
 *.p8
 *.p12
 *.key

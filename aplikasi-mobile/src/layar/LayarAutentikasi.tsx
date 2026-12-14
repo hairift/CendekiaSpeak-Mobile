@@ -12,10 +12,8 @@ import {
   View,
 } from "react-native";
 import {
-  ambilUrlServer,
   daftarAkunBaru,
   masukAkun,
-  simpanUrlServer,
 } from "../layanan/apiKlien";
 import type { PaletWarna } from "../tema/paletWarna";
 import type { LevelBahasa, ProfilPengguna } from "../tipe/modelData";
@@ -52,9 +50,6 @@ export function LayarAutentikasi({
   const [levelBahasa, setLevelBahasa] = useState<LevelBahasa>("menengah");
   const [sedangProses, setSedangProses] = useState(false);
   const [pesanGalat, setPesanGalat] = useState<string | null>(null);
-  const [bukaAturServer, setBukaAturServer] = useState(false);
-  const [teksServer, setTeksServer] = useState(ambilUrlServer());
-  const [infoServer, setInfoServer] = useState<string | null>(null);
 
   const kirimFormulir = async () => {
     setPesanGalat(null);
@@ -80,12 +75,6 @@ export function LayarAutentikasi({
     } finally {
       setSedangProses(false);
     }
-  };
-
-  const terapkanServer = async () => {
-    const tersimpan = await simpanUrlServer(teksServer);
-    setTeksServer(tersimpan);
-    setInfoServer(`Server aktif: ${tersimpan}`);
   };
 
   return (
@@ -325,57 +314,6 @@ export function LayarAutentikasi({
             )}
           </Pressable>
         </View>
-
-        <Pressable
-          onPress={() => setBukaAturServer(!bukaAturServer)}
-          style={gaya.tombolServerHalus}
-        >
-          <Ionicons name="server-outline" size={16} color={palet.teksRedup} />
-          <Text style={[gaya.teksServerHalus, { color: palet.teksRedup }]}>
-            {bukaAturServer ? "Tutup Pengaturan Server" : "Atur Alamat Server Lokal"}
-          </Text>
-        </Pressable>
-
-        {bukaAturServer && (
-          <View
-            style={[
-              gaya.kartuServer,
-              { backgroundColor: palet.permukaan, borderColor: palet.garis },
-            ]}
-          >
-            <Text style={[gaya.labelInput, { color: palet.teksSekunder }]}>
-              Alamat Backend Sela AI (isi IP Wi-Fi laptop jika dibuka di HP)
-            </Text>
-            <TextInput
-              value={teksServer}
-              onChangeText={setTeksServer}
-              autoCapitalize="none"
-              placeholder="http://192.168.1.10:51000"
-              placeholderTextColor={palet.teksRedup}
-              style={[
-                gaya.kotakInput,
-                {
-                  backgroundColor: palet.latar,
-                  borderColor: palet.garis,
-                  color: palet.teksUtama,
-                },
-              ]}
-            />
-            <Pressable
-              onPress={terapkanServer}
-              style={[gaya.tombolSimpanServer, { borderColor: palet.utama }]}
-            >
-              <Text style={{ color: palet.utama, fontWeight: "600", fontSize: 13 }}>
-                Simpan Alamat Server
-              </Text>
-            </Pressable>
-            {infoServer && (
-              <Text style={{ color: palet.sukses, fontSize: 12, marginTop: 6 }}>
-                {infoServer}
-              </Text>
-            )}
-          </View>
-        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );

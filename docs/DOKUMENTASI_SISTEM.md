@@ -4,20 +4,20 @@ Dokumen teknis ini merangkum arsitektur perangkat lunak, rancangan basis data SQ
 
 ---
 
-## 1. Arsitektur Sistem Mobile
+## 1. Arsitektur Sistem Mobile (All-in-One Mandiri)
 
-Aplikasi memisahkan antarmuka pengguna mobile lintas platform (`aplikasi-mobile/`) dari layanan pemrosesan suara real-time, sintesis ucapan neural, indeks kamus masif, dan penyimpanan basis data (`sela-ai-backend/`).
+CendekiaSpeak Mobile dirancang agar pengguna cukup memasang berkas **Android `.APK`** tanpa memerlukan server laptop menyala. Seluruh data inti (akun lokal, progres, 51 unit kurikulum, 362 katalog video, 140 soal TOEFL ITP, dan 1.542 arti Indonesia) terbundel langsung di dalam APK, sedangkan aset 3D (`ai-sela.glb`), video MP4, PDF modul, kamus online, dan percakapan suara **Sela AI Cloud** diakses langsung lewat internet. Backend Python (`sela-ai-backend/`) tetap tersedia secara opsional untuk pratinjau desktop WebRTC dan sintesis lokal Supertonic ONNX (`F1`-`F5`).
 
 ```mermaid
 flowchart LR
-    Pengguna["Mahasiswa & Dosen (Android / iOS / Mobile Web)"] --> App["aplikasi-mobile (React Native + Expo SDK 52)"]
-    App -->|"REST JSON + Bearer Token"| Api["sela-ai-backend/src/mobile_api.py (Port 51000)"]
-    App -->|"WebView / IFrame"| Studio3D["Studio 3D Sela (/studio-3d-sela: Three.js + wawa-lipsync)"]
-    Studio3D -->|"WebRTC Audio + DataChannel"| WebRTC["SelaAiServer + Identity Voice Guard"]
-    Api --> DB[("SQLite cendekiaspeak_mobile.db")]
-    Api --> Lex[("english-600k.txt.gz (645.534 kata)")]
-    Api --> Statis["Data Statis (51 Unit, 362 Video, 140 TOEFL)"]
-    Api --> TTS["Supertonic ONNX Female TTS (F1-F5)"]
+    Pengguna["Mahasiswa & Dosen (Android APK)"] --> App["aplikasi-mobile (React Native + Expo SDK 52)"]
+    App --> LocalDB[("Penyimpanan Perangkat (Akun, Progres, TOEFL, Kartu)")]
+    App --> Bundel["Data Terbundel 0ms (51 Unit, 362 Video, 140 TOEFL, Kamus ID)"]
+    App --> TTS["Audio Perempuan Bawaan (expo-speech / Supertonic Opsional)"]
+    App -->|"WebSocket Opus Langsung"| SelaCloud["Sela AI Cloud (OTA + Voice Guard di Perangkat)"]
+    App -->|"WebView HTTPS"| Studio3D["Studio 3D Sela (Three.js RoomEnvironment + WebCodecs Opus + Lip-Sync)"]
+    Studio3D -->|"jsDelivr CDN 24/7"| Media["Aset 3D ai-sela.glb, 22 Klip MP4, 3 PDF UCIC"]
+    App -->|"API Publik Gratis"| Dict["Datamuse 600rb+ Kata & Free Dictionary API"]
     App -->|"Tautan Eksternal"| GForm["5 Google Form Penelitian (Pre/Post, SUS, UAT, Validasi)"]
 ```
 
@@ -130,10 +130,10 @@ sequenceDiagram
 
 ## 5. Hasil Verifikasi Otomatis (Mobile `390 x 844`, Terang & Gelap)
 
-1. **Kompilasi & Pemeriksaan Tipe**: `py_compile` (0 galat), `tsc --noEmit` (0 galat), `expo export --platform web` (426 modul terbundel bersih).
+1. **Kompilasi & Pemeriksaan Tipe**: `py_compile` (0 galat), `tsc --noEmit` (0 galat), `expo export --platform web` (434 modul terbundel bersih), dan build **Android APK Release** (`gradlew assembleRelease`) siap pasang di perangkat Android.
 2. **Pengujian E2E Headless Chromium (`390 x 844`, `deviceScaleFactor: 2`)**:
    - **0 `console.error`**, **0 `pageerror`**, dan **0 overflow horizontal** (`scrollWidth === 390` pada seluruh 11 tangkapan layar).
-   - Verifikasi visual memastikan pencahayaan 3D Sela tidak silau pada Mode Terang maupun Mode Gelap, tombol jeda animasi telah dihapus total, dan 5 tautan Google Form penelitian terpisah rapi pada layar Profil.
+   - Verifikasi visual memastikan pencahayaan 3D Sela ber-`RoomEnvironment` tampil cerah alami (tidak gelap dan tidak silau) pada Mode Terang maupun Mode Gelap, tombol jeda animasi telah dihapus total, dan 5 tautan Google Form penelitian terpisah rapi pada layar Profil.
 
 ### Galeri Tangkapan Layar Verifikasi
 

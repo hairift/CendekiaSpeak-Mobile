@@ -20,7 +20,7 @@ import {
   ambilKatalogVideo,
   ambilKurikulum,
   ambilProgresUnit,
-  ambilUrlServer,
+  ambilUrlMedia,
   hapusKartuKosakata,
   hentikanSuaraSupertonic,
   jelajahKamus,
@@ -348,7 +348,7 @@ export function LayarBelajar({
           {infoSemesterDipilih?.filePdf && (
             <Pressable
               onPress={() =>
-                Linking.openURL(`${ambilUrlServer()}${infoSemesterDipilih.filePdf}`)
+                Linking.openURL(ambilUrlMedia(infoSemesterDipilih.filePdf || ""))
               }
               style={[
                 gaya.barisPdf,
@@ -1072,14 +1072,14 @@ export function LayarBelajar({
                   )
                 ) : Platform.OS === "web" ? (
                   React.createElement("video", {
-                    src: `${ambilUrlServer()}${videoTerpilih.videoUrl}`,
+                    src: ambilUrlMedia(videoTerpilih.videoUrl),
                     controls: true,
                     playsInline: true,
                     style: { width: "100%", height: 220, borderRadius: 14, backgroundColor: "#000" },
                   })
                 ) : (
                   <Video
-                    source={{ uri: `${ambilUrlServer()}${videoTerpilih.videoUrl}` }}
+                    source={{ uri: ambilUrlMedia(videoTerpilih.videoUrl) }}
                     useNativeControls
                     resizeMode={ResizeMode.CONTAIN}
                     style={{ width: "100%", height: 220, borderRadius: 14, backgroundColor: "#000" }}
