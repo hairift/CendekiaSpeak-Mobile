@@ -130,7 +130,7 @@ sequenceDiagram
 
 ## 5. Hasil Verifikasi Otomatis (Mobile `390 x 844`, Terang & Gelap)
 
-1. **Kompilasi & Pemeriksaan Tipe**: `py_compile` (0 galat), `tsc --noEmit` (0 galat), `expo export --platform web` (434 modul terbundel bersih), dan build **Android APK Release** (`gradlew assembleRelease`) siap pasang di perangkat Android.
+1. **Kompilasi & Pemeriksaan Tipe**: `py_compile` (0 galat), `tsc --noEmit` (0 galat), `expo export --platform web` (434 modul terbundel bersih), dan build **Android APK Release v1.2.0** (`30,98 MB`, tanda tangan `v1+v2+v3` dengan keystore rilis resmi, `useLegacyPackaging=true`, teruji `adb install` `Success` pada Android 16).
 2. **Pengujian E2E Headless Chromium (`390 x 844`, `deviceScaleFactor: 2`)**:
    - **0 `console.error`**, **0 `pageerror`**, dan **0 overflow horizontal** (`scrollWidth === 390` pada seluruh 11 tangkapan layar).
    - Verifikasi visual memastikan pencahayaan 3D Sela ber-`RoomEnvironment` tampil cerah alami (tidak gelap dan tidak silau) pada Mode Terang maupun Mode Gelap, tombol jeda animasi telah dihapus total, dan 5 tautan Google Form penelitian terpisah rapi pada layar Profil.

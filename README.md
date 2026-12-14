@@ -9,7 +9,7 @@ Aplikasi ini dirancang **100% All-in-One dan gratis tanpa perlu menyalakan lapto
 ## Unduh & Pasang Aplikasi Android (`.APK`)
 
 1. Buka halaman **GitHub Releases**: https://github.com/hairift/CendekiaSpeak-Mobile/releases/latest
-2. Unduh berkas **`CendekiaSpeak-Mobile-v1.1.0.apk`**.
+2. Unduh berkas **`CendekiaSpeak-Mobile-v1.2.0.apk`** (bertanda tangan rilis v1+v2+v3 & kompatibel Android 7 hingga Android 16).
 3. Buka berkas `.apk` di ponsel Android Anda (aktifkan izin *Install unknown apps* bila diminta), lalu buka **CendekiaSpeak** dan buat akun langsung di aplikasi.
 4. Tidak memerlukan laptop menyala, tidak memerlukan kunci API berbayar, dan tidak memerlukan pengaturan server manual.
 
