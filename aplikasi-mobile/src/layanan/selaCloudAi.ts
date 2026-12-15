@@ -1,31 +1,15 @@
-import * as Speech from "expo-speech";
-
 // Klien langsung Sela AI Cloud (OTA + WebSocket Opus) langsung dari HP Android tanpa server laptop.
 const URL_OTA_CLOUD = "https://api.tenclass.net/xiaozhi/ota/";
 const MAC_GURU_INGGRIS = "00:00:00:00:00:dd";
 const ID_KLIEN_TETAP = "8c7b3f5e-4f2d-5a1b-9c8e-7d6f5a4b3c2d";
 
-const POLA_BOCOR_IDENTITAS =
-  /(?:xiao\s*zhi|xiaozhi|小智|虾哥|not\s+sela|actually\s+my\s+name\s+is\s+(?!sela)|i'?m\s+not\s+sela)/i;
-const POLA_TANYA_SIAPA =
-  /\b(?:who\s+are\s+you|what(?:'s|\s+is)\s+your\s+name|introduce\s+yourself|siapa\s+kamu|nama\s+kamu)\b/i;
-
-export function bersihkanIdentitasSela(teks: string): string {
-  if (!teks) return "";
-  let bersih = teks.replace(
-    /(?:actually,?\s*)?(?:it'?s|i\s*am|i'm|my\s+name\s+is)\s+(?:xiao\s*zhi|xiaozhi)[^.!?]*[.!?]?/gi,
-    "I'm Sela, your English conversation partner!"
-  );
-  bersih = bersih.replace(/\bnot\s+sela[~!.]*/gi, "Sela, ready to practice English with you!");
-  bersih = bersih.replace(/\b(?:xiao\s*zhi|xiaozhi)\b/gi, "Sela");
-  bersih = bersih.replace(/小智/g, "Sela").replace(/虾哥/g, "CendekiaSpeak");
-  bersih = bersih.replace(/\u2014/g, ", ");
-  return bersih.trim();
+function brand(text: string) {
+  return text.replace(/xiao\s*zhi|小智|虾哥/gi, "Sela").trim();
 }
-
 function arrayBufferKeB64(buffer: ArrayBuffer): string {
   const bytes = new Uint8Array(buffer);
-  const huruf = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  const huruf =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   let hasil = "";
   let i = 0;
   for (; i + 2 < bytes.length; i += 3) {
@@ -48,7 +32,8 @@ function arrayBufferKeB64(buffer: ArrayBuffer): string {
 }
 
 function b64KeUint8(b64: string): Uint8Array {
-  const huruf = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  const huruf =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   const bersih = b64.replace(/=+$/, "");
   const panjang = Math.floor((bersih.length * 3) / 4);
   const keluar = new Uint8Array(panjang);
@@ -79,22 +64,24 @@ export interface PenanganSelaCloud {
 type WebSocketNativeCtor = new (
   url: string,
   protocols?: string | string[] | null,
-  options?: { headers?: Record<string, string> }
+  options?: { headers?: Record<string, string> },
 ) => WebSocket;
 
 export class KlienSelaCloudLangsung {
   private ws: WebSocket | null = null;
   private idSesi = "";
   private sampleRateKeluar = 24000;
-  private redamOpusKalimatIni = false;
+
   private penangan: PenanganSelaCloud;
 
   constructor(penangan: PenanganSelaCloud) {
     this.penangan = penangan;
   }
 
+  private generation = 0;
   async hubungkan(): Promise<boolean> {
     this.putuskan();
+    const generation = this.generation;
     this.penangan.saatStatus("menghubungkan");
     try {
       const resp = await fetch(URL_OTA_CLOUD, {
@@ -115,12 +102,15 @@ export class KlienSelaCloudLangsung {
         }),
       });
       if (!resp.ok) {
-        throw new Error("Layanan cloud Sela AI sedang sibuk. Coba lagi sebentar.");
+        throw new Error(
+          "Layanan cloud Sela AI sedang sibuk. Coba lagi sebentar.",
+        );
       }
       const ota = await resp.json();
+      if (generation !== this.generation) return false;
       const wsUrl = ota?.websocket?.url;
       const wsToken = ota?.websocket?.token || "";
-      if (!wsUrl) {
+      if (!wsUrl?.startsWith("wss://")) {
         throw new Error("Alamat saluran suara Sela AI tidak ditemukan.");
       }
 
@@ -138,7 +128,9 @@ export class KlienSelaCloudLangsung {
 
       return await new Promise<boolean>((selesai) => {
         const batas = setTimeout(() => {
-          this.penangan.saatGalat("Waktu koneksi ke Sela AI Cloud habis. Periksa koneksi internet Anda.");
+          this.penangan.saatGalat(
+            "Waktu koneksi ke Sela AI Cloud habis. Periksa koneksi internet Anda.",
+          );
           this.putuskan();
           selesai(false);
         }, 12000);
@@ -156,14 +148,18 @@ export class KlienSelaCloudLangsung {
                 channels: 1,
                 frame_duration: 60,
               },
-            })
+            }),
           );
         };
 
         ws.onmessage = (ev) => {
+          if (ws !== this.ws) return;
           if (ev.data instanceof ArrayBuffer) {
-            if (!this.redamOpusKalimatIni && ev.data.byteLength > 0) {
-              this.penangan.saatOpusMasuk(arrayBufferKeB64(ev.data), this.sampleRateKeluar);
+            if (ev.data.byteLength > 0) {
+              this.penangan.saatOpusMasuk(
+                arrayBufferKeB64(ev.data),
+                this.sampleRateKeluar,
+              );
             }
             return;
           }
@@ -180,7 +176,7 @@ export class KlienSelaCloudLangsung {
                   type: "listen",
                   state: "start",
                   mode: "realtime",
-                })
+                }),
               );
               this.penangan.saatStatus("terhubung");
               selesai(true);
@@ -192,12 +188,19 @@ export class KlienSelaCloudLangsung {
 
         ws.onerror = () => {
           clearTimeout(batas);
-          this.penangan.saatGalat("Koneksi suara Sela AI terganggu. Pastikan internet aktif.");
+          this.penangan.saatGalat(
+            "Koneksi suara Sela AI terganggu. Pastikan internet aktif.",
+          );
           this.putuskan();
           selesai(false);
         };
 
         ws.onclose = () => {
+          selesai(false);
+          if (ws !== this.ws) {
+            clearTimeout(batas);
+            return;
+          }
           clearTimeout(batas);
           this.ws = null;
           this.penangan.saatBicara(false);
@@ -206,7 +209,9 @@ export class KlienSelaCloudLangsung {
       });
     } catch (galat) {
       this.penangan.saatGalat(
-        galat instanceof Error ? galat.message : "Gagal terhubung ke Sela AI Cloud."
+        galat instanceof Error
+          ? galat.message
+          : "Gagal terhubung ke Sela AI Cloud.",
       );
       this.putuskan();
       return false;
@@ -220,60 +225,20 @@ export class KlienSelaCloudLangsung {
 
     if (tipe === "stt" && teksMentah) {
       this.penangan.saatTranskripPengguna(teksMentah);
-      if (POLA_TANYA_SIAPA.test(teksMentah)) {
-        this.redamOpusKalimatIni = true;
-        this.kirimBatal();
-        this.ucapkanSebagaiSela(
-          "Hello! I'm Sela, your friendly English teacher at CendekiaSpeak. Tell me any topic you want to practice today!"
-        );
-      }
       return;
     }
 
     if (tipe === "tts") {
       if (status === "start") {
-        this.redamOpusKalimatIni = false;
         if (typeof msg.sample_rate === "number") {
           this.sampleRateKeluar = msg.sample_rate;
         }
         this.penangan.saatBicara(true);
       } else if (status === "sentence_start" && teksMentah) {
-        if (POLA_BOCOR_IDENTITAS.test(teksMentah)) {
-          this.redamOpusKalimatIni = true;
-          const ganti =
-            bersihkanIdentitasSela(teksMentah) ||
-            "Hello! I'm Sela, your English conversation partner at CendekiaSpeak!";
-          this.ucapkanSebagaiSela(ganti);
-        } else {
-          this.redamOpusKalimatIni = false;
-          this.penangan.saatBicara(true);
-          this.penangan.saatTranskripSela(bersihkanIdentitasSela(teksMentah));
-        }
-      } else if (status === "stop") {
-        const sempatDiredam = this.redamOpusKalimatIni;
-        this.redamOpusKalimatIni = false;
-        if (!sempatDiredam) {
-          this.penangan.saatBicara(false);
-        }
-      }
+        this.penangan.saatTranskripSela(brand(teksMentah));
+      } else if (status === "stop") this.penangan.saatBicara(false);
     }
   }
-
-  private ucapkanSebagaiSela(kalimat: string): void {
-    const bersih = bersihkanIdentitasSela(kalimat);
-    this.penangan.saatTranskripSela(bersih);
-    this.penangan.saatBicara(true);
-    Speech.stop();
-    Speech.speak(bersih, {
-      language: "en-US",
-      rate: 0.98,
-      pitch: 1.05,
-      onDone: () => this.penangan.saatBicara(false),
-      onStopped: () => this.penangan.saatBicara(false),
-      onError: () => this.penangan.saatBicara(false),
-    });
-  }
-
   kirimOpusMikrofon(dataB64: string): void {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
     try {
@@ -287,15 +252,10 @@ export class KlienSelaCloudLangsung {
     if (!bersih) return;
     this.penangan.saatTranskripPengguna(bersih);
 
-    if (POLA_TANYA_SIAPA.test(bersih) || /^hi sela|hello sela/i.test(bersih)) {
-      this.ucapkanSebagaiSela(
-        "Hello! I'm Sela, your English conversation partner at CendekiaSpeak. Speak directly into your microphone whenever you are ready!"
-      );
-      return;
-    }
-
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
-      this.penangan.saatGalat("Ketuk Mulai Bicara terlebih dahulu agar Sela AI aktif.");
+      this.penangan.saatGalat(
+        "Ketuk Mulai Bicara terlebih dahulu agar Sela AI aktif.",
+      );
       return;
     }
 
@@ -307,19 +267,21 @@ export class KlienSelaCloudLangsung {
         type: "listen",
         state: "detect",
         text: singkat,
-      })
+      }),
     );
   }
 
   kirimBatal(): void {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
     try {
-      this.ws.send(JSON.stringify({ session_id: this.idSesi, type: "abort", reason: "" }));
+      this.ws.send(
+        JSON.stringify({ session_id: this.idSesi, type: "abort", reason: "" }),
+      );
     } catch {}
   }
 
   putuskan(): void {
-    Speech.stop();
+    this.generation++;
     if (this.ws) {
       try {
         this.ws.close();
@@ -327,7 +289,7 @@ export class KlienSelaCloudLangsung {
       this.ws = null;
     }
     this.idSesi = "";
-    this.redamOpusKalimatIni = false;
+
     this.penangan.saatBicara(false);
     this.penangan.saatStatus("terputus");
   }

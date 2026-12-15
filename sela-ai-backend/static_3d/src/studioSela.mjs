@@ -34,7 +34,7 @@ const POLA_GESTUR_BICARA = [
 const CDN_MODEL_BAWAAN =
   "https://cdn.jsdelivr.net/gh/hairift/CendekiaSpeak-Mobile@main/aset-media/model/ai-sela.glb";
 
-const PARAMETER_URL = new URLSearchParams(window.location.search);
+const PARAMETER_URL = new URLSearchParams(window.studioParams || window.location.search);
 let temaAktif = PARAMETER_URL.get("tema") === "gelap" ? "gelap" : "terang";
 const asalApi = (PARAMETER_URL.get("api") || "").replace(/\/$/, "");
 const urlModelParam = PARAMETER_URL.get("model") || "";
@@ -116,25 +116,25 @@ function terapkanTema(temaBaru) {
   if (adegan) {
     adegan.background = new THREE.Color(warnaLatar);
     // Lingkungan PBR lembut agar wajah dan jas Sela cerah alami (tidak gelap dan tidak silau)
-    adegan.environmentIntensity = temaAktif === "gelap" ? 0.58 : 0.68;
+    adegan.environmentIntensity = temaAktif === "gelap" ? 0.55 : 0.58;
   }
   if (perender) {
-    perender.toneMappingExposure = temaAktif === "gelap" ? 1.08 : 1.12;
+    perender.toneMappingExposure = temaAktif === "gelap" ? 0.98 : 1.01;
   }
   if (lampuLangit && lampuUtama && lampuIsiDepan && lampuRim) {
     if (temaAktif === "gelap") {
       lampuLangit.color.setHex(0xf4f7fc);
       lampuLangit.groundColor.setHex(0x475569);
-      lampuLangit.intensity = 0.88;
-      lampuUtama.intensity = 1.42;
+      lampuLangit.intensity = 0.72;
+      lampuUtama.intensity = 1.30;
       lampuIsiDepan.intensity = 0.72;
       lampuRim.intensity = 0.45;
     } else {
       lampuLangit.color.setHex(0xffffff);
       lampuLangit.groundColor.setHex(0x8894a8);
-      lampuLangit.intensity = 0.96;
-      lampuUtama.intensity = 1.48;
-      lampuIsiDepan.intensity = 0.8;
+      lampuLangit.intensity = 0.76;
+      lampuUtama.intensity = 1.32;
+      lampuIsiDepan.intensity = 0.62;
       lampuRim.intensity = 0.38;
     }
   }
@@ -305,7 +305,7 @@ function siapkanAdegan3D() {
   perender.setSize(lebar, tinggi);
   perender.outputColorSpace = THREE.SRGBColorSpace;
   perender.toneMapping = THREE.ACESFilmicToneMapping;
-  perender.toneMappingExposure = 1.12;
+  perender.toneMappingExposure = 1.01;
   wadahKanvas.appendChild(perender.domElement);
 
   // RoomEnvironment prosedural (100% luring) agar kulit, mata, dan jas Sela tampak cerah alami
@@ -834,7 +834,7 @@ function tanganiPesanInduk(mentah) {
   } catch {}
 }
 
-window.addEventListener("message", (event) => tanganiPesanInduk(event.data));
+window.addEventListener("message", (event) => {if(event.target===window && (!event.source || event.source===window.parent)) tanganiPesanInduk(event.data)});
 document.addEventListener("message", (event) => tanganiPesanInduk(event.data));
 
 siapkanAdegan3D();

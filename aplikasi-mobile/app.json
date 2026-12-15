@@ -2,7 +2,7 @@
   "expo": {
     "name": "CendekiaSpeak",
     "slug": "cendekiaspeak-mobile",
-    "version": "1.2.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/ikon.png",
     "userInterfaceStyle": "automatic",
@@ -21,11 +21,15 @@
         "backgroundColor": "#F8F7F4"
       },
       "package": "id.ac.ucic.cendekiaspeak",
-      "versionCode": 3,
+      "versionCode": 4,
       "permissions": [
         "INTERNET",
         "RECORD_AUDIO",
         "MODIFY_AUDIO_SETTINGS"
+      ],
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.CAMERA"
       ]
     },
     "web": {
@@ -35,7 +39,15 @@
     },
     "plugins": [
       "expo-asset",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": false
+        }
+      ],
+      "./withAndroid.cjs"
     ]
   }
 }

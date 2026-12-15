@@ -1,0 +1,389 @@
+import React, { useContext, useState, useEffect } from "react";
+import {
+  View,
+  Image,
+  Pressable,
+  ActivityIndicator,
+  Platform,
+  Alert,
+} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import * as picker from "expo-image-picker";
+import * as speech from "expo-speech";
+import { B, T, Field, Theme, Card, Note, row, Item, open } from "./ui";
+import { Profile, login, programs, faculty } from "./layanan/local";
+import { say } from "./Practice";
+export const colors = [
+  ["Samudra", "#144BB2", "#DCE7FF", "#AEC9FF", "#183768"],
+  ["Hutan", "#006B56", "#AAF3DC", "#72DBC2", "#004C3E"],
+  ["Anggrek", "#6C3BB3", "#ECDFFF", "#D5BBFF", "#452278"],
+  ["Terakota", "#9F3B18", "#FFDBCE", "#FFB598", "#702A10"],
+];
+function Program({ value, set }: { value: string; set: (s: string) => void }) {
+  const [show, S] = useState(false);
+  return (
+    <>
+      <B
+        icon="school-outline"
+        label={value || "Pilih program studi"}
+        on={() => S(!show)}
+      />
+      {!!value && <Note>{faculty(programs.indexOf(value))}</Note>}
+      {show &&
+        programs.map((x, i) => (
+          <React.Fragment key={x}>
+            {[0, 4, 8].includes(i) && <T bold>{faculty(i)}</T>}
+            <B
+              selected={value === x}
+              label={x}
+              on={() => {
+                set(x);
+                S(false);
+              }}
+            />
+          </React.Fragment>
+        ))}
+    </>
+  );
+}
+export function Auth({ done }: { done: (p: Profile, key: string) => void }) {
+  const c = useContext(Theme),
+    [mode, M] = useState("Masuk"),
+    [name, N] = useState(""),
+    [email, E] = useState(""),
+    [pass, P] = useState(""),
+    [prodi, G] = useState(""),
+    [show, S] = useState(false),
+    [key, K] = useState(""),
+    [err, X] = useState(""),
+    [busy, D] = useState(false);
+  function change(x: string) {
+    M(x);
+    X("");
+    P("");
+    S(false);
+  }
+  return (
+    <>
+      <View style={{ paddingVertical: 20, gap: 12 }}>
+        <Image
+          source={require("../assets/ikon.png")}
+          style={{ height: 72, width: 72 }}
+        />
+        <T bold size={28}>
+          CendekiaSpeak
+        </T>
+        <T size={19}>
+          Dengarkan bahasa Inggris.{"\n"}Latih suaramu setiap hari.
+        </T>
+      </View>
+      <Card>
+        <T bold size={23}>
+          {mode === "Pulihkan"
+            ? "Pulihkan akun"
+            : mode === "Masuk"
+              ? "Selamat datang"
+              : "Buat akun"}
+        </T>
+        {mode === "Daftar" && (
+          <>
+            <Field
+              placeholder="Nama lengkap"
+              value={name}
+              onChangeText={N}
+              autoCapitalize="words"
+            />
+            <Program value={prodi} set={G} />
+          </>
+        )}
+        <Field
+          placeholder="Email"
+          keyboardType="email-address"
+          value={email}
+          onChangeText={E}
+        />
+        {mode === "Pulihkan" && (
+          <>
+            <Note>
+              Gunakan kode yang disimpan saat mendaftar di perangkat ini. Kode
+              tidak dikirim melalui email.
+            </Note>
+            <Field value={key} placeholder="Kode pemulihan" onChangeText={K} />
+          </>
+        )}
+        <View style={{ justifyContent: "center" }}>
+          <Field
+            value={pass}
+            onChangeText={P}
+            placeholder={mode === "Pulihkan" ? "Kata sandi baru" : "Kata sandi"}
+            secureTextEntry={!show}
+            style={{ paddingRight: 58 }}
+          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={show ? "Sembunyikan sandi" : "Lihat sandi"}
+            style={{ position: "absolute", right: 0, padding: 15 }}
+            onPress={() => S(!show)}
+          >
+            <Ionicons
+              color={c.utama}
+              size={24}
+              name={show ? "eye-off-outline" : "eye-outline"}
+            />
+          </Pressable>
+        </View>
+        {mode === "Masuk" ? (
+          <Pressable
+            accessibilityRole="button"
+            style={{ paddingVertical: 10 }}
+            onPress={() => change("Pulihkan")}
+          >
+            <T bold size={15} color={c.utama}>
+              Lupa kata sandi?
+            </T>
+          </Pressable>
+        ) : (
+          <Note>Minimal 8 karakter. Simpan kode pemulihan di tempat aman.</Note>
+        )}
+        {!!err && <T color={c.bahaya}>{err}</T>}
+        {busy && <ActivityIndicator />}
+        <B
+          disabled={busy}
+          label={mode}
+          primary
+          on={async () => {
+            D(true);
+            X("");
+            try {
+              const r = await login(mode, email, pass, name, prodi, key);
+              if (r.p) done(r.p, r.recovery);
+            } catch (e: any) {
+              X(e.message);
+            } finally {
+              D(false);
+            }
+          }}
+        />
+        <B
+          disabled={busy}
+          label={mode === "Masuk" ? "Buat akun baru" : "Kembali ke masuk"}
+          on={() => change(mode === "Masuk" ? "Daftar" : "Masuk")}
+        />
+      </Card>
+      <Note>
+        Akun dan progres hanya tersimpan di perangkat ini. Menghapus data
+        aplikasi juga menghapus akun.
+      </Note>
+    </>
+  );
+}
+export type Props = {
+  p: Profile;
+  update: (changes: Partial<Profile>) => void;
+  go: (page: string) => void;
+};
+export function Edit({ p, update, go }: Props) {
+  const [name, N] = useState(p.nama),
+    [prodi, G] = useState(p.programStudi),
+    [photo, F] = useState(p.photo),
+    [err, X] = useState("");
+  return (
+    <Card>
+      {photo && (
+        <Image
+          source={{ uri: photo }}
+          style={{ width: 100, height: 100, borderRadius: 50 }}
+        />
+      )}
+      <B
+        icon="camera-outline"
+        label="Pilih foto dari galeri"
+        on={async () => {
+          try {
+            const result = await picker.launchImageLibraryAsync({
+              allowsEditing: true,
+              aspect: [1, 1],
+              quality: 0.45,
+              base64: true,
+            });
+            if (!result.canceled && result.assets[0].base64) {
+              const data = result.assets[0].base64;
+              if (data.length > 900000) {
+                X("Pilih foto berukuran lebih kecil.");
+                return;
+              }
+              F("data:image/jpeg;base64," + data);
+              X("");
+            }
+          } catch {
+            X("Tidak bisa membuka galeri.");
+          }
+        }}
+      />
+      {photo && <B label="Hapus foto" on={() => F(undefined)} />}
+      {!!err && <T>{err}</T>}
+      <Note>Nama lengkap</Note>
+      <Field
+        value={name}
+        onChangeText={N}
+        placeholder="Arif Triyana"
+        autoCapitalize="words"
+      />
+      <Program value={prodi} set={G} />
+      <Note>Email akun · {p.email}</Note>
+      <B
+        disabled={name.trim().length < 2}
+        primary
+        label="Simpan perubahan"
+        on={() => {
+          update({ nama: name.trim(), programStudi: prodi, photo });
+          go("Profil");
+        }}
+      />
+    </Card>
+  );
+}
+export function Settings({ p, update }: Props) {
+  const [voices, V] = useState<speech.Voice[]>([]),
+    [err, X] = useState("");
+  useEffect(() => {
+    const load = () =>
+      speech
+        .getAvailableVoicesAsync()
+        .then((v) => V(v.filter((x) => /^en[-_]/i.test(x.language))))
+        .catch(() => X("Daftar suara tidak tersedia."));
+    void load();
+    const timer = setTimeout(load, 1200);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <>
+      <Card>
+        <T bold size={19}>
+          Tampilan
+        </T>
+        <B
+          selected={!!p.dark}
+          icon="moon-outline"
+          label="Mode gelap"
+          on={() => update({ dark: !p.dark })}
+        />
+        <B
+          selected={!!p.contrast}
+          icon="contrast"
+          label="Kontras tinggi"
+          on={() => update({ contrast: !p.contrast })}
+        />
+        <Note>
+          Kontras tinggi memakai biru dan kuning. Tanda centang menunjukkan
+          pilihan aktif.
+        </Note>
+        {colors.map(([label, color], i) => (
+          <View key={label} style={row}>
+            <View
+              style={{
+                width: 28,
+                height: 28,
+                borderRadius: 14,
+                backgroundColor: color,
+              }}
+            />
+            <View style={{ flex: 1 }}>
+              <B
+                selected={i === (p.color || 0)}
+                label={label}
+                on={() => update({ color: i, contrast: false })}
+              />
+            </View>
+          </View>
+        ))}
+      </Card>
+      <Card>
+        <T bold size={19}>
+          Suara latihan
+        </T>
+        <Note>
+          Pilih untuk mendengar contoh. Suara pria dan wanita mengikuti paket
+          bahasa Inggris perangkat. Mesin suara tidak selalu mencantumkan
+          gender. Suara Sela terpisah.
+        </Note>
+        <B
+          label="Bicara lebih lambat"
+          selected={!!p.slow}
+          on={() => update({ slow: !p.slow })}
+        />
+        {["", ...voices.map((v) => v.identifier)].map((voice, i) => (
+          <B
+            key={voice + i}
+            icon="volume-high"
+            label={
+              i
+                ? voices[i - 1].name + " · " + voices[i - 1].language
+                : "Bawaan perangkat"
+            }
+            selected={(p.voice || "") === voice}
+            on={() => {
+              update({ voice });
+              X("");
+              void say(
+                "Hello! Let’s practice English together.",
+                { ...p, voice },
+                undefined,
+                () => X("Suara ini tidak tersedia."),
+              );
+            }}
+          />
+        ))}
+        {!voices.length && (
+          <Note>
+            Tambahkan suara bahasa Inggris melalui setelan teks ke ucapan di
+            perangkat.
+          </Note>
+        )}
+        {!!err && <T>{err}</T>}
+      </Card>
+    </>
+  );
+}
+export function Report() {
+  const [description, D] = useState("");
+  const body = encodeURIComponent(
+    "CendekiaSpeak 1.0 · " +
+      Platform.OS +
+      " " +
+      Platform.Version +
+      "\n" +
+      description,
+  );
+  return (
+    <Card>
+      <T bold>Laporkan kendala</T>
+      <Note>
+        Ceritakan langkah, hasil yang muncul, dan hasil yang kamu harapkan.
+        Jangan sertakan kata sandi atau kode pemulihan.
+      </Note>
+      <Field
+        placeholder="Apa yang terjadi?"
+        multiline
+        style={{ minHeight: 130, textAlignVertical: "top" }}
+        value={description}
+        onChangeText={D}
+      />
+      <B
+        label="hairift@gmail.com"
+        icon="mail"
+        on={() =>
+          open(
+            "mailto:hairift@gmail.com?subject=CendekiaSpeak%201.0&body=" + body,
+          )
+        }
+      />
+      <B
+        label="WhatsApp · 089694840943"
+        icon="logo-whatsapp"
+        on={() => open("https://wa.me/6289694840943?text=" + body)}
+      />
+      <Note>Periksa draf sebelum mengirim.</Note>
+    </Card>
+  );
+}

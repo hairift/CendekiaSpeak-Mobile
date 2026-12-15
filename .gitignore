@@ -33,3 +33,9 @@ Rekaman/
 .env.local
 .DS_Store
 Thumbs.db
+
+# Materi lama dan berkas internal penelitian
+aset-media/modul/
+docs/instrumen-gform/*.xlsx*
+docs/instrumen-gform/audio/
+docs/instrumen-gform/*.zip

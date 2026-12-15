@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import {
+  AppState,
   PermissionsAndroid,
   Platform,
   Pressable,
@@ -11,11 +12,9 @@ import {
   View,
 } from "react-native";
 import { WebView } from "react-native-webview";
-import {
-  ambilUrlServer,
-  CDN_MEDIA_PUBLIK,
-  CDN_STUDIO_3D_PUBLIK,
-} from "../layanan/apiKlien";
+import script from "../data/studio.json";
+const CDN_MEDIA_PUBLIK =
+  "https://cdn.jsdelivr.net/gh/hairift/CendekiaSpeak-Mobile@main/aset-media";
 import { KlienSelaCloudLangsung } from "../layanan/selaCloudAi";
 import type { PaletWarna } from "../tema/paletWarna";
 
@@ -37,12 +36,12 @@ const CONTOH_PERTANYAAN = [
 ];
 
 // HTML panggung 3D mandiri untuk Android APK (berjalan tanpa laptop lewat CDN publik gratis)
-function buatHtmlStudioMandiri(tema: "terang" | "gelap", urlServerOpsional: string): string {
+function buatHtmlStudioMandiri(
+  tema: "terang" | "gelap",
+  urlServerOpsional: string,
+): string {
   const latar = tema === "gelap" ? "#1E2736" : "#E8EDF4";
   const warnaTeks = tema === "gelap" ? "#EEF1F6" : "#181A1F";
-  const urlBundle = urlServerOpsional
-    ? `${urlServerOpsional}/static-3d/studio3d.bundle.js`
-    : `${CDN_STUDIO_3D_PUBLIK}/studio3d.bundle.js`;
   const urlModel = urlServerOpsional
     ? `${urlServerOpsional}/media/model/ai-sela.glb`
     : `${CDN_MEDIA_PUBLIK}/model/ai-sela.glb`;
@@ -70,9 +69,9 @@ function buatHtmlStudioMandiri(tema: "terang" | "gelap", urlServerOpsional: stri
   </div>
   <audio id="audio-sela" autoplay playsinline style="display:none;"></audio>
   <script>
-    history.replaceState(null, "", "?tema=${tema}&model=${encodeURIComponent(urlModel)}");
+    window.studioParams="?tema=${tema}&model=${encodeURIComponent(urlModel)}";
   </script>
-  <script type="module" src="${urlBundle}"></script>
+  <script type="module">${script.replace(/<\/script/gi, "<\\/script")}</script>
 </body>
 </html>`;
 }
@@ -90,20 +89,13 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
   const refIframe = useRef<HTMLIFrameElement | null>(null);
   const refCloud = useRef<KlienSelaCloudLangsung | null>(null);
 
-  const urlServer = ambilUrlServer();
-  const pakaiModeCloudNative = Platform.OS !== "web" && !urlServer;
-
-  const urlIframeWeb = urlServer
-    ? `${urlServer}/studio-3d-sela?tema=${palet.mode}&api=${encodeURIComponent(urlServer)}`
-    : `${CDN_STUDIO_3D_PUBLIK}/studio-sela.html?tema=${palet.mode}&model=${encodeURIComponent(
-        `${CDN_MEDIA_PUBLIK}/model/ai-sela.glb`
-      )}`;
-
+  const urlServer = "";
+  const pakaiModeCloudNative = Platform.OS !== "web";
   // HTML stabil agar pergantian tema tidak mereload model 3D (tema dikirim lewat postMessage)
   const temaAwalRef = useRef(palet.mode);
   const htmlMandiri = useMemo(
     () => buatHtmlStudioMandiri(temaAwalRef.current, urlServer),
-    [urlServer]
+    [urlServer],
   );
 
   const kirimPerintahKeStudio = (muatan: Record<string, unknown>) => {
@@ -122,18 +114,32 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
   }, [palet.mode]);
 
   useEffect(() => {
-    return () => {
+    const disconnect = () => {
+      kirimPerintahKeStudio({ perintah: "hentikan_mik_cloud" });
       refCloud.current?.putuskan();
+      refCloud.current = null;
+    };
+    const handler = AppState.addEventListener("change", (state) => {
+      if (state === "background") disconnect();
+    });
+    return () => {
+      handler.remove();
+      disconnect();
     };
   }, []);
 
   const prosesPesanDariStudio = (dataMentah: unknown) => {
     try {
-      const pesan = typeof dataMentah === "string" ? JSON.parse(dataMentah) : dataMentah;
+      const pesan =
+        typeof dataMentah === "string" ? JSON.parse(dataMentah) : dataMentah;
       if (!pesan || typeof pesan !== "object") return;
       const obj = pesan as Record<string, unknown>;
 
-      if (obj.tipe === "opus_mik" && typeof obj.data === "string") {
+      if (obj.tipe === "info_mik_cloud" && obj.tersedia === false) {
+        setPesanGalat(
+          "Perbarui Android System WebView untuk menggunakan suara. Kamu masih bisa mengirim pesan singkat.",
+        );
+      } else if (obj.tipe === "opus_mik" && typeof obj.data === "string") {
         refCloud.current?.kirimOpusMikrofon(obj.data);
       } else if (obj.tipe === "status_koneksi") {
         const st = obj.status;
@@ -143,15 +149,29 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         }
       } else if (obj.tipe === "status_bicara") {
         setSelaBerbicara(Boolean(obj.sedangBerbicara));
-      } else if (obj.tipe === "transkrip_pengguna" && typeof obj.teks === "string") {
+      } else if (
+        obj.tipe === "transkrip_pengguna" &&
+        typeof obj.teks === "string"
+      ) {
         setRiwayat((lama) => [
           ...lama.slice(-24),
-          { id: `u-${Date.now()}-${Math.random()}`, pengirim: "pengguna", teks: obj.teks as string },
+          {
+            id: `u-${Date.now()}-${Math.random()}`,
+            pengirim: "pengguna",
+            teks: obj.teks as string,
+          },
         ]);
-      } else if (obj.tipe === "transkrip_sela" && typeof obj.teks === "string") {
+      } else if (
+        obj.tipe === "transkrip_sela" &&
+        typeof obj.teks === "string"
+      ) {
         setRiwayat((lama) => [
           ...lama.slice(-24),
-          { id: `s-${Date.now()}-${Math.random()}`, pengirim: "sela", teks: obj.teks as string },
+          {
+            id: `s-${Date.now()}-${Math.random()}`,
+            pengirim: "sela",
+            teks: obj.teks as string,
+          },
         ]);
       } else if (obj.tipe === "galat" && typeof obj.pesan === "string") {
         setPesanGalat(obj.pesan);
@@ -161,7 +181,10 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
 
   useEffect(() => {
     if (Platform.OS !== "web" || typeof window === "undefined") return;
-    const pendengar = (event: MessageEvent) => prosesPesanDariStudio(event.data);
+    const pendengar = (event: MessageEvent) => {
+      if (event.source === refIframe.current?.contentWindow)
+        prosesPesanDariStudio(event.data);
+    };
     window.addEventListener("message", pendengar);
     return () => window.removeEventListener("message", pendengar);
   }, []);
@@ -173,10 +196,11 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
         {
           title: "Izin Mikrofon Tutor 3D Sela",
-          message: "CendekiaSpeak memerlukan mikrofon agar Anda dapat berbicara langsung dengan Sela AI.",
+          message:
+            "CendekiaSpeak memerlukan mikrofon agar Anda dapat berbicara langsung dengan Sela AI.",
           buttonPositive: "Izinkan",
           buttonNegative: "Batal",
-        }
+        },
       );
       return hasil === PermissionsAndroid.RESULTS.GRANTED;
     } catch {
@@ -191,11 +215,17 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
       if (statusKoneksi === "terputus") {
         const diizinkan = await mintaIzinMikrofonAndroid();
         if (!diizinkan) {
-          setPesanGalat("Izin mikrofon diperlukan untuk berbicara langsung dengan Sela AI.");
+          setPesanGalat(
+            "Izin mikrofon diperlukan untuk berbicara langsung dengan Sela AI.",
+          );
           return;
         }
         const klien = new KlienSelaCloudLangsung({
-          saatStatus: (st) => setStatusKoneksi(st),
+          saatStatus: (st) => {
+            if (st === "terputus")
+              kirimPerintahKeStudio({ perintah: "hentikan_mik_cloud" });
+            setStatusKoneksi(st);
+          },
           saatBicara: (aktif) => {
             setSelaBerbicara(aktif);
             kirimPerintahKeStudio({ perintah: "set_bicara", aktif });
@@ -203,20 +233,32 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
           saatTranskripPengguna: (teks) =>
             setRiwayat((lama) => [
               ...lama.slice(-24),
-              { id: `u-${Date.now()}-${Math.random()}`, pengirim: "pengguna", teks },
+              {
+                id: `u-${Date.now()}-${Math.random()}`,
+                pengirim: "pengguna",
+                teks,
+              },
             ]),
           saatTranskripSela: (teks) =>
             setRiwayat((lama) => [
               ...lama.slice(-24),
-              { id: `s-${Date.now()}-${Math.random()}`, pengirim: "sela", teks },
+              {
+                id: `s-${Date.now()}-${Math.random()}`,
+                pengirim: "sela",
+                teks,
+              },
             ]),
           saatOpusMasuk: (data, sampleRate) =>
-            kirimPerintahKeStudio({ perintah: "putar_opus_cloud", data, sampleRate }),
+            kirimPerintahKeStudio({
+              perintah: "putar_opus_cloud",
+              data,
+              sampleRate,
+            }),
           saatGalat: (pesan) => setPesanGalat(pesan),
         });
         refCloud.current = klien;
         const ok = await klien.hubungkan();
-        if (ok) {
+        if (ok && refCloud.current === klien) {
           kirimPerintahKeStudio({ perintah: "mulai_mik_cloud" });
         }
       } else {
@@ -247,13 +289,17 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         refCloud.current.kirimPemicuTeks(bersih);
         if (!teksOpsional) setInputTeks("");
       } else {
-        setPesanGalat("Ketuk Mulai Bicara terlebih dahulu agar koneksi Sela AI Cloud aktif.");
+        setPesanGalat(
+          "Ketuk Mulai Bicara terlebih dahulu agar koneksi Sela AI Cloud aktif.",
+        );
       }
       return;
     }
 
     if (statusKoneksi === "terputus") {
-      setPesanGalat("Ketuk Mulai Bicara terlebih dahulu agar koneksi suara Sela aktif.");
+      setPesanGalat(
+        "Ketuk Mulai Bicara terlebih dahulu agar koneksi suara Sela aktif.",
+      );
       return;
     }
     kirimPerintahKeStudio({ perintah: "kirim_teks", teks: bersih });
@@ -263,10 +309,10 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
   const labelStatus = selaBerbicara
     ? "Sela sedang menjawab"
     : statusKoneksi === "terhubung"
-    ? "Terhubung ke Sela AI, silakan bicara dalam bahasa Inggris"
-    : statusKoneksi === "menghubungkan"
-    ? "Menyambungkan ke Sela AI Cloud..."
-    : "Sela siap membantu saat Anda mulai berbicara";
+      ? "Terhubung ke Sela AI, silakan bicara dalam bahasa Inggris"
+      : statusKoneksi === "menghubungkan"
+        ? "Menyambungkan ke Sela AI Cloud..."
+        : "Sela siap membantu saat Anda mulai berbicara";
 
   return (
     <ScrollView
@@ -279,7 +325,9 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
           Tutor 3D Sela
         </Text>
         <Text style={[gaya.subJudul, { color: palet.teksSekunder }]}>
-          {labelStatus}
+          {Platform.OS === "web"
+            ? "Percakapan suara tersedia di Android"
+            : labelStatus}
         </Text>
       </View>
 
@@ -296,16 +344,22 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         {Platform.OS === "web" ? (
           React.createElement("iframe", {
             ref: refIframe,
-            src: urlIframeWeb,
+            srcDoc: htmlMandiri,
             title: "Avatar 3D Tutor Sela AI",
             allow: "microphone; autoplay",
-            style: { width: "100%", height: "100%", border: "none", display: "block" },
+            style: {
+              width: "100%",
+              height: "100%",
+              border: "none",
+              display: "block",
+            },
           })
         ) : (
           <WebView
             ref={refWebView}
             source={{ html: htmlMandiri, baseUrl: "https://localhost" }}
-            originWhitelist={["*"]}
+            scrollEnabled={false}
+            originWhitelist={["https://localhost*"]}
             style={{ flex: 1, backgroundColor: "transparent" }}
             javaScriptEnabled
             domStorageEnabled
@@ -316,9 +370,19 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         )}
       </View>
 
+      <Text style={{ color: palet.teksSekunder }}>
+        Saat dimulai, suara dan pesan diproses layanan AI eksternal. Hindari
+        data pribadi.
+      </Text>
       {pesanGalat && (
-        <View style={[gaya.kotakGalat, { backgroundColor: palet.bahayaLembut }]}>
-          <Ionicons name="alert-circle-outline" size={17} color={palet.bahaya} />
+        <View
+          style={[gaya.kotakGalat, { backgroundColor: palet.bahayaLembut }]}
+        >
+          <Ionicons
+            name="alert-circle-outline"
+            size={17}
+            color={palet.bahaya}
+          />
           <Text style={[gaya.teksGalat, { color: palet.bahaya }]}>
             {pesanGalat}
           </Text>
@@ -327,6 +391,7 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
 
       <Pressable
         accessibilityRole="button"
+        disabled={Platform.OS === "web" || statusKoneksi === "menghubungkan"}
         onPress={ubahKoneksiSuara}
         style={[
           gaya.tombolSuaraUtama,
@@ -337,21 +402,25 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         ]}
       >
         <Ionicons
-          name={statusKoneksi === "terputus" ? "mic-outline" : "stop-circle-outline"}
+          name={
+            statusKoneksi === "terputus" ? "mic-outline" : "stop-circle-outline"
+          }
           size={20}
           color={statusKoneksi === "terputus" ? palet.utamaTeks : "#FFFFFF"}
         />
         <Text
           style={[
             gaya.teksTombolUtama,
-            { color: statusKoneksi === "terputus" ? palet.utamaTeks : "#FFFFFF" },
+            {
+              color: statusKoneksi === "terputus" ? palet.utamaTeks : "#FFFFFF",
+            },
           ]}
         >
           {statusKoneksi === "terputus"
             ? "Mulai Bicara"
             : statusKoneksi === "menghubungkan"
-            ? "Menyambungkan..."
-            : "Akhiri Sesi Suara"}
+              ? "Menyambungkan..."
+              : "Akhiri Sesi Suara"}
         </Text>
       </Pressable>
 
@@ -369,7 +438,13 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
               { backgroundColor: palet.permukaan, borderColor: palet.garis },
             ]}
           >
-            <Text style={{ color: palet.teksUtama, fontSize: 12, fontWeight: "600" }}>
+            <Text
+              style={{
+                color: palet.teksUtama,
+                fontSize: 12,
+                fontWeight: "600",
+              }}
+            >
               {item.label}
             </Text>
           </Pressable>
@@ -385,7 +460,8 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         <TextInput
           value={inputTeks}
           onChangeText={setInputTeks}
-          placeholder="Sapa cepat atau bicara langsung lewat mikrofon..."
+          maxLength={20}
+          placeholder="Pesan singkat (20 karakter)"
           placeholderTextColor={palet.teksRedup}
           onSubmitEditing={() => kirimPertanyaan()}
           style={[gaya.inputPesan, { color: palet.teksUtama }]}
