@@ -10,7 +10,7 @@ Latihan listening dan speaking untuk mahasiswa lintas program studi di Universit
 
 ## Mulai belajar
 
-1. Pasang APK lengkap dari halaman rilis. Bila pernah memasang versi 1.2.0 resmi, pilih perbarui. Nama versi kembali ke 1.0.0 dengan kode internal 5.
+1. Pasang APK lengkap dari halaman rilis. Bila pernah memasang versi 1.2.0 resmi, pilih perbarui. Nama versi kembali ke 1.0.0 dengan kode internal 6.
 2. Buat akun lokal dan simpan kode pemulihan di tempat aman. Pengguna lama masuk kembali dengan sandi yang lama. Menghapus data atau mencopot aplikasi dapat menghilangkan akun dan progres.
 3. Pilih **Belajar → Kurikulum** untuk memulai. Aktifkan suara bahasa Inggris melalui pengaturan perangkat bila contoh tidak terdengar. Izinkan mikrofon saat ingin merekam atau berbicara dengan Sela.
 4. Coba **Profil → Pengaturan** untuk mengganti warna, mengatur kontras, mendengarkan contoh suara dan menyesuaikan tempo.
@@ -19,7 +19,9 @@ Jika muncul “paket tidak tersedia”, periksa ruang kosong, Android minimal 7,
 
 Centang **Ingat saya di HP ini** untuk tetap masuk setelah menutup aplikasi. Pilih **Keluar** pada perangkat bersama. Akun yang dicopot bersama data aplikasi tidak bisa dipulihkan dari email.
 
-Setelah menjawab soal menyimak dengan benar, pilih **Cek ucapan saya**. Ucapkan kalimat contoh. Persentase membandingkan kata dan urutannya dengan hasil pengenalan suara. Hasil sementara bergantung pada layanan HP dan bisa berubah. Layanan ini dapat mengirim audio melalui internet. Rekam jawaban mandiri dan dengarkan kembali untuk menyelesaikan latihan.
+Buka **Baca transkrip** atau jawab soal menyimak dengan benar. Pilih **Cek ucapan saya**, izinkan mikrofon dan tunggu pesan **Silakan bicara sekarang**. Ucapkan kalimat contoh lalu berhenti sejenak atau ketuk **Akhiri ucapan**. Persentase membandingkan kata dan urutannya dengan hasil pengenalan suara. Pemeriksa utama Android memakai model Vosk di HP. Pengenal cadangan dan versi web dapat menggunakan internet. Saat pertama digunakan, model perlu diekstrak. Sediakan ruang kosong untuk aplikasi dan model. Rekam jawaban mandiri dan dengarkan kembali untuk menyelesaikan latihan.
+
+Di **Edit profil**, pilih foto lalu ketuk **Simpan perubahan**. Foto dipotong persegi dari tengah dan diperkecil di perangkat. Untuk mendengarkan jawaban, ketuk **Dengar rekaman saya**. Saat audio berjalan, tombol berubah menjadi **Jeda rekaman**. Setelah dijeda, ketuk **Lanjutkan rekaman**.
 
 ## Ruang latihan
 

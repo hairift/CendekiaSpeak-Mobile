@@ -1,7 +1,8 @@
 import { Coach } from "./Coach";
 import React, { useEffect, useRef, useState } from "react";
 import { Video, Audio, ResizeMode } from "expo-av";
-import * as speech from "expo-speech";
+import { say, stop, useSpeaking } from "./playback";
+export { stop } from "./playback";
 import { View, Platform } from "react-native";
 import { B, T, Card, Note, open } from "./ui";
 import { lessons, level } from "./data/lessons";
@@ -14,34 +15,6 @@ export type Media = {
   credit?: string;
   lines?: (typeof clips)[0]["lines"];
 };
-let serial = 0;
-export function stop() {
-  serial++;
-  void speech.stop();
-}
-export async function say(
-  text: string,
-  p: Profile,
-  end?: () => void,
-  fail?: () => void,
-) {
-  const id = ++serial;
-  try {
-    await speech.stop();
-    if (id === serial)
-      speech.speak(text, {
-        language: "en-US",
-        voice: p.voice || undefined,
-        rate: p.slow ? 0.73 : 0.92,
-        onDone: () => {
-          if (id === serial) end?.();
-        },
-        onError: () => fail?.(),
-      });
-  } catch {
-    fail?.();
-  }
-}
 export function Player({
   m,
   podcast,
@@ -105,9 +78,15 @@ export function Player({
           resizeMode={ResizeMode.CONTAIN}
           useNativeControls={!podcast}
           progressUpdateIntervalMillis={100}
-          onError={() => E(true)}
+          onError={() => {
+            E(true);
+            setPlaying(false);
+          }}
           onPlaybackStatusUpdate={(s) => {
-            if (!s.isLoaded) return;
+            if (!s.isLoaded) {
+              setPlaying(false);
+              return;
+            }
             setPlaying(s.isPlaying);
             setDuration((s.durationMillis || 0) / 1000);
             const seconds = s.positionMillis / 1000;
@@ -228,16 +207,19 @@ export function Player({
         m.lines?.map((l, i) => (
           <Card key={i} tint={line === l}>
             <B
-              selected={line === l}
-              icon="play"
+              icon={playing && line === l ? "pause" : "play"}
               label={
-                (line === l ? "Sedang diputar" : "Putar bagian") +
+                (playing && line === l ? "Jeda bagian" : "Putar bagian") +
                 " · " +
                 Math.floor(l.mulai / 60) +
                 ":" +
                 String(Math.floor(l.mulai % 60)).padStart(2, "0")
               }
-              on={() => segment(l.mulai, l.selesai)}
+              on={() =>
+                playing && line === l
+                  ? void ref.current?.pauseAsync().catch(() => E(true))
+                  : void segment(l.mulai, l.selesai)
+              }
             />
             <Note>Bahasa Inggris</Note>
             <T bold size={18}>
@@ -269,6 +251,13 @@ export function Lesson({
   finish: () => void;
 }) {
   const [title, text, q, a, b, key, prompt] = lessons[i];
+  const speaking = useSpeaking();
+  const [playback, Playback] = useState<
+    "idle" | "loading" | "playing" | "paused"
+  >("idle");
+  const [progress, Progress] = useState(0);
+  const replayLock = useRef(false),
+    generation = useRef(0);
   const [coaching, lock] = useState(false),
     sample = text.match(/^[^.!?]+[.!?]?/)?.[0] || text;
   const [heard, H] = useState(false),
@@ -285,6 +274,7 @@ export function Lesson({
   useEffect(
     () => () => {
       active.current = false;
+      generation.current++;
       stop();
       void rec.current?.stopAndUnloadAsync().catch(() => {});
       void sound.current?.unloadAsync();
@@ -293,6 +283,9 @@ export function Lesson({
   );
   async function toggle() {
     D(true);
+    generation.current++;
+    Playback("idle");
+    Progress(0);
     E("");
     stop();
     try {
@@ -307,7 +300,10 @@ export function Lesson({
           throw Error("Coba ucapkan satu kalimat lengkap.");
         U(r.getURI() || "");
       } else {
-        if (!(await Audio.requestPermissionsAsync()).granted)
+        if (
+          !(await Audio.getPermissionsAsync()).granted &&
+          !(await Audio.requestPermissionsAsync()).granted
+        )
           throw Error("Izinkan mikrofon di pengaturan perangkat.");
         if (!active.current) return;
         const { recording: r } = await Audio.Recording.createAsync(
@@ -329,20 +325,63 @@ export function Lesson({
     }
   }
   async function replay() {
+    if (replayLock.current) return;
+    replayLock.current = true;
+    stop();
+    E("");
+    const id = generation.current;
     try {
-      stop();
-      await sound.current?.unloadAsync();
+      const player = sound.current;
+      if (player) {
+        if (playback === "playing") await player.pauseAsync();
+        else if (playback === "paused") await player.playAsync();
+        else await player.replayAsync();
+        return;
+      }
+      Playback("loading");
       const x = await Audio.Sound.createAsync(
         { uri },
-        { shouldPlay: true },
+        { shouldPlay: true, progressUpdateIntervalMillis: 100 },
         (s) => {
-          if (s.isLoaded && s.didJustFinish) L(true);
+          if (id !== generation.current || !active.current) return;
+          if (!s.isLoaded) {
+            if (s.error) {
+              Playback("idle");
+              sound.current = undefined;
+              E("Rekaman tidak dapat diputar. Coba rekam ulang.");
+            }
+            return;
+          }
+          Progress(
+            s.durationMillis
+              ? Math.min(100, (100 * s.positionMillis) / s.durationMillis)
+              : 0,
+          );
+          if (s.didJustFinish) {
+            L(true);
+            Playback("idle");
+            Progress(100);
+          } else
+            Playback(
+              s.isPlaying
+                ? "playing"
+                : s.shouldPlay
+                  ? "loading"
+                  : s.positionMillis > 0 &&
+                      (!s.durationMillis || s.positionMillis < s.durationMillis)
+                    ? "paused"
+                    : "idle",
+            );
         },
       );
-      if (active.current) sound.current = x.sound;
+      if (active.current && id === generation.current) sound.current = x.sound;
       else await x.sound.unloadAsync();
     } catch {
-      E("Coba rekam kembali.");
+      sound.current = undefined;
+      Playback("idle");
+      E("Tidak bisa memutar rekaman. Coba lagi.");
+    } finally {
+      replayLock.current = false;
     }
   }
   return (
@@ -354,10 +393,22 @@ export function Lesson({
       <Card tint>
         <T bold>1 Dengarkan percakapan</T>
         <B
-          disabled={coaching || busy || recording}
+          disabled={
+            coaching ||
+            busy ||
+            recording ||
+            playback === "loading" ||
+            playback === "playing"
+          }
           primary
-          icon="volume-high"
-          label={heard ? "Dengarkan lagi" : "Putar audio"}
+          icon={speaking === "lesson" ? "stop" : "volume-high"}
+          label={
+            speaking === "lesson"
+              ? "Hentikan audio"
+              : heard
+                ? "Dengarkan lagi"
+                : "Putar audio"
+          }
           on={() => {
             E("");
             void say(
@@ -387,12 +438,16 @@ export function Lesson({
         )}
         <B
           label={show ? "Tutup transkrip" : "Baca transkrip"}
+          disabled={coaching}
           on={() => S(!show)}
         />
+        {!heard && !show && (
+          <Note>Untuk langsung berlatih bicara, buka transkrip.</Note>
+        )}
         {show && <T>{text}</T>}
         {lessons[i][7] && <Note>Tatoeba · {lessons[i][7]} · CC BY 2.0 FR</Note>}
       </Card>
-      {answer === key && (
+      {(answer === key || show) && (
         <Coach
           text={sample}
           lock={(v) => {
@@ -402,10 +457,19 @@ export function Lesson({
             }
             lock(v);
           }}
-          disabled={recording || busy}
+          disabled={
+            recording ||
+            busy ||
+            playback === "loading" ||
+            playback === "playing"
+          }
           listen={() =>
-            void say(sample, p, undefined, () =>
-              E("Contoh suara tidak tersedia."),
+            void say(
+              sample,
+              p,
+              undefined,
+              () => E("Contoh suara tidak tersedia."),
+              "example",
             )
           }
         />
@@ -414,11 +478,12 @@ export function Lesson({
         <T bold>2 Giliranmu berbicara</T>
         <T>{prompt}</T>
         <Note>
-          Rekaman sementara di perangkat. Dengarkan kembali untuk memeriksa
+          Rekaman sementara di perangkat. Jawab soal menyimak dengan benar dan
+          dengarkan kembali rekaman untuk menyelesaikan latihan. Periksa
           kejelasan dan kelancaran.
         </Note>
         <B
-          disabled={coaching || busy || answer !== key}
+          disabled={coaching || busy}
           primary
           label={recording ? "Hentikan rekaman" : "Rekam jawaban"}
           icon={recording ? "stop" : "mic"}
@@ -427,14 +492,53 @@ export function Lesson({
         {!!uri && (
           <B
             disabled={coaching || recording || busy}
-            label="Dengar rekaman saya"
-            icon="play"
+            label={
+              playback === "playing"
+                ? "Jeda rekaman"
+                : playback === "paused"
+                  ? "Lanjutkan rekaman"
+                  : playback === "loading"
+                    ? "Memuat rekaman…"
+                    : played
+                      ? "Putar ulang rekaman"
+                      : "Dengar rekaman saya"
+            }
+            icon={
+              playback === "playing"
+                ? "pause"
+                : playback === "loading"
+                  ? "refresh"
+                  : "play"
+            }
             on={replay}
           />
         )}
+        {!!uri && (
+          <View
+            accessibilityRole="progressbar"
+            accessibilityValue={{ min: 0, max: 100, now: Math.round(progress) }}
+            style={{ height: 6, backgroundColor: "#abb9ce", borderRadius: 6 }}
+          >
+            <View
+              style={{
+                height: 6,
+                width: (progress + "%") as any,
+                backgroundColor: "#1457be",
+                borderRadius: 6,
+              }}
+            />
+          </View>
+        )}
         {played && (
           <B
-            disabled={coaching || recording || answer !== key}
+            disabled={
+              coaching ||
+              busy ||
+              recording ||
+              answer !== key ||
+              playback === "playing" ||
+              playback === "loading"
+            }
             label="Selesaikan unit"
             on={finish}
             primary

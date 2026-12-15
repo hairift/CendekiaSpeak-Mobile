@@ -43,14 +43,20 @@ lessons.forEach((x) =>
 const { KlienSelaCloudLangsung } = load("src/layanan/selaCloudAi.ts");
 let replies = [],
   sent = [];
+const users = [];
 const sela = new KlienSelaCloudLangsung({
-  saatTranskripPengguna() {},
+  saatTranskripPengguna(text) {
+    users.push(text);
+  },
   saatTranskripSela: (x) => replies.push(x),
   saatBicara() {},
 });
 global.WebSocket = { OPEN: 1 };
 sela.ws = { readyState: 1, send: (m) => sent.push(JSON.parse(m)) };
 sela.kirimPemicuTeks("Hi Sela!");
+sela.kirimPemicuTeks("Hi Sela!");
+sela.tanganiPesanJson({ type: "stt", text: "hi, sela." });
+assert.deepEqual(users, ["Hi Sela!"]);
 sela.tanganiPesanJson({ type: "stt", text: "What is your name?" });
 assert.equal(sent.length, 1);
 assert.equal(replies.length, 0);
@@ -59,7 +65,21 @@ sela.tanganiPesanJson({
   state: "sentence_start",
   text: "I'm Sela.",
 });
+sela.tanganiPesanJson({
+  type: "tts",
+  state: "sentence_start",
+  text: "I'm Sela.",
+});
 assert.deepEqual(replies, ["I'm Sela."]);
+assert.deepEqual(users, ["Hi Sela!", "What is your name?"]);
+sela.tanganiPesanJson({ type: "tts", state: "stop" });
+sela.kirimPemicuTeks("Practice English!");
+sela.tanganiPesanJson({ type: "stt", text: "Practice English" });
+assert.deepEqual(users, [
+  "Hi Sela!",
+  "What is your name?",
+  "Practice English!",
+]);
 const data = new Map(),
   vault = new Map(),
   crypto = require("node:crypto");
@@ -151,4 +171,34 @@ const { login, restore, logout, save } = load("src/layanan/local.ts", {
   console.log(
     "PASS: local account, recovery rotation, saved words, Sela routing, lessons, unique media, cue fields",
   );
+})();
+const requests = [];
+const player = load("src/playback.ts", {
+  react: { useSyncExternalStore: (_, get) => get() },
+  "expo-speech": {
+    stop: async () => {},
+    speak: (_, options) => requests.push(options),
+  },
+});
+(async () => {
+  let heard = 0;
+  await player.say("first", {}, () => heard++);
+  assert.equal(player.useSpeaking(), "lesson");
+  await player.say("second", {}, undefined, undefined, "example");
+  requests[0].onDone();
+  assert.equal(player.useSpeaking(), "example");
+  assert.equal(heard, 0);
+  requests[1].onError();
+  assert.equal(player.useSpeaking(), "");
+  await player.say("third", {}, () => heard++);
+  await player.say("third", {});
+  requests[2].onDone();
+  assert.equal(player.useSpeaking(), "");
+  assert.equal(heard, 0);
+  await player.say("last", {}, () => heard++);
+  requests[3].onDone();
+  requests[3].onStopped();
+  assert.equal(heard, 1);
+  assert.equal(player.useSpeaking(), "");
+  console.log("PASS: audio toggle, stale callbacks, failure and completion");
 })();

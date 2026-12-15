@@ -1,3 +1,4 @@
+import { useSpeaking } from "./playback";
 import React, { useState } from "react";
 import { View } from "react-native";
 import type { Voice } from "expo-speech";
@@ -64,6 +65,7 @@ export function Voices({
   preview: (v: string) => void;
   select: (v: string) => void;
 }) {
+  const active = useSpeaking();
   const all = voices
     .map(voiceInfo)
     .sort((a, b) => Number(a.online) - Number(b.online));
@@ -82,8 +84,11 @@ export function Voices({
           : "Suara bawaan HP"}
       </Note>
       <B
-        label="Gunakan suara bawaan HP"
-        selected={!p.voice}
+        label={
+          active === "voice:" ? "Hentikan contoh" : "Gunakan suara bawaan HP"
+        }
+        icon={active === "voice:" ? "stop" : "volume-high"}
+        selected={!p.voice && active !== "voice:"}
         on={() => {
           select("");
           preview("");
@@ -110,7 +115,11 @@ export function Voices({
                   : ""}
             </Note>
             <View style={[row, { flexWrap: "wrap" }]}>
-              <B icon="play" label="Contoh" on={() => preview(v.voice)} />
+              <B
+                icon={active === "voice:" + v.voice ? "stop" : "play"}
+                label={active === "voice:" + v.voice ? "Hentikan" : "Contoh"}
+                on={() => preview(v.voice)}
+              />
               <B
                 selected={p.voice === v.voice}
                 label={p.voice === v.voice ? "Dipilih" : "Pilih"}

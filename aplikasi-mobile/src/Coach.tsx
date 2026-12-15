@@ -1,3 +1,4 @@
+import { useSpeaking } from "./playback";
 import React, { useRef, useState, useEffect } from "react";
 import {
   NativeModules,
@@ -21,8 +22,10 @@ export function Coach({
   disabled: boolean;
   listen: () => void;
 }) {
+  const speaking = useSpeaking();
   const [result, R] = useState<Result>({ kind: "idle", text: "" });
-  const alive = useRef(true),
+  const permission = useRef(false),
+    alive = useRef(true),
     web = useRef<any>(null),
     running = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>();
@@ -59,8 +62,30 @@ export function Coach({
       cancel();
     };
   }, []);
-  async function begin() {
-    if (running.current) return;
+  async function begin(system = false) {
+    if (running.current || permission.current) return;
+    if (Platform.OS === "android") {
+      permission.current = true;
+      try {
+        const access = await Audio.getPermissionsAsync();
+        if (!access.granted) {
+          const granted = await Audio.requestPermissionsAsync();
+          if (!granted.granted) {
+            R({ kind: "error", text: "Izinkan mikrofon di pengaturan HP." });
+            return;
+          }
+          // The system permission activity temporarily backgrounds MainActivity.
+          for (let n = 0; n < 30 && AppState.currentState !== "active"; n++)
+            await new Promise((r) => setTimeout(r, 100));
+        }
+        if (!alive.current || AppState.currentState === "background") return;
+      } catch {
+        R({ kind: "error", text: "Izin mikrofon belum bisa diperiksa." });
+        return;
+      } finally {
+        permission.current = false;
+      }
+    }
     running.current = true;
     lock(true);
     R({ kind: "starting", text: "" });
@@ -70,7 +95,7 @@ export function Coach({
         text: "Batas waktu selesai. Coba satu kalimat pendek.",
       });
       cancel();
-    }, 35000);
+    }, 60000);
     try {
       if (Platform.OS === "web") {
         const W = window as any,
@@ -97,14 +122,10 @@ export function Coach({
         r.start();
       } else {
         if (!engine) throw Error();
-        if (!(await Audio.requestPermissionsAsync()).granted) {
-          receive({
-            kind: "error",
-            text: "Izinkan mikrofon di pengaturan HP.",
-          });
-          return;
+        if (alive.current && running.current) {
+          if (system) engine.listen();
+          else engine.listenLocal();
         }
-        if (alive.current && running.current) engine.listen();
       }
     } catch {
       receive({
@@ -120,15 +141,17 @@ export function Coach({
       <T bold>Latihan menirukan kalimat</T>
       <T>{text}</T>
       <Note>
-        Ucapkan kalimat di atas. Layanan pengenal suara HP dapat memproses audio
-        melalui internet. Persentase menunjukkan kecocokan kata dan urutan,
-        bukan nilai aksen.
+        Ucapkan kalimat di atas.{" "}
+        {Platform.OS === "android"
+          ? "Tunggu hingga muncul Silakan bicara. Pemeriksaan utama berjalan di HP tanpa internet."
+          : "Layanan pengenal suara browser dapat menggunakan internet."}{" "}
+        Persentase menunjukkan kecocokan kata dan urutan, bukan nilai aksen.
       </Note>
       <B
         disabled={disabled || active}
-        label="Dengar contoh"
+        label={speaking === "example" ? "Hentikan contoh" : "Dengar contoh"}
         on={listen}
-        icon="volume-high"
+        icon={speaking === "example" ? "stop" : "volume-high"}
       />
       <B
         disabled={disabled}
@@ -142,9 +165,31 @@ export function Coach({
           } else void begin();
         }}
       />
-      {result.kind === "starting" && <Note>Menyiapkan mikrofon…</Note>}
+      {result.kind === "starting" && (
+        <Note>
+          Menyiapkan mikrofon dan pengenal suara. Saat pertama kali, tunggu
+          sebentar…
+        </Note>
+      )}
       {result.kind === "ready" && <T>Silakan bicara sekarang.</T>}
-      {result.kind === "error" && <T>{result.text}</T>}
+      {result.kind === "error" && (
+        <>
+          <T>{result.text}</T>
+          {Platform.OS === "android" && (
+            <>
+              <Note>
+                Pilihan cadangan ini dapat mengirim audio melalui internet.
+              </Note>
+              <B
+                disabled={disabled}
+                label="Coba pengenal suara HP"
+                icon="mic-outline"
+                on={() => void begin(true)}
+              />
+            </>
+          )}
+        </>
+      )}
       {["partial", "final"].includes(result.kind) && (
         <>
           <Note>Yang terdengar</Note>

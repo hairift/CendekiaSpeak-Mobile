@@ -1,5 +1,12 @@
 # CendekiaSpeak 1.0 untuk Android
 
+## Pembaruan 1.0 build 6
+
+- Android memproses latihan menirukan kalimat dengan [Vosk small English US 0.15](https://alphacephei.com/vosk/models), audio mono 16 kHz dan model bebas kosakata target. Pada penggunaan pertama, aplikasi mengekstrak model bawaan ke penyimpanan internal. Ucapan diproses di memori selama maksimal 20 detik. Hasil parsial bisa berubah. Setelah jeda atau tombol Akhiri ucapan, aplikasi membandingkan hasil akhir dengan teks contoh. Kebisingan dan aksen dapat memengaruhi hasil. Tombol pengenal suara HP setelah kegagalan menggunakan layanan sistem yang bisa memerlukan internet.
+- Vosk Android 0.3.47, model bahasa dan JNA 5.13.0 disertakan berdasarkan [Apache 2.0](Apache-2.0.txt). Lihat [pemberitahuan komponen](Speech-NOTICE.txt) dan [lisensi JNA](JNA-LICENSE.txt). Untuk build baru, jalankan `python prepare-speech.py` dari aplikasi-mobile **sesudah** Expo prebuild dan **sebelum** Gradle. Skrip memeriksa SHA-256 ketiga dependensi. Plugin withAndroid menambahkan paket native, konfigurasi Gradle dan file Java.
+- Pemutar rekaman mengikuti status audio dan menampilkan progres. Suara contoh, kamus dan pratinjau dapat dihentikan. Saat berganti halaman, pemutaran berhenti. Sela menyaring pantulan pesan cepat dan pengulangan teks jawaban dalam satu giliran.
+- Pemilih foto Android membuka galeri tanpa editor pangkas eksternal. Aplikasi memproses orientasi foto dan menyimpan salinan JPEG persegi 420 × 420 di profil setelah pengguna menyimpan perubahan.
+
 ## Pembaruan 1.0 build 5
 
 - Ikon antarmuka menggunakan gambar PNG dari [Ionicons](Ionicons-LICENSE.txt) yang tertanam dalam aplikasi tanpa memuat font.
@@ -40,3 +47,10 @@ Dari direktori android jalankan `gradlew.bat :app:assembleRelease`. Periksa `apk
 ### Catatan Windows
 
 Jika Ninja terus membangun ulang build.ninja pada jalur panjang, jalankan `node prepare-windows.cjs` di aplikasi-mobile setelah npm ci sebelum menjalankan Gradle. Skrip menonaktifkan regenerasi otomatis CMake pada dua dependensi lokal untuk build ini. Ulangi konfigurasi Gradle bila mengubah sumber native. Gunakan folder checkout singkat bila memungkinkan.
+
+## Pengujian build 6
+
+- Emulator Android 12 API 31 x86_64, layar 320 × 640. Akun lokal yang dibuat pada build 5 masih masuk setelah pembaruan. Pengujian memakai akun sintetis. Pemilih Android berhasil mengambil PNG dari Downloads. Sesudah menyimpan dan membuka ulang aplikasi, foto masih tercatat di Edit profil.
+- Setelah izin mikrofon diberikan dan saat izin sudah ada, pemeriksa mencapai tahap siap bicara. Menghentikan masukan hening menghasilkan petunjuk untuk mencoba ulang. Emulator menggunakan masukan tanpa suara. Belum ada validasi mikrofon HP fisik.
+- Model Vosk yang sama dijalankan di komputer terhadap 16 berkas audio latihan, menghasilkan transkrip parsial dan akhir. Pengujian ini memeriksa adanya hasil dan tidak menentukan akurasi. Kesalahan pengenalan masih mungkin.
+- Skenario web mencakup jeda, lanjut, akhir rekaman, pergantian suara dan simpan/hapus foto. Uji pesan ganda menggunakan simulasi peristiwa layanan, tanpa percakapan langsung. Jalankan `node check.cjs` untuk pemeriksaan otomatis lokal.

@@ -11,13 +11,17 @@ import java.util.*;
 
 public final class SpeechPackage implements ReactPackage {
   public List<NativeModule> createNativeModules(ReactApplicationContext c) {
-    return Collections.singletonList(new Coach(c));
+    return Arrays.asList(new Coach(c),new ProfilePhoto(c));
   }
   public List<ViewManager> createViewManagers(ReactApplicationContext c) {
     return Collections.emptyList();
   }
   public static final class Coach extends ReactContextBaseJavaModule implements LifecycleEventListener {
     SpeechRecognizer recognizer;
+    final OfflineSpeech local=new OfflineSpeech();
+    @ReactMethod public void listenLocal(){
+      UiThreadUtil.runOnUiThread(()->{close();local.start(getReactApplicationContext(),this::emit);});
+    }
     Coach(ReactApplicationContext c) {super(c); c.addLifecycleEventListener(this);}
     @Override public String getName() {return "SpeechCoach";}
     void emit(String kind,String text){
@@ -27,12 +31,13 @@ public final class SpeechPackage implements ReactPackage {
       getReactApplicationContext().getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("speechCoach",data);
     }
     void close(){
+      local.cancel();
       SpeechRecognizer old=recognizer;
       recognizer=null;
       if(old!=null){old.cancel();old.destroy();}
     }
     @ReactMethod public void cancel(){UiThreadUtil.runOnUiThread(this::close);}
-    @ReactMethod public void finish(){UiThreadUtil.runOnUiThread(()->{if(recognizer!=null)recognizer.stopListening();});}
+    @ReactMethod public void finish(){UiThreadUtil.runOnUiThread(()->{local.finish();if(recognizer!=null)recognizer.stopListening();});}
     @ReactMethod public void listen(){
       UiThreadUtil.runOnUiThread(()->{
         close();

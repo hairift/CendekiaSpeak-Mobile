@@ -65,13 +65,19 @@ module.exports = (config) =>
   require("expo/config-plugins").withMainApplication(base(config), (c) => {
     const path = require("path"),
       root = c.modRequest.projectRoot;
-    require("fs").copyFileSync(
-      path.join(root, "SpeechPackage.java"),
-      path.join(
-        root,
-        "android/app/src/main/java/id/ac/ucic/cendekiaspeak/SpeechPackage.java",
-      ),
-    );
+    for (const name of [
+      "SpeechPackage.java",
+      "ProfilePhoto.java",
+      "OfflineSpeech.java",
+    ])
+      require("fs").copyFileSync(
+        path.join(root, name),
+        path.join(
+          root,
+          "android/app/src/main/java/id/ac/ucic/cendekiaspeak",
+          name,
+        ),
+      );
     if (!c.modResults.contents.includes("packages.add(SpeechPackage())")) {
       if (!c.modResults.contents.includes("return packages"))
         throw Error("Check MainApplication package list");
@@ -80,5 +86,14 @@ module.exports = (config) =>
         "packages.add(SpeechPackage())\n            return packages",
       );
     }
+    return c;
+  });
+
+const withCoach = module.exports;
+module.exports = (config) =>
+  require("expo/config-plugins").withAppBuildGradle(withCoach(config), (c) => {
+    if (!c.modResults.contents.includes("libs/vosk.aar"))
+      c.modResults.contents +=
+        "\ndependencies { implementation files('libs/vosk.aar','libs/jna.aar') }\n";
     return c;
   });

@@ -13,7 +13,8 @@ import * as picker from "expo-image-picker";
 import * as speech from "expo-speech";
 import { B, T, Field, Theme, Card, Note, row, Item, open } from "./ui";
 import { Profile, login, programs, faculty } from "./layanan/local";
-import { say } from "./Practice";
+import { say } from "./playback";
+import { NativeModules } from "react-native";
 export const colors = [
   ["Samudra", "#144BB2", "#DCE7FF", "#AEC9FF", "#183768"],
   ["Hutan", "#006B56", "#AAF3DC", "#72DBC2", "#004C3E"],
@@ -244,6 +245,7 @@ export function Edit({ p, update, go }: Props) {
   const [name, N] = useState(p.nama),
     [prodi, G] = useState(p.programStudi),
     [photo, F] = useState(p.photo),
+    [loading, Loading] = useState(false),
     [err, X] = useState("");
   return (
     <Card>
@@ -255,29 +257,62 @@ export function Edit({ p, update, go }: Props) {
       )}
       <B
         icon="camera-outline"
-        label="Pilih foto dari galeri"
+        disabled={loading}
+        label={loading ? "Menyiapkan foto…" : "Pilih foto dari galeri"}
         on={async () => {
           try {
-            const result = await picker.launchImageLibraryAsync({
-              allowsEditing: true,
-              aspect: [1, 1],
-              quality: 0.45,
-              base64: true,
-            });
-            if (!result.canceled && result.assets[0].base64) {
-              const data = result.assets[0].base64;
-              if (data.length > 900000) {
-                X("Pilih foto berukuran lebih kecil.");
-                return;
-              }
-              F("data:image/jpeg;base64," + data);
-              X("");
+            Loading(true);
+            X("");
+            if (Platform.OS === "android") {
+              const image = await NativeModules.ProfilePhoto.choose();
+              if (image) F(image);
+              return;
             }
-          } catch {
-            X("Tidak bisa membuka galeri.");
+            const result = await picker.launchImageLibraryAsync({
+              allowsEditing: false,
+              quality: 1,
+              mediaTypes: ["images"],
+              base64: Platform.OS === "ios",
+            });
+            if (result.canceled) return;
+            const a = result.assets[0];
+            let data: string;
+            if (Platform.OS === "web") {
+              const img = document.createElement("img");
+              img.src = a.uri;
+              await img.decode();
+              const canvas = document.createElement("canvas");
+              canvas.width = canvas.height = 420;
+              const ctx = canvas.getContext("2d")!;
+              const side = Math.min(img.width, img.height);
+              ctx.drawImage(
+                img,
+                (img.width - side) / 2,
+                (img.height - side) / 2,
+                side,
+                side,
+                0,
+                0,
+                420,
+                420,
+              );
+              data = canvas.toDataURL("image/jpeg", 0.85);
+            } else if (a.base64) data = "data:image/jpeg;base64," + a.base64;
+            else throw Error();
+            if (!data || data.length > 900000) throw Error();
+            F(data);
+          } catch (e: any) {
+            X(
+              ["PICK", "BUSY", "PHOTO"].includes(e?.code)
+                ? e.message
+                : "Foto tidak dapat dibuka. Pilih gambar JPG atau PNG di galeri HP.",
+            );
+          } finally {
+            Loading(false);
           }
         }}
       />
+      {photo && <Note>Ketuk Simpan perubahan untuk memakai foto ini.</Note>}
       {photo && <B label="Hapus foto" on={() => F(undefined)} />}
       {!!err && <T>{err}</T>}
       <Note>Nama lengkap</Note>
@@ -290,7 +325,7 @@ export function Edit({ p, update, go }: Props) {
       <Program value={prodi} set={G} />
       <Note>Email akun · {p.email}</Note>
       <B
-        disabled={name.trim().length < 2}
+        disabled={loading || name.trim().length < 2}
         primary
         label="Simpan perubahan"
         on={() => {
@@ -380,6 +415,7 @@ export function Settings({ p, update }: Props) {
               { ...p, voice },
               undefined,
               () => X("Suara ini tidak tersedia."),
+              "voice:" + voice,
             );
           }}
         />

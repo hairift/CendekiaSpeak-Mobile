@@ -3,6 +3,11 @@ const URL_OTA_CLOUD = "https://api.tenclass.net/xiaozhi/ota/";
 const MAC_GURU_INGGRIS = "00:00:00:00:00:dd";
 const ID_KLIEN_TETAP = "8c7b3f5e-4f2d-5a1b-9c8e-7d6f5a4b3c2d";
 
+const normalize = (s: string) =>
+  s
+    .trim()
+    .toLowerCase()
+    .replace(/[\s.!?,:;'’"-]+/g, "");
 function brand(text: string) {
   return text.replace(/xiao\s*zhi|小智|虾哥/gi, "Sela").trim();
 }
@@ -70,6 +75,9 @@ type WebSocketNativeCtor = new (
 export class KlienSelaCloudLangsung {
   private ws: WebSocket | null = null;
   private idSesi = "";
+  private sentAt = 0;
+  private echo = "";
+  private lastCaption = "";
   private sampleRateKeluar = 24000;
 
   private penangan: PenanganSelaCloud;
@@ -224,6 +232,14 @@ export class KlienSelaCloudLangsung {
     const teksMentah = String(msg.text || "");
 
     if (tipe === "stt" && teksMentah) {
+      if (
+        this.echo &&
+        Date.now() - this.sentAt < 12000 &&
+        normalize(teksMentah) === this.echo
+      )
+        return;
+      this.echo = "";
+      this.lastCaption = "";
       this.penangan.saatTranskripPengguna(teksMentah);
       return;
     }
@@ -235,8 +251,15 @@ export class KlienSelaCloudLangsung {
         }
         this.penangan.saatBicara(true);
       } else if (status === "sentence_start" && teksMentah) {
-        this.penangan.saatTranskripSela(brand(teksMentah));
-      } else if (status === "stop") this.penangan.saatBicara(false);
+        const caption = brand(teksMentah);
+        if (caption && caption !== this.lastCaption)
+          this.penangan.saatTranskripSela(caption);
+        this.lastCaption = caption;
+      } else if (status === "stop") {
+        this.lastCaption = "";
+        this.echo = "";
+        this.penangan.saatBicara(false);
+      }
     }
   }
   kirimOpusMikrofon(dataB64: string): void {
@@ -250,7 +273,6 @@ export class KlienSelaCloudLangsung {
   kirimPemicuTeks(teks: string): void {
     const bersih = teks.trim();
     if (!bersih) return;
-    this.penangan.saatTranskripPengguna(bersih);
 
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
       this.penangan.saatGalat(
@@ -261,6 +283,8 @@ export class KlienSelaCloudLangsung {
 
     // Protokol cloud detect menerima frasa pendek (<= 20 karakter); kalimat panjang cukup diucapkan lewat mikrofon
     const singkat = bersih.length <= 20 ? bersih : bersih.slice(0, 20).trim();
+    if (this.echo === normalize(singkat) && Date.now() - this.sentAt < 1000)
+      return;
     this.ws.send(
       JSON.stringify({
         session_id: this.idSesi,
@@ -269,6 +293,10 @@ export class KlienSelaCloudLangsung {
         text: singkat,
       }),
     );
+    this.echo = normalize(singkat);
+    this.sentAt = Date.now();
+    this.lastCaption = "";
+    this.penangan.saatTranskripPengguna(singkat);
   }
 
   kirimBatal(): void {
@@ -282,6 +310,8 @@ export class KlienSelaCloudLangsung {
 
   putuskan(): void {
     this.generation++;
+    this.echo = "";
+    this.lastCaption = "";
     if (this.ws) {
       try {
         this.ws.close();

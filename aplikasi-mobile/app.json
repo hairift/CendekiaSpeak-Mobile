@@ -21,7 +21,7 @@
         "backgroundColor": "#F8F7F4"
       },
       "package": "id.ac.ucic.cendekiaspeak",
-      "versionCode": 5,
+      "versionCode": 6,
       "permissions": [
         "INTERNET",
         "RECORD_AUDIO",

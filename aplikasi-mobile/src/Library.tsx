@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { View } from "react-native";
 import { B, T, Card, Note, Field, Item, row } from "./ui";
-import { Media, say } from "./Practice";
+import type { Media } from "./Practice";
+import { useSpeaking, say } from "./playback";
 import { Props } from "./Account";
 import clips from "./data/clips.json";
 import voa from "./data/voa.json";
@@ -79,6 +80,7 @@ export function Library({
 }
 export function Dictionary({ p, update }: Props) {
   const [license, showLicense] = useState(false);
+  const playing = useSpeaking() === "dictionary";
   const [q, Q] = useState(""),
     [star, S] = useState(false),
     [word, W] = useState(""),
@@ -147,9 +149,9 @@ export function Dictionary({ p, update }: Props) {
           {typeof english === "string" && <T>{english}</T>}
           <B
             primary
-            label="Dengar pelafalan"
-            icon="volume-high"
-            on={() => say(word, p)}
+            label={playing ? "Hentikan pelafalan" : "Dengar pelafalan"}
+            icon={playing ? "stop" : "volume-high"}
+            on={() => say(word, p, undefined, undefined, "dictionary")}
           />
           <B
             label={saved ? "Hapus dari tersimpan" : "Simpan kata"}

@@ -85,6 +85,7 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
   const [inputTeks, setInputTeks] = useState("");
   const [riwayat, setRiwayat] = useState<PesanPercakapan[]>([]);
 
+  const webEcho = useRef({ text: "", time: 0 });
   const refWebView = useRef<WebView | null>(null);
   const refIframe = useRef<HTMLIFrameElement | null>(null);
   const refCloud = useRef<KlienSelaCloudLangsung | null>(null);
@@ -153,6 +154,13 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         obj.tipe === "transkrip_pengguna" &&
         typeof obj.teks === "string"
       ) {
+        const text = obj.teks.toLowerCase().replace(/[\s.!?,]/g, "");
+        if (
+          text === webEcho.current.text &&
+          Date.now() - webEcho.current.time < 4000
+        )
+          return;
+        webEcho.current = { text, time: Date.now() };
         setRiwayat((lama) => [
           ...lama.slice(-24),
           {
