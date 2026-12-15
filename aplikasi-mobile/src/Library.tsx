@@ -28,9 +28,9 @@ export function Library({
   return (
     <>
       {!podcast && (
-        <View style={row}>
+        <View style={[row, { flexWrap: "wrap" }]}>
           <B
-            label="Klip EN + ID"
+            label="Dua bahasa"
             selected={short}
             on={() => {
               S(true);
@@ -39,7 +39,7 @@ export function Library({
             }}
           />
           <B
-            label="VOA"
+            label="Video belajar"
             selected={!short}
             on={() => {
               S(false);
@@ -62,7 +62,7 @@ export function Library({
         {podcast
           ? "episode · BBC 6 Minute English"
           : short
-            ? "klip dengan teks bilingual"
+            ? "klip dengan teks Inggris dan Indonesia"
             : "video · VOA Learning English"}
       </Note>
       {items.slice(0, n).map((m) => (

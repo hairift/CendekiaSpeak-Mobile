@@ -8,7 +8,7 @@ import {
   Linking,
   Alert,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { LocalIcon, type IconName } from "./Icon";
 import { PALET_TERANG } from "./tema/paletWarna";
 export const Theme = createContext(PALET_TERANG);
 export const row = {
@@ -61,7 +61,7 @@ export function Card({ children, tint = false }: any) {
     </View>
   );
 }
-export type Icon = keyof typeof Ionicons.glyphMap;
+export type Icon = IconName;
 export function B({
   label,
   icon,
@@ -106,7 +106,7 @@ export function B({
       ]}
     >
       {selected || icon ? (
-        <Ionicons
+        <LocalIcon
           name={selected ? "checkmark-circle" : icon}
           color={color}
           size={20}
@@ -151,13 +151,13 @@ export function Item({
           padding: 12,
         }}
       >
-        <Ionicons name={icon} size={23} color={c.utama} />
+        <LocalIcon name={icon} size={23} color={c.utama} />
       </View>
       <View style={{ flex: 1, gap: 3 }}>
         <T bold>{title}</T>
         {sub && <Note>{sub}</Note>}
       </View>
-      <Ionicons name="chevron-forward" size={17} color={c.teksSekunder} />
+      <LocalIcon name="chevron-forward" size={17} color={c.teksSekunder} />
     </Pressable>
   );
 }

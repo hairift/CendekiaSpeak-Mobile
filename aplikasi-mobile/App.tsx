@@ -12,13 +12,13 @@ import {
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
-import { Ionicons } from "@expo/vector-icons";
-import { useFonts } from "expo-font";
+import { LocalIcon, type IconName } from "./src/Icon";
+
 import { ambilPalet } from "./src/tema/paletWarna";
 import { Auth, Edit, Report, Settings, colors } from "./src/Account";
 import { Library, Dictionary, count } from "./src/Library";
 import { Lesson, Player, Media, stop } from "./src/Practice";
-import { lessons, level } from "./src/data/lessons";
+import { lessons, level, classes, classOf } from "./src/data/lessons";
 import { Profile, restore, save, logout } from "./src/layanan/local";
 import {
   T,
@@ -183,7 +183,6 @@ const day = (n = 0) => {
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
 };
 export default function App() {
-  const [fonts, fontErr] = useFonts(Ionicons.font);
   const [ready, R] = useState(false),
     [p, P] = useState<Profile | null>(null),
     [page, G] = useState("Beranda"),
@@ -191,7 +190,9 @@ export default function App() {
     [err, E] = useState(""),
     [unit, U] = useState(0),
     [media, M] = useState<Media>(),
-    [band, F] = useState(0);
+    [band, F] = useState(0),
+    [offset, O] = useState(0),
+    [query, Q] = useState("");
   const scroll = useRef<ScrollView>(null);
   const c = { ...ambilPalet(p?.dark ? "gelap" : "terang") };
   const tint = colors[p?.color || 0];
@@ -266,9 +267,25 @@ export default function App() {
       0,
       lessons.findIndex((_, i) => !done.has("u" + i)),
     );
+  const shown =
+    page === "Kurikulum"
+      ? lessons
+          .map((_, i) => i)
+          .filter(
+            (i) =>
+              classOf(i) === band &&
+              lessons[i]
+                .slice(0, 2)
+                .join(" ")
+                .toLowerCase()
+                .includes(query.trim().toLowerCase()),
+          )
+      : [];
   function start(i: number) {
     U(i);
-    F(Math.floor(i / 6));
+    F(classOf(i));
+    Q("");
+    O(Math.floor((i < 18 ? i % 6 : (i - 18) % 600) / 10) * 10);
     go("Latihan");
   }
   const props = { p: p!, go, update },
@@ -279,7 +296,7 @@ export default function App() {
       <Item
         title="Kurikulum"
         icon="layers-outline"
-        sub="18 unit percakapan · A1 hingga B1"
+        sub="18 percakapan dan 3.000 latihan kalimat"
         on={() => go("Kurikulum")}
       />
       <Item
@@ -326,7 +343,7 @@ export default function App() {
       <Theme.Provider value={c}>
         <SafeAreaView style={{ flex: 1, backgroundColor: c.latar }}>
           <StatusBar style={p?.dark ? "light" : "dark"} />
-          {!ready || (!fonts && !fontErr) ? (
+          {!ready ? (
             <ActivityIndicator style={{ flex: 1 }} />
           ) : (
             <>
@@ -392,13 +409,13 @@ export default function App() {
                           </View>
                           <Card tint>
                             <View style={row}>
-                              <Ionicons
+                              <LocalIcon
                                 name="headset"
                                 size={22}
                                 color={c.utama}
                               />
                               <T bold color={c.utama} size={14}>
-                                {level(next)} / UNIT {next + 1}
+                                {level(next)}
                               </T>
                               <View style={{ flex: 1 }} />
                               {[13, 24, 34, 18, 29, 14].map((h, i) => (
@@ -422,7 +439,7 @@ export default function App() {
                               primary
                               icon="play"
                               label={
-                                complete === 18
+                                complete === lessons.length
                                   ? "Ulangi latihan"
                                   : complete
                                     ? "Lanjutkan latihan"
@@ -437,14 +454,14 @@ export default function App() {
                                 Progres belajar
                               </T>
                               <T bold color={c.utama}>
-                                {complete} / 18 unit
+                                {complete} / {lessons.length} latihan
                               </T>
                             </View>
                             <View
                               accessibilityRole="progressbar"
                               accessibilityValue={{
                                 min: 0,
-                                max: 18,
+                                max: lessons.length,
                                 now: complete,
                               }}
                               style={{
@@ -457,7 +474,8 @@ export default function App() {
                                 style={{
                                   height: 9,
                                   borderRadius: 8,
-                                  width: ((complete / 18) * 100 + "%") as any,
+                                  width: ((complete / lessons.length) * 100 +
+                                    "%") as any,
                                   backgroundColor: c.utama,
                                 }}
                               />
@@ -524,7 +542,7 @@ export default function App() {
                               style={{ padding: 12 }}
                               onPress={() => go(back)}
                             >
-                              <Ionicons
+                              <LocalIcon
                                 name="arrow-back"
                                 size={23}
                                 color={c.teksUtama}
@@ -558,40 +576,88 @@ export default function App() {
                       )}
                       {page === "Kurikulum" && (
                         <>
+                          <T bold size={20}>
+                            Pilih kelas
+                          </T>
                           <Note>
-                            Diadaptasi dari deskriptor CEFR untuk menyimak dan
-                            interaksi lisan.
+                            Mulai dari percakapan singkat atau latih satu
+                            kalimat sekaligus. Kelas kalimat diurutkan menurut
+                            panjang teks.
                           </Note>
-                          <View style={row}>
-                            {["A1", "A2", "B1"].map((x, i) => (
+                          {[0, 3].map((a, j) => (
+                            <React.Fragment key={a}>
+                              <T bold>{j ? "Latihan kalimat" : "Percakapan"}</T>
+                              <View style={[row, { flexWrap: "wrap" }]}>
+                                {classes.map(
+                                  (x, i) =>
+                                    (j ? i >= 3 : i < 3) && (
+                                      <B
+                                        key={i}
+                                        label={x}
+                                        selected={band === i}
+                                        on={() => {
+                                          F(i);
+                                          Q("");
+                                          O(0);
+                                        }}
+                                      />
+                                    ),
+                                )}
+                              </View>
+                            </React.Fragment>
+                          ))}
+                          <Field
+                            placeholder="Cari judul atau kata bahasa Inggris"
+                            value={query}
+                            onChangeText={(v) => {
+                              Q(v);
+                              O(0);
+                            }}
+                          />
+                          <Note>
+                            {classes[band]} ·{" "}
+                            {shown.length
+                              ? offset +
+                                1 +
+                                "–" +
+                                Math.min(offset + 10, shown.length) +
+                                " dari " +
+                                shown.length
+                              : "Belum ada hasil"}
+                          </Note>
+                          {shown.length > 10 && (
+                            <View style={[row, { flexWrap: "wrap" }]}>
                               <B
-                                key={x}
-                                label={x}
-                                selected={band === i}
-                                on={() => F(i)}
+                                label="Sebelumnya"
+                                disabled={!offset}
+                                on={() => O(offset - 10)}
                               />
-                            ))}
-                          </View>
-                          {lessons.map(
-                            ([title], i) =>
-                              Math.floor(i / 6) === band && (
-                                <Item
-                                  title={title}
-                                  sub={
-                                    "Unit " +
-                                    (i + 1) +
-                                    (done.has("u" + i) ? " · Selesai" : "")
-                                  }
-                                  key={i}
-                                  icon={
-                                    done.has("u" + i)
-                                      ? "checkmark-circle"
-                                      : "headset-outline"
-                                  }
-                                  on={() => start(i)}
-                                />
-                              ),
+                              <B
+                                label="Berikutnya"
+                                disabled={offset + 10 >= shown.length}
+                                on={() => O(offset + 10)}
+                              />
+                            </View>
                           )}
+                          {shown.slice(offset, offset + 10).map((i) => (
+                            <Item
+                              key={i}
+                              title={lessons[i][0]}
+                              sub={
+                                (done.has("u" + i) ? "Selesai · " : "") +
+                                (i < 18
+                                  ? "Simak dan tanggapi"
+                                  : lessons[i][1].split(" ").length +
+                                    " kata · Simak dan tirukan")
+                              }
+                              icon={
+                                done.has("u" + i)
+                                  ? "checkmark-circle"
+                                  : "headset-outline"
+                              }
+                              on={() => start(i)}
+                            />
+                          ))}
                         </>
                       )}
                       {page === "Latihan" && (
@@ -727,7 +793,7 @@ export default function App() {
                               : "transparent",
                           }}
                         >
-                          <Ionicons
+                          <LocalIcon
                             size={23}
                             name={
                               selected ? icon : ((icon + "-outline") as Icon)

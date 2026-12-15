@@ -1,5 +1,6 @@
+import bank from "./sentences.json";
 // Each scene has a listening decision followed by an independent speaking task.
-export const lessons = [
+const scenes = [
   [
     "Berkenalan",
     "Hi, I'm Mia. I'm from Bandung, but I live in Cirebon now. Where are you from?",
@@ -163,4 +164,39 @@ export const lessons = [
     "Ringkas hasil kegiatan dan sampaikan rekomendasi dalam 45 detik.",
   ],
 ];
-export const level = (i: number) => ["A1", "A2", "B1"][Math.floor(i / 6)];
+
+export const classes = [
+  "Berkenalan",
+  "Kegiatan sehari-hari",
+  "Diskusi",
+  "Kalimat pendek",
+  "Kalimat dasar",
+  "Kalimat sedang",
+  "Kalimat panjang",
+  "Tantangan",
+];
+export const classOf = (i: number) =>
+  i < 18 ? Math.floor(i / 6) : 3 + Math.floor((i - 18) / 600);
+export const level = (i: number) => classes[classOf(i)];
+export const lessons = [
+  ...scenes,
+  ...bank.map(([en, id, by], j) => {
+    const hash = Array.from(en).reduce(
+      (a, b) => (a * 31 + b.charCodeAt(0)) >>> 0,
+      17,
+    );
+    let k = (j + 1 + (hash % 597)) % 600;
+    const base = Math.floor(j / 600) * 600;
+    while (bank[base + k][1] === id) k = (k + 1) % 600;
+    const other = bank[base + k][1];
+    return [
+      "Kalimat " + ((j % 600) + 1),
+      en,
+      "Apa arti kalimat yang kamu dengar?",
+      ...(hash % 2 ? [other, id] : [id, other]),
+      String(hash % 2),
+      "Tirukan kalimat, lalu buat contohmu sendiri dengan mengganti satu kata.",
+      by,
+    ];
+  }),
+];

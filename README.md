@@ -10,26 +10,30 @@ Latihan listening dan speaking untuk mahasiswa lintas program studi di Universit
 
 ## Mulai belajar
 
-1. Pasang APK lengkap dari halaman rilis. Bila pernah memasang versi 1.2.0 resmi, pilih perbarui. Nama versi kembali ke 1.0.0 dengan kode internal 4.
+1. Pasang APK lengkap dari halaman rilis. Bila pernah memasang versi 1.2.0 resmi, pilih perbarui. Nama versi kembali ke 1.0.0 dengan kode internal 5.
 2. Buat akun lokal dan simpan kode pemulihan di tempat aman. Pengguna lama masuk kembali dengan sandi yang lama. Menghapus data atau mencopot aplikasi dapat menghilangkan akun dan progres.
 3. Pilih **Belajar → Kurikulum** untuk memulai. Aktifkan suara bahasa Inggris melalui pengaturan perangkat bila contoh tidak terdengar. Izinkan mikrofon saat ingin merekam atau berbicara dengan Sela.
 4. Coba **Profil → Pengaturan** untuk mengganti warna, mengatur kontras, mendengarkan contoh suara dan menyesuaikan tempo.
 
 Jika muncul “paket tidak tersedia”, periksa ruang kosong, Android minimal 7, unduhan lengkap, sumber pemasangan, serta kesamaan tanda tangan dengan instalasi lama. Buka berkas dari pengelola berkas. Jangan hapus aplikasi lama sebelum memahami dampaknya pada data. Laporkan model HP, versi Android dan pesan kesalahan melalui menu laporan bug.
 
+Centang **Ingat saya di HP ini** untuk tetap masuk setelah menutup aplikasi. Pilih **Keluar** pada perangkat bersama. Akun yang dicopot bersama data aplikasi tidak bisa dipulihkan dari email.
+
+Setelah menjawab soal menyimak dengan benar, pilih **Cek ucapan saya**. Ucapkan kalimat contoh. Persentase membandingkan kata dan urutannya dengan hasil pengenalan suara. Hasil sementara bergantung pada layanan HP dan bisa berubah. Layanan ini dapat mengirim audio melalui internet. Rekam jawaban mandiri dan dengarkan kembali untuk menyelesaikan latihan.
+
 ## Ruang latihan
 
 | Menu | Kegiatan |
 | --- | --- |
 | Beranda | Lanjutkan unit berikutnya dan pantau aktivitas tujuh hari. |
-| Belajar | 18 unit situasional A1–B1, 22 klip bilingual, 978 video VOA dan 353 episode BBC 6 Minute English. |
+| Belajar | 18 percakapan dalam 3 kelas dan 3.000 latihan kalimat dalam 5 kelas, 22 klip bilingual, 978 video VOA dan 353 episode BBC 6 Minute English. |
 | Sela | Berlatih percakapan dengan tutor 3D melalui koneksi suara di Android. |
 | Kamus | Dengar pelafalan, simpan kata, cari arti Indonesia dan definisi Inggris. |
 | Profil | Edit foto dan prodi, atur aksesibilitas, isi kuesioner atau laporkan masalah. |
 
 ## Pratinjau
 
-Pratinjau build web berukuran 390 × 844 dan 320 × 600. Antarmuka pemutar, izin sistem, galeri dan daftar suara dapat berbeda di Android.
+Pratinjau build web berukuran 390 × 844, 320 × 640 dan 320 × 600. Antarmuka pemutar, izin sistem, galeri dan daftar suara dapat berbeda di Android.
 
 | Beranda | Belajar | Sela 3D | Video |
 | :---: | :---: | :---: | :---: |
@@ -58,6 +62,8 @@ Pratinjau build web berukuran 390 × 844 dan 320 × 600. Antarmuka pemutar, izin
 | Penelitian | Kuesioner lokal |
 | :---: | :---: |
 | <img src="docs/screenshots/riset.png" alt="Penelitian" width="185"> | <img src="docs/screenshots/kuesioner.png" alt="Kuesioner lokal" width="185"> |
+
+[Contoh umpan balik ucapan](docs/screenshots/ucapan.png) menggunakan hasil pengenal suara simulasi untuk menguji tampilan.
 
 ## Privasi dan koneksi
 

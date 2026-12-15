@@ -55,15 +55,17 @@ export async function restore(email?: string): Promise<Profile | null> {
       : await Secure.getItemAsync(session));
   if (!id) return null;
   const account = ((await read(accounts)) || []).find(
-    (a: any) => a.email === id,
+    (a: any) => a.email?.trim().toLowerCase() === id,
   );
   if (!account) return null;
-  const old = await read("cendekiaspeak_data_user_v2_" + id);
+  const old = await read("cendekiaspeak_data_user_v2_" + id).catch(() => null);
   return {
     nama: account.nama,
     programStudi: account.programStudi,
     email: id,
-    stars: (old?.kartuKosakata || []).map((x: any) => x.kata),
+    stars: (Array.isArray(old?.kartuKosakata) ? old.kartuKosakata : []).map(
+      (x: any) => x?.kata,
+    ),
     events: {},
     ...(await read("cs4:" + id)),
   };
@@ -118,11 +120,16 @@ export async function login(
   nama: string,
   programStudi: string,
   code: string,
+  remember = true,
 ) {
   const email = id.trim().toLowerCase(),
     list = (await read(accounts)) || [];
-  let a = list.find((x: any) => x.email === email);
+  let a = list.find((x: any) => x.email?.trim().toLowerCase() === email);
   if (!/^\S+@\S+\.\S+$/.test(email)) throw Error("Periksa alamat email.");
+  if (mode !== "Daftar" && !a)
+    throw Error(
+      "Email belum terdaftar pada instalasi ini. Akun hanya ada di HP tempat kamu mendaftar selama data aplikasi masih tersimpan.",
+    );
   if (mode === "Daftar") {
     if (a) throw Error("Email sudah terdaftar di perangkat ini.");
     if (nama.trim().length < 2 || !programStudi)
@@ -152,9 +159,12 @@ export async function login(
     a.sandiHash = await digest(password, await secret(a.salt, true));
     a.recovery = await digest(recovery, email);
     await db.setItem(accounts, JSON.stringify(list));
+    if (!(await read(accounts))?.some((x: any) => x.sandiHash === a.sandiHash))
+      throw Error("Akun belum tersimpan. Periksa ruang penyimpanan HP.");
   }
   await db.removeItem("cendekiaspeak_sesi_email_v2");
-  if (Platform.OS === "web") await db.setItem(session, email);
+  if (!remember) await logout();
+  else if (Platform.OS === "web") await db.setItem(session, email);
   else await Secure.setItemAsync(session, email);
   return { p: await restore(email), recovery };
 }

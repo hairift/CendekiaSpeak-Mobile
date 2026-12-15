@@ -1,5 +1,12 @@
 # CendekiaSpeak 1.0 untuk Android
 
+## Pembaruan 1.0 build 5
+
+- Ikon antarmuka menggunakan gambar PNG dari [Ionicons](Ionicons-LICENSE.txt) yang tertanam dalam aplikasi tanpa memuat font.
+- 3.000 pasang kalimat dari [Tatoeba melalui ManyThings](https://www.manythings.org/anki/) dibagikan menurut [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Nomor kalimat dan kontributor tercantum di setiap latihan serta di [data sumber](../aplikasi-mobile/src/data/sentences.json). Kalimat disaring lalu diurutkan menurut panjang. Lima kelas ini belum melalui kalibrasi CEFR. Pilihan pengecoh dibuat otomatis dan terjemahan komunitas perlu ditinjau sebelum dijadikan soal ujian.
+- [SpeechRecognizer Android](https://developer.android.com/reference/android/speech/SpeechRecognizer) memakai layanan yang tersedia pada perangkat. Aplikasi meminta hasil sementara dan akhir. Setelah normalisasi kata dan beberapa singkatan, skor = 100 × maks(0, 1 − jarak edit kata / jumlah kata contoh), dibulatkan. Skor dapat dipengaruhi mikrofon dan kesalahan pengenal. Gunakan rubrik manusia untuk penelitian speaking. [SpeechOcean762](https://www.openslr.org/101/) merupakan referensi evaluasi pelafalan, belum digunakan untuk melatih atau memvalidasi model aplikasi.
+- Nama suara adalah alias ramah pengguna. Kelompok suara mengikuti petunjuk nama dan kode yang dikenal dari [dokumentasi RT-Voice](https://crosstales.com/media/data/assets/rtvoice/RTVoice-doc.pdf#page=43). Kelompok dapat keliru saat mesin berubah. Suara tak dikenal tetap tersedia di Lainnya.
+
 ## Dasar pembelajaran
 
 Materi asli untuk mahasiswa lintas prodi mengikuti [deskriptor CEFR](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search) secara informal. A1 melatih pengenalan detail dan perkenalan, A2 melatih pertukaran informasi rutin, B1 melatih kesimpulan, penjelasan dan pendapat. Tiap tingkat memiliki enam unit. Penyelesaian unit memerlukan pemutaran contoh, jawaban benar, rekaman dan pemutaran ulang jawaban. Aplikasi tidak mengeluarkan sertifikat tingkat CEFR atau menilai aksen secara otomatis.

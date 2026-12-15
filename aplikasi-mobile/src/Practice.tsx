@@ -1,3 +1,4 @@
+import { Coach } from "./Coach";
 import React, { useEffect, useRef, useState } from "react";
 import { Video, Audio, ResizeMode } from "expo-av";
 import * as speech from "expo-speech";
@@ -199,7 +200,7 @@ export function Player({
       />
       {m.lines && (
         <B
-          label={cc ? "Sembunyikan teks" : "Tampilkan teks bilingual"}
+          label={cc ? "Sembunyikan teks" : "Tampilkan teks dua bahasa"}
           icon="chatbox-outline"
           on={() => C(!cc)}
         />
@@ -225,21 +226,35 @@ export function Player({
       )}
       {cc &&
         m.lines?.map((l, i) => (
-          <B
-            key={i}
-            selected={line === l}
-            icon="play"
-            label={
-              Math.floor(l.mulai / 60) +
-              ":" +
-              String(Math.floor(l.mulai % 60)).padStart(2, "0") +
-              "   " +
-              l.inggris +
-              "  ·  " +
-              l.indonesia
-            }
-            on={() => segment(l.mulai, l.selesai)}
-          />
+          <Card key={i} tint={line === l}>
+            <B
+              selected={line === l}
+              icon="play"
+              label={
+                (line === l ? "Sedang diputar" : "Putar bagian") +
+                " · " +
+                Math.floor(l.mulai / 60) +
+                ":" +
+                String(Math.floor(l.mulai % 60)).padStart(2, "0")
+              }
+              on={() => segment(l.mulai, l.selesai)}
+            />
+            <Note>Bahasa Inggris</Note>
+            <T bold size={18}>
+              {l.inggris}
+            </T>
+            <View
+              style={{
+                borderTopWidth: 1,
+                borderColor: "#8995aa",
+                paddingTop: 10,
+                gap: 5,
+              }}
+            >
+              <Note>Terjemahan Indonesia</Note>
+              <T>{l.indonesia}</T>
+            </View>
+          </Card>
         ))}
     </>
   );
@@ -254,6 +269,8 @@ export function Lesson({
   finish: () => void;
 }) {
   const [title, text, q, a, b, key, prompt] = lessons[i];
+  const [coaching, lock] = useState(false),
+    sample = text.match(/^[^.!?]+[.!?]?/)?.[0] || text;
   const [heard, H] = useState(false),
     [answer, A] = useState(""),
     [show, S] = useState(false),
@@ -330,16 +347,14 @@ export function Lesson({
   }
   return (
     <>
-      <Note>
-        {level(i)} / Unit {i + 1}
-      </Note>
+      <Note>{level(i)}</Note>
       <T bold size={29}>
         {title}
       </T>
       <Card tint>
         <T bold>1 Dengarkan percakapan</T>
         <B
-          disabled={busy || recording}
+          disabled={coaching || busy || recording}
           primary
           icon="volume-high"
           label={heard ? "Dengarkan lagi" : "Putar audio"}
@@ -357,7 +372,7 @@ export function Lesson({
         {[a, b].map((x, j) => (
           <B
             key={x}
-            disabled={!heard || recording}
+            disabled={coaching || !heard || recording}
             label={x}
             selected={answer === String(j)}
             on={() => A(String(j))}
@@ -375,7 +390,26 @@ export function Lesson({
           on={() => S(!show)}
         />
         {show && <T>{text}</T>}
+        {lessons[i][7] && <Note>Tatoeba · {lessons[i][7]} · CC BY 2.0 FR</Note>}
       </Card>
+      {answer === key && (
+        <Coach
+          text={sample}
+          lock={(v) => {
+            if (v) {
+              stop();
+              void sound.current?.stopAsync().catch(() => {});
+            }
+            lock(v);
+          }}
+          disabled={recording || busy}
+          listen={() =>
+            void say(sample, p, undefined, () =>
+              E("Contoh suara tidak tersedia."),
+            )
+          }
+        />
+      )}
       <Card>
         <T bold>2 Giliranmu berbicara</T>
         <T>{prompt}</T>
@@ -384,16 +418,23 @@ export function Lesson({
           kejelasan dan kelancaran.
         </Note>
         <B
-          disabled={busy || answer !== key}
+          disabled={coaching || busy || answer !== key}
           primary
           label={recording ? "Hentikan rekaman" : "Rekam jawaban"}
           icon={recording ? "stop" : "mic"}
           on={toggle}
         />
-        {!!uri && <B label="Dengar rekaman saya" icon="play" on={replay} />}
+        {!!uri && (
+          <B
+            disabled={coaching || recording || busy}
+            label="Dengar rekaman saya"
+            icon="play"
+            on={replay}
+          />
+        )}
         {played && (
           <B
-            disabled={recording || answer !== key}
+            disabled={coaching || recording || answer !== key}
             label="Selesaikan unit"
             on={finish}
             primary

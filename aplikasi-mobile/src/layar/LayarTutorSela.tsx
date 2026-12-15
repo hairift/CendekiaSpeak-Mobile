@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Ionicons } from "@expo/vector-icons";
+import { LocalIcon, type IconName } from "../Icon";
 import {
   AppState,
   PermissionsAndroid,
@@ -378,7 +378,7 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
         <View
           style={[gaya.kotakGalat, { backgroundColor: palet.bahayaLembut }]}
         >
-          <Ionicons
+          <LocalIcon
             name="alert-circle-outline"
             size={17}
             color={palet.bahaya}
@@ -401,7 +401,7 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
           },
         ]}
       >
-        <Ionicons
+        <LocalIcon
           name={
             statusKoneksi === "terputus" ? "mic-outline" : "stop-circle-outline"
           }
@@ -471,7 +471,7 @@ export function LayarTutorSela({ palet }: PropertiTutorSela) {
           onPress={() => kirimPertanyaan()}
           style={[gaya.tombolKirim, { backgroundColor: palet.utama }]}
         >
-          <Ionicons name="send" size={16} color={palet.utamaTeks} />
+          <LocalIcon name="send" size={16} color={palet.utamaTeks} />
         </Pressable>
       </View>
 

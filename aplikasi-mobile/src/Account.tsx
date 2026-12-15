@@ -1,3 +1,4 @@
+import { Voices } from "./Voices";
 import React, { useContext, useState, useEffect } from "react";
 import {
   View,
@@ -7,7 +8,7 @@ import {
   Platform,
   Alert,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { LocalIcon, type IconName } from "./Icon";
 import * as picker from "expo-image-picker";
 import * as speech from "expo-speech";
 import { B, T, Field, Theme, Card, Note, row, Item, open } from "./ui";
@@ -51,6 +52,8 @@ export function Auth({ done }: { done: (p: Profile, key: string) => void }) {
     [mode, M] = useState("Masuk"),
     [name, N] = useState(""),
     [email, E] = useState(""),
+    [confirm, C] = useState(""),
+    [remember, Memo] = useState(false),
     [pass, P] = useState(""),
     [prodi, G] = useState(""),
     [show, S] = useState(false),
@@ -61,6 +64,7 @@ export function Auth({ done }: { done: (p: Profile, key: string) => void }) {
     M(x);
     X("");
     P("");
+    C("");
     S(false);
   }
   return (
@@ -117,21 +121,65 @@ export function Auth({ done }: { done: (p: Profile, key: string) => void }) {
             onChangeText={P}
             placeholder={mode === "Pulihkan" ? "Kata sandi baru" : "Kata sandi"}
             secureTextEntry={!show}
-            style={{ paddingRight: 58 }}
+            autoCorrect={false}
+            autoCapitalize="none"
+            autoComplete={
+              mode === "Masuk" ? "current-password" : "new-password"
+            }
+            style={{ paddingRight: 108 }}
           />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={show ? "Sembunyikan sandi" : "Lihat sandi"}
-            style={{ position: "absolute", right: 0, padding: 15 }}
+            style={{
+              position: "absolute",
+              right: 0,
+              padding: 12,
+              flexDirection: "row",
+              gap: 4,
+              alignItems: "center",
+            }}
             onPress={() => S(!show)}
           >
-            <Ionicons
+            <LocalIcon
               color={c.utama}
               size={24}
               name={show ? "eye-off-outline" : "eye-outline"}
             />
+            <T size={14} color={c.utama}>
+              {show ? "Tutup" : "Lihat"}
+            </T>
           </Pressable>
         </View>
+        {mode !== "Masuk" && (
+          <Field
+            secureTextEntry={!show}
+            autoCorrect={false}
+            autoCapitalize="none"
+            autoComplete="new-password"
+            placeholder="Ulangi kata sandi"
+            value={confirm}
+            onChangeText={C}
+          />
+        )}
+        <Pressable
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: remember }}
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 10,
+            minHeight: 48,
+          }}
+          onPress={() => Memo(!remember)}
+        >
+          <LocalIcon
+            name={remember ? "checkmark-circle" : "square-outline"}
+            color={c.utama}
+            size={26}
+          />
+          <T style={{ flex: 1 }}>Ingat saya di HP ini</T>
+        </Pressable>
         {mode === "Masuk" ? (
           <Pressable
             accessibilityRole="button"
@@ -155,7 +203,17 @@ export function Auth({ done }: { done: (p: Profile, key: string) => void }) {
             D(true);
             X("");
             try {
-              const r = await login(mode, email, pass, name, prodi, key);
+              if (mode !== "Masuk" && pass !== confirm)
+                throw Error("Kedua kata sandi belum sama.");
+              const r = await login(
+                mode,
+                email,
+                pass,
+                name,
+                prodi,
+                key,
+                remember,
+              );
               if (r.p) done(r.p, r.recovery);
             } catch (e: any) {
               X(e.message);
@@ -303,37 +361,28 @@ export function Settings({ p, update }: Props) {
           Suara latihan
         </T>
         <Note>
-          Pilih untuk mendengar contoh. Suara pria dan wanita mengikuti paket
-          bahasa Inggris perangkat. Mesin suara tidak selalu mencantumkan
-          gender. Suara Sela terpisah.
+          Ketuk Contoh untuk mendengar suara. Ketuk Pilih untuk memakainya saat
+          latihan. Suara Sela tetap sama.
         </Note>
         <B
           label="Bicara lebih lambat"
           selected={!!p.slow}
           on={() => update({ slow: !p.slow })}
         />
-        {["", ...voices.map((v) => v.identifier)].map((voice, i) => (
-          <B
-            key={voice + i}
-            icon="volume-high"
-            label={
-              i
-                ? voices[i - 1].name + " · " + voices[i - 1].language
-                : "Bawaan perangkat"
-            }
-            selected={(p.voice || "") === voice}
-            on={() => {
-              update({ voice });
-              X("");
-              void say(
-                "Hello! Let’s practice English together.",
-                { ...p, voice },
-                undefined,
-                () => X("Suara ini tidak tersedia."),
-              );
-            }}
-          />
-        ))}
+        <Voices
+          voices={voices}
+          p={p}
+          select={(voice) => update({ voice })}
+          preview={(voice) => {
+            X("");
+            void say(
+              "Hello! Let’s practice English together.",
+              { ...p, voice },
+              undefined,
+              () => X("Suara ini tidak tersedia."),
+            );
+          }}
+        />
         {!voices.length && (
           <Note>
             Tambahkan suara bahasa Inggris melalui setelan teks ke ucapan di
